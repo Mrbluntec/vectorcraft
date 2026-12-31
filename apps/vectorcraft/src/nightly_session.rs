@@ -164,7 +164,7 @@ pub fn show_notice(app: &mut vectorcraft_ui_egui::VectorcraftApp) -> bool {
         return false;
     }
     app.status(
-        "The previous VectorCraft Nightly session did not finish normally. Nothing has been sent anywhere; Help › About has this build's version for a bug report",
+        "The previous MOGA Vector Nightly session did not finish normally. Nothing has been sent anywhere; Help › About has this build's version for a bug report",
     );
     true
 }

@@ -1,4 +1,4 @@
-name: VectorCraft unsigned nightly
+name: MOGA Vector unsigned nightly
 
 # Automated daily nightly builds at 06:30 UTC, plus supervised manual runs by reviewed manual actors.
 on:

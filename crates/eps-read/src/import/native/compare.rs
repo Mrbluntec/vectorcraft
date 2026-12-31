@@ -279,7 +279,7 @@ struct Page {
     /// Where the page's own type is, in its pixels.
     page_type: Vec<Rect>,
     /// Where objects read with their art style lie, in its pixels: the page has Illustrator's
-    /// rendering of the style there, the layers VectorCraft's live effects, and the two aren't
+    /// rendering of the style there, the layers MOGA Vector's live effects, and the two aren't
     /// held to look alike.
     restyled: Vec<Rect>,
     /// Where type of the page that the layers have as outlines lies, and those outlines, in its pixels

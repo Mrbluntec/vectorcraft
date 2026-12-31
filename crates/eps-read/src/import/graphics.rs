@@ -77,7 +77,7 @@ const MAX_FUNCTION_VISITS: usize = 1 + MAX_INKS * 8;
 const FUNCTION_OPS: u64 = 8;
 
 pub(super) const FAR_AWAY: &str = "objects far outside the page were left out";
-pub(super) const TOO_MUCH: &str = "the file draws more than VectorCraft reads: the rest was left out";
+pub(super) const TOO_MUCH: &str = "the file draws more than MOGA Vector reads: the rest was left out";
 pub(super) const NO_MEMORY_FOR_ART: &str = "there is not enough memory for all the file draws: the rest was left out";
 const NESTED_PATTERNS: &str = "patterns nested too deeply are filled with mid-grey";
 /// Deepest patterns and glyph procedures drawn inside each other's art.

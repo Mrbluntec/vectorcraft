@@ -281,7 +281,7 @@ pub struct NamedStep {
     pub template: &'static str,
     /// The name in the placeholder, as the document holds it (a style's name).
     pub name: String,
-    /// The name is one VectorCraft gives (`[Normal Character Style]`), not one the user typed.
+    /// The name is one MOGA Vector gives (`[Normal Character Style]`), not one the user typed.
     pub built_in: bool,
 }
 
@@ -300,7 +300,7 @@ pub enum StepSubject {
     One {
         /// The object's name, at most [`SUBJECT_NAME_CHARS`] characters, else its kind.
         name: String,
-        /// `name` is the object's kind, which VectorCraft gives, not a name the user typed.
+        /// `name` is the object's kind, which MOGA Vector gives, not a name the user typed.
         built_in: bool,
     },
     /// Two or more objects, by count.

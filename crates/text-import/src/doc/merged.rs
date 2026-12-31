@@ -35,7 +35,7 @@
 //!   §2.4.6.2).
 //!
 //! That the rows of tables nested deeper than [`MAX_NESTED`], and those after [`MAX_READ`] bytes of
-//! properties, keep the text of all their cells is VectorCraft's own rule. So are that the value that
+//! properties, keep the text of all their cells is MOGA Vector's own rule. So are that the value that
 //! starts a row's sets says which specification its `horzMerge` values follow, what deleted cells and rows
 //! do to a set, that tables without a paragraph between them are one, and that a floating picture or a
 //! text box anchored in a covered cell, and a note referred to in one, are left out with it.

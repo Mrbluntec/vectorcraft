@@ -626,7 +626,7 @@ struct Para {
     /// Key 28: the Mojikumi set, `/nil` for None, else the index of one of the document's sets
     /// ([`Texts::mojikumi_sets`]). `None`: the default.
     mojikumi: Option<Mojikumi>,
-    /// Key 28 names a set of the document that VectorCraft doesn't have: the paragraph takes the
+    /// Key 28 names a set of the document that MOGA Vector doesn't have: the paragraph takes the
     /// set it would have without it.
     mojikumi_custom: bool,
 }
@@ -636,11 +636,11 @@ struct Para {
 const KINSOKU_HARD: &str = "PhotoshopKinsokuHard";
 /// The name of the document's predefined Soft Kinsoku set.
 const KINSOKU_SOFT: &str = "PhotoshopKinsokuSoft";
-/// The warning when a paragraph's Kinsoku set is one VectorCraft doesn't have.
+/// The warning when a paragraph's Kinsoku set is one MOGA Vector doesn't have.
 pub(crate) const KINSOKU_SETS_LEFT_OUT: &str = "custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has";
-/// The warning when a paragraph's Mojikumi set is one VectorCraft doesn't have.
+/// The warning when a paragraph's Mojikumi set is one MOGA Vector doesn't have.
 pub(crate) const MOJIKUMI_SETS_LEFT_OUT: &str =
-    "Mojikumi sets VectorCraft doesn't have were left out: their paragraphs take the set their paragraph style has";
+    "Mojikumi sets MOGA Vector doesn't have were left out: their paragraphs take the set their paragraph style has";
 
 /// The sets at key `key` of the resources of text document `doc` (the list at its key 0), in
 /// order, each by its name (key 0 of the set) as `by_name` knows it, `None` for a set it doesn't
@@ -661,7 +661,7 @@ fn kinsoku_sets(doc: &Val) -> Vec<Option<Kinsoku>> {
 }
 
 /// The Mojikumi sets of text document `doc` (key 3 of its resources): the predefined sets
-/// VectorCraft has, by name, `None` for any other set.
+/// MOGA Vector has, by name, `None` for any other set.
 fn mojikumi_sets(doc: &Val) -> Vec<Option<Mojikumi>> {
     named_sets(doc, "3", |name| match name {
         "YakumonoHankaku" => Some(Mojikumi::YakumonoHankaku),
@@ -684,7 +684,7 @@ pub const MAX_TAB_POSITION: f64 = 100_000.0;
 pub const MAX_STORY_TABS: usize = 1 << 20;
 /// The warning when [`MAX_TABS`] or [`MAX_STORY_TABS`] leaves tab stops out, or [`held_leader`] the
 /// end of a leader. The text matches the warning in `ai/legacy_text.rs`.
-pub(crate) const TABS_LEFT_OUT: &str = "tab stops past VectorCraft's limits were left out";
+pub(crate) const TABS_LEFT_OUT: &str = "tab stops past MOGA Vector's limits were left out";
 
 /// The tab leader `text` as a stop read here has it: its first [`TabStop::MAX_LEADER`] characters,
 /// without control characters.
@@ -804,7 +804,7 @@ struct Style {
 
 /// Dictionary languages in a text document's character features. Earlier EPS text uses a
 /// different numbering for the `XL` operator. Spelling reform variants use the same language
-/// tag when VectorCraft has one dictionary for them.
+/// tag when MOGA Vector has one dictionary for them.
 fn dictionary_language(code: f64) -> Option<&'static str> {
     Some(match code {
         0.0 => "en-US",
@@ -985,7 +985,7 @@ pub(super) struct Texts {
     /// Hard or Soft, `None` for any other set.
     kinsoku_sets: Vec<Option<Kinsoku>>,
     /// The document's Mojikumi sets (key 3 of its resources), in order, each by its name (key 0):
-    /// a set VectorCraft has, `None` for any other set.
+    /// a set MOGA Vector has, `None` for any other set.
     mojikumi_sets: Vec<Option<Mojikumi>>,
     /// The document's Superscript, Subscript and Small Caps proportions (its settings' keys 3 to 7).
     scripts: Scripts,
@@ -1117,7 +1117,7 @@ impl Texts {
 
     /// The named character sheets with the attributes ([`CHAR_STYLE_ATTRS`]) that each and the
     /// sheets it is based on set ([`set_by`]), at the values type in the style has and the scales
-    /// [`Self::paragraph_style_defs`] takes, in data that VectorCraft wrote or not (`own_data`).
+    /// [`Self::paragraph_style_defs`] takes, in data that MOGA Vector wrote or not (`own_data`).
     pub(super) fn character_style_defs(
         &self,
         scale: f64,
@@ -1228,7 +1228,7 @@ impl Texts {
                 let set = set_by(sheet, &self.para_sheets, MAX_SHEETS_BASED_ON + 1, "5", based_on_para);
                 if name != NORMAL_PARA_STYLE {
                     let sets = |keys: &[&str]| keys.iter().any(|key| set.iter().any(|features| features.get(key).is_some()));
-                    // VectorCraft can write key 20 alone to preserve Normal's alignment in either direction.
+                    // MOGA Vector can write key 20 alone to preserve Normal's alignment in either direction.
                     let turned = matches!(para.single_word, Some(0 | 1)) && para.rtl != normal.rtl;
                     let options = sets(&["7", "17", "18", "19"]) || single_word(&para) != single_word(&normal);
                     attrs.retain(|field, _| {
@@ -1275,7 +1275,7 @@ impl Texts {
     /// Omits a character key from `[Normal Paragraph Style]` when every key in its group that the
     /// style sets matches the document's defaults (`/1 /3`). Ungrouped keys are compared individually.
     /// Omitted keys fall back to `[Normal Character Style]` in the style definition and text runs.
-    /// VectorCraft's own rule: a value the document starts with is not a setting of the style.
+    /// MOGA Vector's own rule: a value the document starts with is not a setting of the style.
     fn leave_out_default_characters(&mut self) {
         /// Character keys that work together to set leading, fill, stroke, and OpenType features.
         const GROUPS: [&[&str]; 4] = [&["4", "5"], &["53", "56"], &["54", "57", "60", "61", "62", "63", "64"], open_type::KEYS];
@@ -1663,7 +1663,7 @@ impl Texts {
             })
         };
         // A set key's value: `/nil` gives `none`, an index one of `sets` (`None` inside for a set
-        // VectorCraft doesn't have); `None` for a value that can't be read.
+        // MOGA Vector doesn't have); `None` for a value that can't be read.
         fn set<T: Copy>(v: &Val, none: T, sets: &[Option<T>]) -> Option<Option<T>> {
             match v {
                 Val::Name(n) if n == "nil" => Some(Some(none)),
@@ -1671,7 +1671,7 @@ impl Texts {
                 _ => None,
             }
         }
-        // A set VectorCraft doesn't have takes the next level's; the first value that can be read
+        // A set MOGA Vector doesn't have takes the next level's; the first value that can be read
         // says whether the paragraph's own set is one of those.
         let kinsoku = |s: &Val| s.get("27").and_then(|v| set(v, Kinsoku::None, &self.kinsoku_sets));
         let mojikumi = |s: &Val| s.get("28").and_then(|v| set(v, Mojikumi::None, &self.mojikumi_sets));
@@ -3016,7 +3016,7 @@ impl Story {
     }
 
     /// For a blank story (nothing but spaces and line ends) in an area frame or on a path, an empty
-    /// text object with that frame or path, as [`Self::node`] would make it, as VectorCraft's Type
+    /// text object with that frame or path, as [`Self::node`] would make it, as MOGA Vector's Type
     /// tool keeps such an empty frame (#85, #154). Its text is the story's, spaces kept. `None` for any
     /// other story or frame.
     pub(super) fn blank_frame_node(&self, id: NodeId, frame: usize, template: (f64, f64), to_doc: Affine) -> Option<Node> {
@@ -3398,12 +3398,12 @@ impl Story {
         self.runs.iter().any(|(_, s)| s.font_name_cut)
     }
 
-    /// Does a paragraph have a Kinsoku set VectorCraft doesn't have ([`Para::kinsoku_custom`])?
+    /// Does a paragraph have a Kinsoku set MOGA Vector doesn't have ([`Para::kinsoku_custom`])?
     pub(super) fn kinsoku_sets_left_out(&self) -> bool {
         self.paras.iter().any(|(_, p)| p.kinsoku_custom)
     }
 
-    /// Does a paragraph have a Mojikumi set VectorCraft doesn't have ([`Para::mojikumi_custom`])?
+    /// Does a paragraph have a Mojikumi set MOGA Vector doesn't have ([`Para::mojikumi_custom`])?
     pub(super) fn mojikumi_sets_left_out(&self) -> bool {
         self.paras.iter().any(|(_, p)| p.mojikumi_custom)
     }
@@ -4139,7 +4139,7 @@ mod tests {
         assert_eq!(single("/20 0", "/33 1"), SingleWordJustify::AlignRight);
     }
 
-    /// Data VectorCraft wrote without its header's mark has the side of a justified paragraph's last
+    /// Data MOGA Vector wrote without its header's mark has the side of a justified paragraph's last
     /// line by the page in right-to-left paragraphs too, and paragraphs and styles keep that side.
     /// Marked data and other apps' have it by the paragraph's direction.
     #[test]
@@ -4279,7 +4279,7 @@ mod tests {
     }
 
     /// The document's Kinsoku sets are known by their names, in order: the predefined Hard and
-    /// Soft sets, in either string form, and any other set as one VectorCraft doesn't have.
+    /// Soft sets, in either string form, and any other set as one MOGA Vector doesn't have.
     #[test]
     fn the_documents_kinsoku_sets_are_known_by_name() {
         let utf16: Vec<u8> = b"(\xfe\xff".iter().copied().chain(KINSOKU_SOFT.bytes().flat_map(|c| [0, c])).chain(*b")").collect();
@@ -4294,13 +4294,13 @@ mod tests {
         .unwrap();
         assert_eq!(kinsoku_sets(&doc), [Some(Kinsoku::Hard), Some(Kinsoku::Soft), None, None]);
         assert_eq!(kinsoku_sets(&read(b"/0 << >>").unwrap()), []);
-        // Newer files name the predefined sets Hard and Soft; Soft_v2 is a set VectorCraft doesn't have.
+        // Newer files name the predefined sets Hard and Soft; Soft_v2 is a set MOGA Vector doesn't have.
         let short = read(b"/0 << /4 << /0 [ << /0 << /0 (Hard) >> >> << /0 << /0 (Soft) >> >> << /0 << /0 (Soft_v2) >> >> ] >> >>").unwrap();
         assert_eq!(kinsoku_sets(&short), [Some(Kinsoku::Hard), Some(Kinsoku::Soft), None]);
     }
 
     /// The document's Mojikumi sets (key 3 of its resources) are known by their names, in order:
-    /// the predefined sets VectorCraft has, and any other set as one it doesn't have.
+    /// the predefined sets MOGA Vector has, and any other set as one it doesn't have.
     #[test]
     fn the_documents_mojikumi_sets_are_known_by_name() {
         let doc = read(
@@ -4328,7 +4328,7 @@ mod tests {
     }
 
     /// Key 28 is the paragraph's Mojikumi set: `/nil` for None, else the index of one of the
-    /// document's sets. A value that can't be read, and a set VectorCraft doesn't have, take the
+    /// document's sets. A value that can't be read, and a set MOGA Vector doesn't have, take the
     /// paragraph style's, or else the document's; the story warns of a set it doesn't have.
     #[test]
     fn a_paragraph_keeps_its_mojikumi_set() {
@@ -4356,7 +4356,7 @@ mod tests {
         assert_eq!(set(b"/5 << /28 0 >>"), Mojikumi::YakumonoHankaku);
         assert_eq!(set(b"/5 << /28 /nil >>"), Mojikumi::None);
         assert_eq!(set(b"/5 << >> /6 1"), Mojikumi::YakumonoZenkaku);
-        // A set VectorCraft doesn't have takes the paragraph style's, and the paragraph says so.
+        // A set MOGA Vector doesn't have takes the paragraph style's, and the paragraph says so.
         assert_eq!(set(b"/5 << /28 3 >> /6 1"), Mojikumi::YakumonoZenkaku);
         assert!(para(b"/5 << /28 3 >>").mojikumi_custom);
         assert!(!para(b"/5 << /28 /nil >>").mojikumi_custom && !para(b"/5 << >>").mojikumi_custom);
@@ -4366,7 +4366,7 @@ mod tests {
             assert_eq!(set(unreadable), Mojikumi::GyomatsuYakumonoHankaku, "{}", String::from_utf8_lossy(unreadable));
             assert!(!para(unreadable).mojikumi_custom, "{}", String::from_utf8_lossy(unreadable));
         }
-        // Without the key, VectorCraft's default.
+        // Without the key, MOGA Vector's default.
         let bare = Texts { para_defaults: Val::Dict(BTreeMap::new()), para_sheets: vec![], ..texts };
         assert_eq!(para_style(&bare.para(Some(&read(b"/5 << >>").unwrap())), 1.0).mojikumi, ParaStyle::default().mojikumi);
     }
@@ -4390,7 +4390,7 @@ mod tests {
     /// Keys 23 to 27 are the paragraph's East Asian settings: Bunri-Kinshi (23), Burasagari (24:
     /// 0 None, 1 Regular, 2 Force), Kinsoku Shori Type (25: 0 Push In First, 1 Push Out First, 2
     /// Push Out Only) and the Kinsoku set (27: `/nil` for None, else the index of one of the
-    /// document's sets). A value that can't be read, and a set VectorCraft doesn't have, take the
+    /// document's sets). A value that can't be read, and a set MOGA Vector doesn't have, take the
     /// paragraph style's, or else the document's.
     #[test]
     fn a_paragraph_keeps_its_east_asian_settings() {
@@ -4423,7 +4423,7 @@ mod tests {
         // The paragraph style it is based on (key 6), then [Normal Paragraph Style].
         assert_eq!(settings(b"/5 << >> /6 1"), (Kinsoku::Soft, KinsokuShoriType::PushOutOnly, Burasagari::Forced, true));
         assert_eq!(settings(b"/5 << /23 false >> /6 1"), (Kinsoku::Soft, KinsokuShoriType::PushOutOnly, Burasagari::Forced, false));
-        // A set VectorCraft doesn't have takes the paragraph style's, and the paragraph says so.
+        // A set MOGA Vector doesn't have takes the paragraph style's, and the paragraph says so.
         assert_eq!(settings(b"/5 << /27 2 >>"), normal);
         assert!(para(b"/5 << /27 2 >>").kinsoku_custom);
         assert!(!para(b"/5 << /27 0 >>").kinsoku_custom && !para(b"/5 << >>").kinsoku_custom);
@@ -4447,7 +4447,7 @@ mod tests {
             assert_eq!(settings(unreadable), normal, "{}", String::from_utf8_lossy(unreadable));
             assert!(!para(unreadable).kinsoku_custom, "{}", String::from_utf8_lossy(unreadable));
         }
-        // Without any of the keys, VectorCraft's defaults.
+        // Without any of the keys, MOGA Vector's defaults.
         let bare = Texts { para_defaults: Val::Dict(BTreeMap::new()), para_sheets: vec![], kinsoku_sets: vec![], ..texts };
         let p = para_style(&bare.para(Some(&read(b"/5 << >>").unwrap())), 1.0);
         let d = ParaStyle::default();
@@ -4457,7 +4457,7 @@ mod tests {
     /// Key 21 is Roman Hanging Punctuation, key 26 Kurikaeshi Moji Shori and key 29 the Every-line
     /// Composer, or the Single-line Composer when false: the paragraph's own, else those of its style,
     /// Normal and the document. The styles come with them. Without the keys, and with values that
-    /// can't be read, VectorCraft's defaults.
+    /// can't be read, MOGA Vector's defaults.
     #[test]
     fn a_paragraph_keeps_its_hanging_repeat_and_composer_settings() {
         use serde_json::json;
@@ -4667,7 +4667,7 @@ mod tests {
         for def in &defs[4..] {
             assert_eq!(json!(def.attrs), json!({"left_indent": 6.0}), "{}", def.name);
         }
-        // In VectorCraft's own data the weight is that of the styles under it.
+        // In MOGA Vector's own data the weight is that of the styles under it.
         let own_defs = texts.paragraph_style_defs(2.0, &HashMap::new(), 1.0, true, &mut vec![]);
         assert_eq!((own_defs[3].name.as_str(), json!(own_defs[3].char_attrs)), ("Outlined", json!({"stroke": red})));
 
@@ -4880,7 +4880,7 @@ mod tests {
             [(NORMAL_CHAR_STYLE, normal), ("Bare", bare), ("Stroked", all(json!({}))), ("Turned", all(json!({"rotation": 45.0}))), ("Own", own)]
         );
 
-        // The style leaves the weight to Normal where Normal has it, and in VectorCraft's own data. One that
+        // The style leaves the weight to Normal where Normal has it, and in MOGA Vector's own data. One that
         // turns the stroke off has no weight.
         let (bare, weighed) = ("/57 false /63 1", format!("{stroke} /63 3"));
         let weighed = weighed.as_str();
@@ -7412,7 +7412,7 @@ mod tests {
         assert_eq!(kept("one\r", &[(4, false)], round), Some((vec![3], vec![])));
     }
 
-    /// Files VectorCraft saved before it wrote the composer give paragraphs none: the lines kept from
+    /// Files MOGA Vector saved before it wrote the composer give paragraphs none: the lines kept from
     /// them say so, and those of a paragraph with either composer don't.
     #[test]
     fn kept_lines_tell_that_the_file_gives_no_composer() {

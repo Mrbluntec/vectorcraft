@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-12-23 · **Last updated:** 2026-12-23 · **Change:** minor (tutorials and status-bar formats from #13529, #13536 and #13539; percentages unchanged; previously: Tamil (`ta`) catalog complete under the translation tests, AI-assisted, reviewed by native speakers; the web build fetches Noto Sans Tamil when the interface needs it; previously: number fields and command parameters read Devanagari, Gujarati and other Unicode digits, one digit set per number; previously patch: Arabic (`ar`): preparatory registration and 6-form CLDR plural routing; UI not exposed pending upstream `storytold/craft-i18n` catalog; Hindi catalog draft complete under the translation tests; contributor loanword terminology reviewed; wider proofreading welcome; Brazilian Portuguese: 154 rows for the strings the sibling catalogs translate — smart-filter and print presets, dimension lines, swatches, canvas messages; previously minor: Bosnian (`bs`): complete catalog; previously minor: Vietnamese text: stacked diacritics tested and attach in every form, #4491; previously: Catalan (`ca`) catalog added, complete under the tests)
 
-Per-language status of VectorCraft's interface. How the catalogs work and how to add a language:
+Per-language status of MOGA Vector's interface. How the catalogs work and how to add a language:
 [`development.md` › Localisation](development.md#localisation). Part of
 [target-app-parity.md](target-app-parity.md).
 
@@ -108,7 +108,7 @@ plus review. Native-speaker review is human work and isn't in the hours.
 | Finnish | `fi` | 8,074 rows, 1,975 of them `@msg` and 51 `@msgplural` (counted 2026-11-17 on `main` at `ee60c51fd9`): the untranslated report lists 1,974 missing messages for it; one/other plurals | full; AI-assisted, native proofreading pending |
 | Czech | `cs` | 9,761 rows, 3,742 of them `@msg` and 51 `@msgplural` (counted 2026-11-17 on `main` at `ee60c51fd9`): the untranslated report lists 222 missing Czech messages, and 15 messages that no checked language has a row for | catalog complete; render-site gaps reduced; native review pending |
 | Bosnian | `bs` | 7,227 rows, 1,205 of them `@msg` and 47 `@msgplural` (counted 2026-11-17 on `main` at `ee60c51fd9`): the untranslated report lists 113 missing menu strings, 66 `tl!` literals and 30 undo labels for it; not in `COMPLETE_MESSAGES`, so the report does not check its messages; one/few/other plurals | full; AI-assisted, native review pending |
-| Swedish | `sv` | 13,597 rows, including 5,749 `@msg` and 56 `@msgplural` rows. The catalog incorporates the Swedish VectorCraft translations from craft-i18n, starting with [#748](https://github.com/storytold/craft-i18n/pull/748); one/other plurals | full; native review welcome |
+| Swedish | `sv` | 13,597 rows, including 5,749 `@msg` and 56 `@msgplural` rows. The catalog incorporates the Swedish MOGA Vector translations from craft-i18n, starting with [#748](https://github.com/storytold/craft-i18n/pull/748); one/other plurals | full; native review welcome |
 | Bulgarian | `bg` | 8,940 rows, 2,143 of them `@msg` and 56 `@msgplural` (counted 2026-11-25 on `main` at `9d050d2b01`): in `COMPLETE_MESSAGES`, and the untranslated report lists 71 menu strings, 41 `tl!` literals, 13 undo labels, 45 swatch names and 1,933 messages for it; its messages are partial | full; AI-drafted, native review pending |
 | Greek | `el` | 8,003 rows, 1,972 of them `@msg` and 51 `@msgplural` (counted 2026-11-17 on `main` at `ee60c51fd9`): the untranslated report lists 1,974 missing messages for it | full; native review welcome |
 | Georgian | `ka` | 9,758 rows, 3,740 of them `@msg` and 49 `@msgplural` (counted 2026-11-15): menus, panels, dialogs and plurals (one count-neutral form); the untranslated report lists 1 missing Georgian message; reviewed by a native speaker | full |
@@ -144,7 +144,7 @@ translated.
 Number fields and command parameters given as text (MCP, the control channel, `addon.units.convert`) read the
 decimal digits of Unicode 16 (Devanagari `१२ mm`, Gujarati `૪૫*૨`, Bengali, Arabic-Indic, full-width). Units, arithmetic and the decimal
 comma work as they do with ASCII digits. One number mixing digit sets (`1२`) is refused. Both readers take their digits
-from craft-i18n (storytold/craft-libs#198 track 5): the dialog fields and parameters VectorCraft reads itself through
+from craft-i18n (storytold/craft-libs#198 track 5): the dialog fields and parameters MOGA Vector reads itself through
 `vectorcraft_doc::units` use `craft_i18n::ascii_digits`, and fields on the shared craft number field (the panels, and
 dialog rows such as Character Style Options › Tsume) use the shared reader (storytold/craft-libs#4872).
 

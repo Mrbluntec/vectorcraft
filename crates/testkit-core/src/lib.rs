@@ -1,4 +1,4 @@
-//! VectorCraft test helpers that do not need `vectorcraft-engine`, so the tests of the crates below
+//! MOGA Vector test helpers that do not need `vectorcraft-engine`, so the tests of the crates below
 //! the engine build without it. `vectorcraft-testkit` has the helpers that work on a session, and
 //! exports everything here under the same paths.
 //!

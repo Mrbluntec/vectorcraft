@@ -174,12 +174,12 @@ mod tests {
             "assert!(matches!(preview_checked(&newer), Err(FormatError::TooNew(7))));",
             "let bad = [\n    (json!({\"format\": \"vctracepresets\", \"version\": 2, \"presets\": []}).to_string(), \"newer\"),\n];",
             "let cases = vec![(json!({\"data\": file(json!({\"uiAccent\": \"blue\"})).replace(\"\\\"version\\\":1\", \"\\\"version\\\":2\")}), \
-             \"newer version of VectorCraft (version 2)\")];",
+             \"newer version of MOGA Vector (version 2)\")];",
             "assert!(matches!(open(&bytes), Err(QuickLookError::Format(FormatError::TooNew(8)))), \"{bytes:?}\");",
             "assert_eq!(read(&bytes), Err(Error::TooNew(3)));",
             "let bad = [(json!({\"version\": 2 /* previously \"version\": 99 */}), \"newer\")];",
             "let bad = [(json!({\"version\": 2 /* the next one */, \"presets\": []}), \"newer\")];",
-            "assert_eq!(read(r#\"{\"version\": 3}\"#).unwrap_err(), \"the action set file needs a later version of VectorCraft\");",
+            "assert_eq!(read(r#\"{\"version\": 3}\"#).unwrap_err(), \"the action set file needs a later version of MOGA Vector\");",
         ] {
             assert_eq!(in_test(body), 1, "{body}");
         }

@@ -1,4 +1,4 @@
-# VectorCraft MCP server
+# MOGA Vector MCP server
 
 > **Last updated:** 2026-12-19 · **Change:** `document.patch` needs the `uid`, `revision` and `identity` its client's copy came from (`document.inspect` reports `identity` too), refuses a stale patch and returns them for the next one; previously: `text.setFormat {composer}` and paragraph styles also take `balanced` and `standardBalanced`; existing values and responses unchanged; previously: `pattern.options {proportional}` keeps the tile's proportions when only `width` or `height` is given (#8566); previously: the open window takes agents again without the suite's `AI-MCP` flag: *Let AI agents use this window* in Preferences › AI Integrations (off by default) lets plain `vectorcraft-cli mcp` reach it; [Install and register](#install-and-register) sets up the open window and a headless server with both automation roots. Previously: plain `vectorcraft-cli mcp` finds the open window through the ArtCraft Launcher's AI agents switch (no port or token to configure), `--when-closed`, the `agent_folders` tool, Preferences › AI Integrations and `prefs.agents`; `--connect` is deprecated. Previously: Anchor Inspector: canceled Corner and Shared Edge option edits restore their opening values; previously: Production Preflight command and report coverage; previously: `text.setFormat {composer}` and paragraph styles also take `standardSingleLine` and `standardEveryLine` (#4935); existing values and responses unchanged. Previously: Pencil ignores Smart Guides and Snap to Point and shows no Smart Guides, #7252; no response-shape change. Previously: Pencil continuation, straight-line and closing cursors; scores and estimates unchanged; no response-shape change. Previously: Snap to Point with Smart Guides off draws no Smart Guides labels or lines, #7250; no response-shape change. Previously: Envelopes: a top object's side whose pieces are all one curve split at anchors follows that curve's parameter (#7097); existing response shapes retained.
 >
@@ -6,13 +6,13 @@
 
 `vectorcraft-cli mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server on stdio
 (newline-delimited JSON-RPC 2.0; see [Protocol](#protocol) for version negotiation). Agents use it to
-draw, inspect and look at VectorCraft documents.
+draw, inspect and look at MOGA Vector documents.
 
 It has three ways to run:
 
 | Mode | How | What works |
 |---|---|---|
-| **Open window** | `vectorcraft-cli mcp` while agents may use VectorCraft: *Let AI agents use this window* and *Allow Agent Control* on in *Edit › Preferences › AI Integrations* (see [Agents in the open window](#agents-in-the-open-window)); `--automation-read-root` or `--automation-write-root` make it headless instead | Everything. Each tool call goes to the open VectorCraft window, so you watch the app change live. |
+| **Open window** | `vectorcraft-cli mcp` while agents may use MOGA Vector: *Let AI agents use this window* and *Allow Agent Control* on in *Edit › Preferences › AI Integrations* (see [Agents in the open window](#agents-in-the-open-window)); `--automation-read-root` or `--automation-write-root` make it headless instead | Everything. Each tool call goes to the open MOGA Vector window, so you watch the app change live. |
 | **Headless** | `vectorcraft-cli mcp --headless` or with automation roots, or plain `mcp` while agents may not use the open window | An in-process engine session with a CPU renderer. Everything except the UI-only tools (`inspect_ui` or `ui_inspect`, `type_text`, `answer_dialog`, `open_panel`, `screenshot {window:true}` or `ui_screenshot`). |
 | **Remote** (deprecated) | `vectorcraft-cli mcp --connect 127.0.0.1:7979` with an [explicit loopback connection](#explicit-loopback-connection-deprecated) | Everything, over the [control protocol](control-protocol.md). `--connect` prints a deprecation line and goes away in a later release. |
 
@@ -24,20 +24,20 @@ and Retype, which stay in Window › Type. `ui.menu.list` gives the paths in use
 
 ## Agents in the open window
 
-The person lets agents use VectorCraft in *Edit › Preferences › AI Integrations*: **Let AI agents use this
+The person lets agents use MOGA Vector in *Edit › Preferences › AI Integrations*: **Let AI agents use this
 window** on (off by default; saved as `connectAgents`) and **Allow Agent Control** on (the default; off keeps
 agents out of the window, and plain `mcp` then runs headless, confined only by the automation roots on its command line: without them,
 its file commands open and save wherever the user can, so give the roots when the agent should be confined). **Control Port** is the port the window listens on (0, the default, picks a free one).
 Settings saved before `connectAgents` existed read it as off. The window follows a change at once, without a
-restart, also one saved from another VectorCraft window. Only the person
+restart, also one saved from another MOGA Vector window. Only the person
 changes these settings: a click, key or `prefs.agents` request from an agent or a `--control` client changes
 none of them. With the suite's `AI-MCP` flag, the ArtCraft Launcher's
 *Settings › AI agents* switch decides instead, the same for every Craft app, and the page shows the folders and
-the closed-app choice as well. VectorCraft writes no MCP client configuration of its own: the page has a setup
+the closed-app choice as well. MOGA Vector writes no MCP client configuration of its own: the page has a setup
 command and a JSON configuration to copy (see [The open window](#the-open-window)), and neither holds the port or
 the token. A copy that an agent's click asks for leaves the clipboard as it was.
 
-While agents may use VectorCraft, the open window serves its control channel on loopback and publishes
+While agents may use MOGA Vector, the open window serves its control channel on loopback and publishes
 `agent-connection.json` (port, process id, token file) in its settings folder; the token stays in
 `agent-control.token` there, readable by the user only. Plain `vectorcraft-cli mcp` reads that file before every tool
 call and authenticates with the challenge handshake (the window proves it holds the token first; the token
@@ -47,7 +47,7 @@ no longer use it (*Let AI agents use this window* or Allow Agent Control off, or
 the window stops listening and removes the file.
 
 Every file an agent's request opens or saves in the window stays inside the agent folders: those set in
-*Edit › Preferences › AI Integrations*, or `Documents/ArtCraft/Agents/VectorCraft` when none is set (made when
+*Edit › Preferences › AI Integrations*, or `Documents/ArtCraft/Agents/MOGA Vector` when none is set (made when
 first used). A request outside them is refused, as with `--automation-read-root`. The person at the keyboard
 is not confined, except in some dialogs. When the person answers a dialog that holds a path the agent supplied,
 the work stays inside the agent folders. To lift the limit, replace the paths the agent supplied or dismiss the
@@ -57,11 +57,11 @@ person's once they type another folder in it or choose one with Browse…, also 
 The [Control protocol](control-protocol.md) lists the other cases in which an answer is confined, and those that only
 dismissing the dialog lifts. The `agent_folders` tool tells the agent which folders it may use.
 
-While agents may use VectorCraft but it is closed, Preferences › AI Integrations chooses what plain `mcp`
-does: open VectorCraft and wait for it (the default), run the call in a session without a window confined to
-the agent folders, or answer with an error that asks to open VectorCraft. `--when-closed
+While agents may use MOGA Vector but it is closed, Preferences › AI Integrations chooses what plain `mcp`
+does: open MOGA Vector and wait for it (the default), run the call in a session without a window confined to
+the agent folders, or answer with an error that asks to open MOGA Vector. `--when-closed
 launch|headless|error` overrides the choice for one server. A session that went headless stays headless, so
-documents don't move under the agent. While agents may not use VectorCraft, plain `mcp` runs headless with
+documents don't move under the agent. While agents may not use MOGA Vector, plain `mcp` runs headless with
 only the folders given on its command line, as before. If no agent folder is set and the default folder cannot
 be created, a headless agent session has no file access. Its `agent_folders` response lists no folders.
 
@@ -73,7 +73,7 @@ launch, or authentication.
 With the `AI-MCP` flag, Preferences › AI Integrations shows the switch's state, the port agents connect on,
 Control Port (0: any free port), the two folders and the closed-app choice. Without the flag it shows *Let AI
 agents use this window*, Allow Agent Control and Control Port under a line saying how they let agents in; the folders and the closed-app
-choice keep their saved values (by default the folder above, and opening VectorCraft). The same settings are
+choice keep their saved values (by default the folder above, and opening MOGA Vector). The same settings are
 the UI command `prefs.agents {connectAgents?, allowAgentControl?, controlPort?, readRoot?, writeRoot?, whenAppClosed?}`, which agents' own requests and `--control` clients can read but not change: an agent can't grant or keep its own access. While the connection starts, the answer's `status` has `starting: true` and `port` is null. Once input injected through
 the control channel has reached the open Preferences window, OK and Apply in that window put the agent
 settings back as they were read and save none of them; the person changes them in a Preferences window
@@ -629,7 +629,7 @@ file names in `files`.
 ### Install the font
 
 On the desktop, click **Install** at the end of **Create Font** to build the font with the checks of an
-export and install it in the font store the Craft apps share. The font is in VectorCraft's font lists at once, and
+export and install it in the font store the Craft apps share. The font is in MOGA Vector's font lists at once, and
 in the other apps that read the store. It is a TTF, or an OTF when the drawing keeps CFF bearings from an import.
 
 The start of that row shows the status of the installed font. A screen reader announces each change of it once, the
@@ -1251,7 +1251,7 @@ command, with the arguments below. Nothing else needs to run first. There are tw
 
 ### The open window
 
-1. In VectorCraft, open *Edit › Preferences › AI Integrations*, turn on **Let AI agents use this window**, keep **Allow
+1. In MOGA Vector, open *Edit › Preferences › AI Integrations*, turn on **Let AI agents use this window**, keep **Allow
    Agent Control** on and click Apply. The window starts serving agents at once, on a free port (or the Control
    Port you set).
 2. On the same page, under *Connect an AI App*, press **Copy Setup Command** and run the copied command in a
@@ -1261,9 +1261,9 @@ command, with the arguments below. Nothing else needs to run first. There are tw
    for every folder (`--scope user`). When the window was started with `VECTORCRAFT_CONFIG_DIR`, both pass it on;
    a Nightly build refuses that variable, so its command names none.
    A Flatpak can't reach the agent folders until you grant them: run the `flatpak override` command in
-   [From an installed release](#from-an-installed-release) for each one, then close VectorCraft and open it again.
+   [From an installed release](#from-an-installed-release) for each one, then close MOGA Vector and open it again.
    If the AI app is already running the server, start a new session in it too.
-   After VectorCraft moves, or an update gives the AppImage file a new name, close VectorCraft and open it from its
+   After MOGA Vector moves, or an update gives the AppImage file a new name, close MOGA Vector and open it from its
    new place: the page keeps the path the app was started from. Then run
    `claude mcp remove --scope user vectorcraft` and the new command: `claude mcp add` refuses a name it already has.
    A `claude mcp add` command without `--scope`, like the ones below, registers the server only for the project
@@ -1284,18 +1284,18 @@ claude mcp add vectorcraft -- /absolute/path/to/vectorcraft-cli mcp
 {"mcpServers": {"vectorcraft": {"command": "/absolute/path/to/vectorcraft-cli", "args": ["mcp"]}}}
 ```
 
-Every tool call then goes to the open window, found through `agent-connection.json` in VectorCraft's settings
+Every tool call then goes to the open window, found through `agent-connection.json` in MOGA Vector's settings
 folder: no port or token goes into the client's configuration. The agent's files stay in the agent folders,
-`Documents/ArtCraft/Agents/VectorCraft` by default; the `agent_folders` tool names them. While VectorCraft is
+`Documents/ArtCraft/Agents/MOGA Vector` by default; the `agent_folders` tool names them. While MOGA Vector is
 closed, plain `mcp` opens it and waits for it; `--when-closed headless` or `--when-closed error` changes that
-for one server. In the release Flatpak the tool asks the host to run the same installed copy of VectorCraft,
+for one server. In the release Flatpak the tool asks the host to run the same installed copy of MOGA Vector,
 which needs the package's `--talk-name=org.freedesktop.Flatpak` and `--share=network` permissions. If the host
-can't start that copy, the call answers with an error; open VectorCraft yourself then. When the command has
+can't start that copy, the call answers with an error; open MOGA Vector yourself then. When the command has
 `--env=VECTORCRAFT_CONFIG_DIR=…`, give the absolute path of a folder that is the same one in every sandbox, not
 one in `/tmp`: the tool passes the value on to the copy it opens, which runs in a sandbox of its own. A Nightly build
 does not take that variable, and its tool does not pass it on. On Windows,
 a client that ends the tool's process tree when it closes also ends a window the tool opened while
-`VECTORCRAFT_CONFIG_DIR` was set. Open VectorCraft yourself to keep it open. With a client from the Microsoft
+`VECTORCRAFT_CONFIG_DIR` was set. Open MOGA Vector yourself to keep it open. With a client from the Microsoft
 Store, use a folder outside `%APPDATA%`: Windows puts files that such a client's window creates there in the
 client's own package. See [Agents in the open window](#agents-in-the-open-window).
 
@@ -1352,41 +1352,41 @@ The release packages ship `vectorcraft-cli` alongside the desktop app, so no bui
 
 | Install | CLI |
 |---|---|
-| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\VectorCraft\vectorcraft-cli.exe` by default (`C:\Program Files\ArtCraft\VectorCraft\vectorcraft-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
+| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\MOGA Vector\vectorcraft-cli.exe` by default (`C:\Program Files\ArtCraft\MOGA Vector\vectorcraft-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
 | Linux (deb, rpm) | `/usr/bin/vectorcraft-cli` |
-| Linux (Flatpak) | `/app/bin/vectorcraft-cli` inside the sandbox, run with `flatpak run --command=vectorcraft-cli ai.storyteller.vectorcraft` |
-| macOS | `VectorCraft.app/Contents/MacOS/vectorcraft-cli`, beside the app, where the ArtCraft Launcher finds it (`/Applications/VectorCraft.app` by default), or the separate `vectorcraft-cli-<version>-macos-<arch>.zip` release asset |
+| Linux (Flatpak) | `/app/bin/vectorcraft-cli` inside the sandbox, run with `flatpak run --command=vectorcraft-cli ec.moga.vector` |
+| macOS | `MOGA Vector.app/Contents/MacOS/vectorcraft-cli`, beside the app, where the ArtCraft Launcher finds it (`/Applications/MOGA Vector.app` by default), or the separate `vectorcraft-cli-<version>-macos-<arch>.zip` release asset |
 
 ```sh
 # Windows (PowerShell), default install folder
-claude mcp add vectorcraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\VectorCraft\vectorcraft-cli.exe" mcp
-# macOS, VectorCraft in /Applications (the default; put your own path to VectorCraft.app otherwise)
-claude mcp add vectorcraft -- "/Applications/VectorCraft.app/Contents/MacOS/vectorcraft-cli" mcp
+claude mcp add vectorcraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\MOGA Vector\vectorcraft-cli.exe" mcp
+# macOS, MOGA Vector in /Applications (the default; put your own path to MOGA Vector.app otherwise)
+claude mcp add vectorcraft -- "/Applications/MOGA Vector.app/Contents/MacOS/vectorcraft-cli" mcp
 # Linux (deb, rpm)
 claude mcp add vectorcraft -- /usr/bin/vectorcraft-cli mcp
 # Linux (Flatpak)
-claude mcp add vectorcraft -- flatpak run --command=vectorcraft-cli ai.storyteller.vectorcraft mcp
+claude mcp add vectorcraft -- flatpak run --command=vectorcraft-cli ec.moga.vector mcp
 # Linux (Flatpak, Nightly)
-claude mcp add vectorcraft -- flatpak run --command=vectorcraft-cli ai.storyteller.vectorcraft.nightly mcp
+claude mcp add vectorcraft -- flatpak run --command=vectorcraft-cli ec.moga.vector.nightly mcp
 ```
 
 For any other install, give the absolute path of its `vectorcraft-cli`.
 
 The Flatpak sees only the folders it is granted: Pictures, and a few folders read-only, not your home folder.
 Grant each folder you give as an automation root, and the agent folders (also the default one in Documents),
-before agents use them, for example `flatpak override --user --filesystem=/work/project ai.storyteller.vectorcraft`
+before agents use them, for example `flatpak override --user --filesystem=/work/project ec.moga.vector`
 (with the Nightly's id for the Nightly).
 
-These register the open window; add the two automation roots for a server without a window. Open VectorCraft
+These register the open window; add the two automation roots for a server without a window. Open MOGA Vector
 as usual (Dock, Start menu, desktop launcher) with agents allowed as in [The open window](#the-open-window).
 The server finds the window whenever it opens, unless the session already went headless (a call made while
-VectorCraft was closed, with the headless closed-app choice); such a session needs a new MCP session to use
+MOGA Vector was closed, with the headless closed-app choice); such a session needs a new MCP session to use
 the window.
 
 ### Explicit loopback connection (deprecated)
 
 If your setup still uses `--connect`, start the desktop app with a fixed port and an absolute path to a
-private token file. VectorCraft creates the file if it is missing and rejects an existing file that
+private token file. MOGA Vector creates the file if it is missing and rejects an existing file that
 other users can access.
 
 ```sh
@@ -1577,7 +1577,7 @@ the suite) keep the agent to the folders you give it:
   roots (with their `size` and `match`), a sought link's `path` outside them, and `folder` when the folder searched
   is outside them; `error` then gives the reason without the path (for example `the folder can't be read`). The
   rows keep their `name`, `ids`, family, style and status, and the counts stay. `text.addFontFiles` gives
-  `folder: null` when VectorCraft's Fonts folder is outside the read roots, and only the file name in `copied` and
+  `folder: null` when MOGA Vector's Fonts folder is outside the read roots, and only the file name in `copied` and
   `kept` `to` and in `skipped` `file` for a path outside them; the fonts are still copied. `text.documentFonts` and
   `text.useDocumentFonts` give only the file name of a font file outside them.
 - `prefs.get`, `prefs.list`, `prefs.set` and `prefs.reset` show a folder preference outside the read roots
@@ -1726,7 +1726,7 @@ the suite) keep the agent to the folders you give it:
   field in Preferences, chooses OK, and then sets the folder again; typing the same path before choosing OK changes
   nothing. A client without roots can lift it too, with `prefs.set` to an empty value and then to the folder. A client
   under roots can't: the folder it sets is confined again, also when it sets it in the Preferences dialog. The app's own
-  folders (preferences, Data Recovery, the User Defined library folders, VectorCraft's Fonts and Font List folders) are not
+  folders (preferences, Data Recovery, the User Defined library folders, MOGA Vector's Fonts and Font List folders) are not
   confined. These commands that act on a file there are confined: `stroke.arrowheads.edit` and
   `stroke.arrowheads.reload` refuse an arrowheads file outside the read roots, and `stroke.arrowheads.list` gives its
   `file` as `null` there (see [Arrowheads](#arrowheads)); `file.newProfiles.edit` needs read and write access to the
@@ -2181,7 +2181,7 @@ In `paint.setFill` and `paint.setStroke`, `pattern` names a pattern of the docum
 `patternMatrix` places it: the six numbers `[a, b, c, d, e, f]` that take the pattern's own coordinates to document
 coordinates, the identity when it is left out. For an object selected in a symbol instance, type included, the matrix
 goes to the symbol's own coordinates, as in `symbol.instance.setAppearance`, and a graph that draws its labels again places the pattern from each label's own origin; both
-are VectorCraft's own rules. A `pattern` that the document does not have, one next to a `color`, `swatch`, `tint`,
+are MOGA Vector's own rules. A `pattern` that the document does not have, one next to a `color`, `swatch`, `tint`,
 `gradient` or a `none` of true, a `patternMatrix` without a `pattern`, and a matrix that is not six finite numbers or that
 cannot be undone are errors, and nothing changes. A `none` of false is ignored. It is also an error to give a `pattern` for the characters of type that has no place for it, such
 as type flattened to a line, whose characters take a pattern `swatch` all the same. `livePaint.fill`, `livePaint.strokeEdge` and the `fill` and `stroke` of
@@ -2196,11 +2196,11 @@ a `tint` next to a `pattern` (inside `paint` for `swatch.edit`), but use the `pa
 paint it replaces.
 On type too a pattern `swatch` keeps the placement of the pattern it replaces (a graph's labels keep it
 until the graph draws them again, as with `patternMatrix`). A swatch that an opened file gave a placement of its own
-uses that one. An object selected in a symbol instance is the exception, as VectorCraft's own rule: a swatch without a
+uses that one. An object selected in a symbol instance is the exception, as MOGA Vector's own rule: a swatch without a
 placement resets the scale and offset of the pattern there, to the symbol's own coordinates, or to the text's for type.
 A color read this way (a fill or stroke color, a swatch's, an artboard's or new type's color, and the other colors
 commands read in these forms) that is given as a hex color with an alpha part (`#rrggbbaa` or `#rgba`, with or without
-the `#`) is an error and changes nothing, as VectorCraft's own rule. So is a color with a component too large to store
+the `#`) is an error and changes nothing, as MOGA Vector's own rule. So is a color with a component too large to store
 as a 32-bit float, such as `{"c": 1e300, "m": 0, "y": 0, "k": 0}`. The `color` of Drop Shadow, Inner Glow, Outer Glow
 and Shift to Color is read differently and takes `#rrggbbaa`, as described below.
 For `draw_shape` and `draw_path`, omitted paint fields inherit the current [new-art appearance](#new-art). Both
@@ -2419,7 +2419,7 @@ and `picker: true` sends the color to the open Color Picker. A cancel leaves the
 Escape, a click of another mouse button or switching to another window cancels, and a screen that can't be copied shows "the screen
 color sampler failed" in the status bar and ends the wait. On Linux, a session without a portal that has PickColor
 shows "this system has no screen color sampler" in the status bar, a portal that does not return from the call
-within 25 seconds (VectorCraft's own limit) or leaves the bus before it answers shows "the screen color sampler
+within 25 seconds (MOGA Vector's own limit) or leaves the bus before it answers shows "the screen color sampler
 did not answer", and a portal that ends the request in another way shows "the screen color sampler failed"; each
 ends the wait, so the sampler can be shown again. The BSDs and headless sessions have no screen color sampler.
 An Eyedropper press that the person at the computer lets go outside the window samples the color under the release too;
@@ -2440,14 +2440,14 @@ cannot be captured, the press acts at once.
 | `draw_path` | `{points \| d, closed?, fill?, stroke?, strokeWidth?, dash?, cap?, join?, opacity?, name?, effects?}` | `points` is `[[x,y],…]` or `[{x,y,in?,out?,smooth?},…]`. `d` is SVG path data. The options are below. |
 | `draw_shape` | `{shape, …geometry, fill?, stroke?, strokeWidth?, dash?, cap?, join?, opacity?, name?, effects?}` | `rectangle`/`ellipse`: `x,y,width,height` (plus `radius` for corners; an ellipse takes `anchors`, 2–1000, default 4). `polygon`: `cx,cy,radius,sides`. `star`: `cx,cy,radius1,radius2,points`. Polygons and stars take `rotation` in degrees clockwise (0: a corner or point straight up). `line`: `x1,y1,x2,y2`. |
 | `set_paint` | `{fill?, stroke?, strokeWidth?, ids?}` | Applies to the selection (or `ids`) and becomes the default for new art, as one undo step; when one of them is refused, none is kept. Two or more run as one `command.batch`, which first keeps a drag in progress as its own undo step and drops a dialog's live preview, also when it is then refused. Returns `{applied, objects}`: `objects` is the number of objects painted, as the `objects` of the `paint.setFill`, `paint.setStroke` and `stroke.set` replies (the largest of them): a selected group counts the objects inside it. When it is 0, a `note` says that only the paint for new art changed. When some of those commands painted objects and others painted none (a fill while the Shape Builder is the active tool, say), `unpainted` lists the commands that painted none, with a `note`. |
-| `press_key` | `{key, mods?}` | Remote: a real key event. While a tool's on-canvas value box has the keys, a Paste or Paste Without Formatting shortcut types the first line of the system clipboard's text in the active value; after a Copy or Cut whose formats could not be written to the system clipboard, while the clipboard still holds the text it held then, it types that copy's text instead. A paste pressed while VectorCraft is still writing a Copy or Cut types the clipboard's text after the write, so the reply can come first; a key the box takes before then cancels the paste, and the status bar says so. While the box shows a value, Select All selects the active value's typed text, so the next character replaces it, Copy puts the active value's text as the box shows it on the system clipboard, and Cut does the same and empties a typed value; the document does not change. Headless: runs the command or tool bound to that shortcut, or sends the key to the busy tool (digits too: `5` while dragging with the Perspective Selection tool; `e` while dragging a Selection or Group Selection marquee; `c` and `f` while dragging out an arc; `f`, `v`, `x` and `c` while dragging out a rectangular or polar grid). While a tool's on-canvas value box is open (the Circle tool's Diameter and Angle), a Paste or Paste Without Formatting shortcut fails instead of pasting objects, since headless has no system clipboard; type the value instead. While that box shows a value, a Copy or Cut shortcut fails for the same reason, and a Select All shortcut selects the active value's typed text and replies `{handledBy: "tool"}`. |
+| `press_key` | `{key, mods?}` | Remote: a real key event. While a tool's on-canvas value box has the keys, a Paste or Paste Without Formatting shortcut types the first line of the system clipboard's text in the active value; after a Copy or Cut whose formats could not be written to the system clipboard, while the clipboard still holds the text it held then, it types that copy's text instead. A paste pressed while MOGA Vector is still writing a Copy or Cut types the clipboard's text after the write, so the reply can come first; a key the box takes before then cancels the paste, and the status bar says so. While the box shows a value, Select All selects the active value's typed text, so the next character replaces it, Copy puts the active value's text as the box shows it on the system clipboard, and Cut does the same and empties a typed value; the document does not change. Headless: runs the command or tool bound to that shortcut, or sends the key to the busy tool (digits too: `5` while dragging with the Perspective Selection tool; `e` while dragging a Selection or Group Selection marquee; `c` and `f` while dragging out an arc; `f`, `v`, `x` and `c` while dragging out a rectangular or polar grid). While a tool's on-canvas value box is open (the Circle tool's Diameter and Angle), a Paste or Paste Without Formatting shortcut fails instead of pasting objects, since headless has no system clipboard; type the value instead. While that box shows a value, a Copy or Cut shortcut fails for the same reason, and a Select All shortcut selects the active value's typed text and replies `{handledBy: "tool"}`. |
 | `type_text` | `{text}` | Remote only. |
 | `answer_dialog` | `{set?: [{field, value?}], action?}` | Remote only. Sets fields of the app's open dialog in the order given with one `ui.dialog.set {fields, action?}` (a missing `value` is `null`). The app stores all of them or none, then answers that same dialog with `action` in the same request: `confirm` (OK) or `cancel`. Another connection cannot open a dialog between the two steps. An app older than 0.24.0 ignores the `action` of a `ui.dialog.set`, so `answer_dialog` then sends a separate `ui.dialog.confirm` or `ui.dialog.cancel`. That request answers whichever dialog is open when it arrives, so a dialog that another client or the user opens between the two requests is answered instead. When the app refuses the `ui.dialog.set`, for example because no dialog is open, the call is an error and the dialog is not confirmed or canceled. `set` takes the fields that `ui.dialog.set` takes ([Control protocol](control-protocol.md)): of the `__` fields, only the dialog's controls held under a `__` name (such as Transform Each's `__constrain` or the Preferences `__search`). A question that asks before a command runs, and the parameter dialog of a command, do not take the command or its fixed parameters as fields: `__command`, `__params` and any other field the dialog does not take are refused (in most dialogs "unknown field `<field>`"), so OK runs what the dialog was opened for. `action` alone is sent as `ui.dialog.confirm` or `ui.dialog.cancel`. Give `set`, `action` or both; `set` holds at most 256 fields. `inspect_ui` shows the open dialog and its fields as `ui.dialog`. Returns `{dialog, result}`: the dialog after the fields were set (or `null`; under a read root, Preferences leaves out the folder preferences outside it, as `inspect_ui` does) and the reply to `confirm` or `cancel` (or `null`). When OK in Swatch Conflict moves to the next conflict, `result` is `null` and the dialog stays open, so use `inspect_ui` to see whether another answer is needed and check the paste separately (for example, with `inspect_document`). After `invoke_menu` `app.quit`, `file.close` or `file.closeAll` replies `{"pending": "saveChanges"}`, `{action: "confirm"}` saves, `{set: [{field: "choice", value: "dontSave"}], action: "confirm"}` closes without saving, and `{action: "cancel"}` cancels the close or quit. `choice` takes `save`, `dontSave` or `cancel`; while more modified documents wait to be asked about, adding `{field: "applyToAll", value: true}` to `set` gives the same answer for each of them. |
 | `invoke_menu` | `{command, params?}` | Invokes a menu item by command id. In the desktop app, while a tool's on-canvas value box has the keys, `edit.paste` and `edit.pasteWithoutFormatting` without `params`, or with `params` null or an empty object, type the first line of the clipboard's text, trimmed, in the box as the menu items do, leaving out the characters the value does not take, and reply `{handledBy: "valueBox"}`, or fail with "The clipboard holds no text to paste", "The value box took none of the pasted text" or, while another app holds the clipboard open, "Couldn't paste from the clipboard: another app is using the clipboard. Try pasting again."; with a non-empty `params` object, and through `run_command`, they paste objects. While the box also shows a value, `select.all`, `edit.copy` and `edit.cut` without `params`, or with `params` null or an empty object, act on its active value as the shortcuts do (`press_key`) and reply `{handledBy: "valueBox"}`, or fail with the tool's error when it refuses the edit; with a non-empty `params` object, and through `run_command`, they act on the document. A paste, `select.all` and `edit.cut` in the box cancel a paste shortcut whose text has not been typed yet, and the status bar says so; `edit.copy` leaves one whose clipboard read is running or done, and cancels one that still waits for an earlier Copy or Cut to be written, which it replaces. UI commands such as `view.*` and `window.*` are in `command_list` with `ui: true`; running them needs the desktop app (`--connect`). With an active document in the desktop app, a plug-in command with parameters opens its own dialog when given no `params` or only `ids`. If no document is active, `invoke_menu` runs the plug-in command directly as `engine.execute` does. The app refuses `attributes.openUrl`, `file.export.svg.browser`, `file.saveForWeb.browser` and `file.showPackage` for every control and MCP request, since each opens another app, so the headless error for them does not suggest `--connect`. |
 | `open_panel` | `{panel}` | Remote only. `panel` is a panel id (`layers`, `swatches`, `colorGuide`, …, as `window.panel` takes) or its display label (`"Color Guide"`), in any case. |
 | `screenshot` | `{path?, scale?, artboard?, window?, max_side?, viewport?, traceViews?}` | Returns MCP image content (`image/png`, base64) plus a text block. Renders the artboard with the pixels of a PNG `export` with `background: "white"` at the same scale; `traceViews:true` draws Image Trace objects in the view set with `imageTrace.setView`, as in the app's window. An artboard render draws linked images and placed documents from their files and the artboard's background color behind its art, leaves out the temporary layer of symbol or opacity mask editing, and its text block has `warnings` when a PNG `export` gives them, in its order and wording: type on the artboard that doesn't fit its frame, a stroke outline drawn with its inner lobes, an image that couldn't be decoded and is missing from the picture, a Rasterize image made at the resolution of the drawing around it, type in a font or style that isn't available, and a linked file that can't be read (its preview is drawn). `window:true` captures the app window (remote only), as `ui_screenshot` does, and `max_side` (1–4096, window captures only) scales the returned image down as described for `ui_screenshot`. `viewport` (window captures only) names the window to capture, as described for `ui_screenshot`. With `path` the backend (the headless session or the app) writes the PNG there too; a window capture written there keeps its full size with `max_side`. An app that does not send the image back writes a window capture without `path` to a file in a new folder inside the system's temporary folder (on Unix only the user can open it); the server reads the file and then removes the folder, also when the capture or the read fails. |
-| `open_file` | `{path, importer?, params?}` | Opens any readable file as a new active document: `.vectorcraft`/`.drawcraft`, `.vctemplate`, `.svg`/`.svgz`, `.pdf`/`.ai`, `.ait`, `.eps`/`.epsf`, `.ps`, `.dxf`, `.emf`, `.wmf`, PICT (`.pct`/`.pic`/`.pict`, and a version 2 picture of any extension but `.txt`), binary CGM (`.cgm`, and a binary CGM of any extension but `.txt`), HP-GL (`.plt`/`.hpgl`/`.hgl`/`.hpg`, and a file of an extension no other format reads that starts with plotter instructions), PNG (`.png`/`.pns`), JPEG (`.jpg`/`.jpeg`/`.jpe`/`.jfif`/`.jfi`/`.jif`), GIF, WebP, TIFF, BMP (`.bmp`/`.dib`/`.rle`), Targa (`.tga`/`.vda`/`.icb`/`.vst`), PCX, Pixar (`.pxr`), JPEG 2000 (`.jpf`/`.jpx`/`.jp2`/`.j2k`/`.j2c`/`.jpc`), HEIC/HEIF (`.heic`/`.heif`), AVIF (`.avif`, in native builds), JPEG XL (`.jxl`), PSD (`.psd`/`.pdd`)/PSB (an image opens as a document of its pixel size; a PSD or PSB file with its layers as layers, or as its merged image through `run_command document.open` with `layers: false`; a JPEG XL file as its first frame), CDR drawings of versions 1 to 27 (`.cdr`, `.cdt`), CMX files with 32-bit coordinates (`.cmx`), layered raster `.pcraft` documents (as one image at the canvas size; a warning says when only the smaller preview could be read), DWG drawings (`.dwg`, `.dws`, `.dwt`). When the file is a picture that opens as a single image object (including one wrapped in its file's clipping group), the reply has `imageId`, the image object's id, so `image.info` and `imageTrace.make` can use it without changing the selection; `imageId` comes when the file is read, not when an open document is brought to the front (`activated: true`). When an open document was opened from or saved to this file, under this or another spelling of its path, it comes to the front with its unsaved edits instead, and the reply is `{index, title, fileInfoTitle, format, warnings: [], activated: true}`, without `restored` and the link lists that reading a file gives; of several such documents the active one stays in front. In the desktop app, while a dialog, a question or a drag holds the active document, the reply is `null` instead: the open document comes to the front once that ends, and no second reply is sent. When the file is the open document's own file, it is not read again even if another program has changed it. To read it into a new document, specify `importer` or use `run_command document.open`. A document converted from a file Save does not write back to (a PNG, a `.ai` without its VectorCraft document) counts until it is saved under a name, and `format` is then the file's. That file opens as a new document if it has changed on disk since conversion, if the document was opened with import options (some pages of a PDF, the layers of a PSD file, a DXF layout, also when a dialog asked for them), or if `params` contains at least one value (`null` and `{}` do not count). Templates (`.vctemplate`, `.ait`, `.cdt`, `.dwt`) open as a new untitled document. A text, RTF or Word file (`.txt`, `.rtf`, `.docx`, `.doc`) opens as a new letter-size document named after the file, its text area type 36 pt inside the artboard as `file.place` sets it; `run_command document.open` with `text` gives a `.txt` file's Text Import Options, and Save asks for a name. A `.txt` file without text, and an RTF file that ends inside a group, are refused and open nothing. A file with one of those extensions that starts with a PDF header or an Affinity signature opens as that format instead. PDF, `.ai` and SVG files saved with Preserve Editing reopen as the document they carry. The reply for a file that is read is `document.open`'s: its `warnings` say what didn't come in as it was (an EPS whose PostScript can't be read opens as its preview, and the warning names the PostScript error, the operator and the procedure). A file of an extension only an installed importer plug-in lists opens with that importer ([Plug-ins](#plug-ins)); `importer: "plugin.<id>"` opens the file with the importer it names, which must list the file's extension, also one a built-in format reads (in the app, as File › Open With does), and `params` gives that importer's parameters (their defaults when omitted). `run_command document.formats` lists the formats. |
-| `save_file` | `{path?, compress?, version?, preview?, precision?, options?, acknowledgeLoss?}` | Runs `document.save`: the document's own file in its own format (native `.vectorcraft` unless it was opened from or saved as SVG, PDF or a restorable `.ai`; then `warnings` say what that format loses). A document that `library.editGraphic` or `library.editText` opened, saved without a path, format or option (other than `acknowledgeLoss`) while it has no file of its own and its library holds the item, puts its art or text back into the library instead of a file, and the reply is `{library, kind: "graphic" or "text", item, name, warnings}`. A path's extension picks the format (`.vectorcraft`, `.vctemplate`, `.pdf`, `.svg`, `.svgz`, `.ai`: a PDF carrying the native document, which reopens editable; `.eps`: by default one file whose bounding box fits the visible art, the first artboard when no art shows; `options.useArtboards: true` makes the chosen artboard the page and, with two or more chosen, the file at the path is the central file of the visible art and each artboard is also written to `<name>_<artboard>.eps` beside it, listed in the reply's `files`). For a native file, `compress: true` gzips it (default: the `useCompression` preference, Preferences › File Handling › Use Compression), `version` (1 to 6; default: in a save in the document's current format that gives no option the format reads, the version of the document's last save since it was opened or created, when its canvas still goes with it; otherwise 6 for a document on an infinite canvas and 5 for one on a standard canvas) writes it for an older VectorCraft (1 and 2 are never compressed, and `version: 2` with `compress: true` is an error; a document on an infinite canvas can't be written below version 6, and an older version is an error; versions 1 to 4 get each live star as a plain path of its outline, without its point count and ratio, and versions 1 to 3 get placed documents as the art they show), a PNG of the first artboard is embedded unless `preview: false` is given or remembered, and `precision` (0 to 9) rounds path anchors and handles to that many decimal places for that save only (colors, transforms and type stay exact). `options` passes the format's save options as `run_command document.formats` lists them. When `compress`, `version`, `preview` or `precision` is given both at the top level and in `options` with different values, the call is an error (`` `compress: true` and `options.compress: false` disagree: give the option once ``) and nothing is written. A key in `options` that no save format takes is an error, and nothing is written (see Parameter keys). The save drops each option the written format doesn't read. The reply's `warnings` then name each such option given (for example `` `compress` was not used: SVG files don't read it `` for an `.svg` path, and `` `options.preview` was not used: … `` for a key in `options`; a PDF-compatible `.ai` file reads `compress` but not `version`, `preview`, `precision`, `outlineText`, `hiddenObjects`, `transparentImages` or `preserveEditing`, and a legacy `.ai` file reads only its own options). For a `.ai` file, these warnings name the kind of `.ai` written: a legacy .ai (version 7) for `aiVersion: "7"`, a non-PDF-compatible .ai for `pdfCompatible: false`, and a PDF-compatible .ai otherwise, including a save that reuses the options the document was last saved with. `run_command document.save` and the other save commands refuse any option given beside the path and in `options` with different values, and give the same warnings for each key given beside the path or in `options` that the file doesn't read. The headless session and the app receive the same `app.save` params, and the app is also sent `wait: true`: the call returns once the file is written, or with the error (such as a path outside the write root), even with Background Save on. When the save asks first (the question before replacing a file that opened with losses, or on macOS and Linux the file dialog for an untitled document without `path`), the reply is `{pending}` or `"cancelled"` as before, and the save that runs after the answer uses the Background Save preference. `acknowledgeLoss: true` replaces a file that opened with losses without asking. The default (`false`, omitted or `null`) keeps that safeguard. A list of up to 2,000 absolute paths accepts the loss for a file only if the list includes its real path. Other values are errors. Location refusals return `READ_ONLY_LOCATION: <reason>` without a fallback panel for automation; see [Save location errors](#save-location-errors). In the desktop app, a save that runs in the background shows in the progress window after 0.4 s with a moving bar. `file.cancelSave` stops every such save before it replaces its file → `{cancelled: n}`: the file stays as it was, and the document keeps its file and format and stays modified. A save whose file was already being replaced finishes and is reported as saved. `file.saveInBackground` closes the window while the saves go on → `{hidden: n}`. |
+| `open_file` | `{path, importer?, params?}` | Opens any readable file as a new active document: `.vectorcraft`/`.drawcraft`, `.vctemplate`, `.svg`/`.svgz`, `.pdf`/`.ai`, `.ait`, `.eps`/`.epsf`, `.ps`, `.dxf`, `.emf`, `.wmf`, PICT (`.pct`/`.pic`/`.pict`, and a version 2 picture of any extension but `.txt`), binary CGM (`.cgm`, and a binary CGM of any extension but `.txt`), HP-GL (`.plt`/`.hpgl`/`.hgl`/`.hpg`, and a file of an extension no other format reads that starts with plotter instructions), PNG (`.png`/`.pns`), JPEG (`.jpg`/`.jpeg`/`.jpe`/`.jfif`/`.jfi`/`.jif`), GIF, WebP, TIFF, BMP (`.bmp`/`.dib`/`.rle`), Targa (`.tga`/`.vda`/`.icb`/`.vst`), PCX, Pixar (`.pxr`), JPEG 2000 (`.jpf`/`.jpx`/`.jp2`/`.j2k`/`.j2c`/`.jpc`), HEIC/HEIF (`.heic`/`.heif`), AVIF (`.avif`, in native builds), JPEG XL (`.jxl`), PSD (`.psd`/`.pdd`)/PSB (an image opens as a document of its pixel size; a PSD or PSB file with its layers as layers, or as its merged image through `run_command document.open` with `layers: false`; a JPEG XL file as its first frame), CDR drawings of versions 1 to 27 (`.cdr`, `.cdt`), CMX files with 32-bit coordinates (`.cmx`), layered raster `.pcraft` documents (as one image at the canvas size; a warning says when only the smaller preview could be read), DWG drawings (`.dwg`, `.dws`, `.dwt`). When the file is a picture that opens as a single image object (including one wrapped in its file's clipping group), the reply has `imageId`, the image object's id, so `image.info` and `imageTrace.make` can use it without changing the selection; `imageId` comes when the file is read, not when an open document is brought to the front (`activated: true`). When an open document was opened from or saved to this file, under this or another spelling of its path, it comes to the front with its unsaved edits instead, and the reply is `{index, title, fileInfoTitle, format, warnings: [], activated: true}`, without `restored` and the link lists that reading a file gives; of several such documents the active one stays in front. In the desktop app, while a dialog, a question or a drag holds the active document, the reply is `null` instead: the open document comes to the front once that ends, and no second reply is sent. When the file is the open document's own file, it is not read again even if another program has changed it. To read it into a new document, specify `importer` or use `run_command document.open`. A document converted from a file Save does not write back to (a PNG, a `.ai` without its MOGA Vector document) counts until it is saved under a name, and `format` is then the file's. That file opens as a new document if it has changed on disk since conversion, if the document was opened with import options (some pages of a PDF, the layers of a PSD file, a DXF layout, also when a dialog asked for them), or if `params` contains at least one value (`null` and `{}` do not count). Templates (`.vctemplate`, `.ait`, `.cdt`, `.dwt`) open as a new untitled document. A text, RTF or Word file (`.txt`, `.rtf`, `.docx`, `.doc`) opens as a new letter-size document named after the file, its text area type 36 pt inside the artboard as `file.place` sets it; `run_command document.open` with `text` gives a `.txt` file's Text Import Options, and Save asks for a name. A `.txt` file without text, and an RTF file that ends inside a group, are refused and open nothing. A file with one of those extensions that starts with a PDF header or an Affinity signature opens as that format instead. PDF, `.ai` and SVG files saved with Preserve Editing reopen as the document they carry. The reply for a file that is read is `document.open`'s: its `warnings` say what didn't come in as it was (an EPS whose PostScript can't be read opens as its preview, and the warning names the PostScript error, the operator and the procedure). A file of an extension only an installed importer plug-in lists opens with that importer ([Plug-ins](#plug-ins)); `importer: "plugin.<id>"` opens the file with the importer it names, which must list the file's extension, also one a built-in format reads (in the app, as File › Open With does), and `params` gives that importer's parameters (their defaults when omitted). `run_command document.formats` lists the formats. |
+| `save_file` | `{path?, compress?, version?, preview?, precision?, options?, acknowledgeLoss?}` | Runs `document.save`: the document's own file in its own format (native `.vectorcraft` unless it was opened from or saved as SVG, PDF or a restorable `.ai`; then `warnings` say what that format loses). A document that `library.editGraphic` or `library.editText` opened, saved without a path, format or option (other than `acknowledgeLoss`) while it has no file of its own and its library holds the item, puts its art or text back into the library instead of a file, and the reply is `{library, kind: "graphic" or "text", item, name, warnings}`. A path's extension picks the format (`.vectorcraft`, `.vctemplate`, `.pdf`, `.svg`, `.svgz`, `.ai`: a PDF carrying the native document, which reopens editable; `.eps`: by default one file whose bounding box fits the visible art, the first artboard when no art shows; `options.useArtboards: true` makes the chosen artboard the page and, with two or more chosen, the file at the path is the central file of the visible art and each artboard is also written to `<name>_<artboard>.eps` beside it, listed in the reply's `files`). For a native file, `compress: true` gzips it (default: the `useCompression` preference, Preferences › File Handling › Use Compression), `version` (1 to 6; default: in a save in the document's current format that gives no option the format reads, the version of the document's last save since it was opened or created, when its canvas still goes with it; otherwise 6 for a document on an infinite canvas and 5 for one on a standard canvas) writes it for an older MOGA Vector (1 and 2 are never compressed, and `version: 2` with `compress: true` is an error; a document on an infinite canvas can't be written below version 6, and an older version is an error; versions 1 to 4 get each live star as a plain path of its outline, without its point count and ratio, and versions 1 to 3 get placed documents as the art they show), a PNG of the first artboard is embedded unless `preview: false` is given or remembered, and `precision` (0 to 9) rounds path anchors and handles to that many decimal places for that save only (colors, transforms and type stay exact). `options` passes the format's save options as `run_command document.formats` lists them. When `compress`, `version`, `preview` or `precision` is given both at the top level and in `options` with different values, the call is an error (`` `compress: true` and `options.compress: false` disagree: give the option once ``) and nothing is written. A key in `options` that no save format takes is an error, and nothing is written (see Parameter keys). The save drops each option the written format doesn't read. The reply's `warnings` then name each such option given (for example `` `compress` was not used: SVG files don't read it `` for an `.svg` path, and `` `options.preview` was not used: … `` for a key in `options`; a PDF-compatible `.ai` file reads `compress` but not `version`, `preview`, `precision`, `outlineText`, `hiddenObjects`, `transparentImages` or `preserveEditing`, and a legacy `.ai` file reads only its own options). For a `.ai` file, these warnings name the kind of `.ai` written: a legacy .ai (version 7) for `aiVersion: "7"`, a non-PDF-compatible .ai for `pdfCompatible: false`, and a PDF-compatible .ai otherwise, including a save that reuses the options the document was last saved with. `run_command document.save` and the other save commands refuse any option given beside the path and in `options` with different values, and give the same warnings for each key given beside the path or in `options` that the file doesn't read. The headless session and the app receive the same `app.save` params, and the app is also sent `wait: true`: the call returns once the file is written, or with the error (such as a path outside the write root), even with Background Save on. When the save asks first (the question before replacing a file that opened with losses, or on macOS and Linux the file dialog for an untitled document without `path`), the reply is `{pending}` or `"cancelled"` as before, and the save that runs after the answer uses the Background Save preference. `acknowledgeLoss: true` replaces a file that opened with losses without asking. The default (`false`, omitted or `null`) keeps that safeguard. A list of up to 2,000 absolute paths accepts the loss for a file only if the list includes its real path. Other values are errors. Location refusals return `READ_ONLY_LOCATION: <reason>` without a fallback panel for automation; see [Save location errors](#save-location-errors). In the desktop app, a save that runs in the background shows in the progress window after 0.4 s with a moving bar. `file.cancelSave` stops every such save before it replaces its file → `{cancelled: n}`: the file stays as it was, and the document keeps its file and format and stays modified. A save whose file was already being replaced finishes and is reported as saved. `file.saveInBackground` closes the window while the saves go on → `{hidden: n}`. |
 | `export` | `{path?, format?, scale?, artboard?, range?, selection?, outlineText?, options?, acknowledgeLoss?}` | `svg`, `svgz`, `pdf`, `ai` (the PDF-compatible `.ai` that Save writes, which carries the document when every artboard is written in order), `eps`, `dxf`, `dwg` (unavailable in web and FreeBSD on 64-bit ARM builds), `emf`, `wmf`, `pict` (a QuickDraw `.pct` picture), `hpgl` (a `.plt` plot file for plotters and cutters), `png`, `jpg`, `webp`, `jxl` (lossless JPEG XL), `gif`, `png8` (an indexed `.png`), `tiff`, `bmp`, `tga`, `psd` (layered), `txt` (the document's text), `vectorcraft` or `template` (a native template). The tool's `format` enum and `document.formats` list them, generated from the engine's format table. When `format` is omitted, it comes from the path's extension. PDF and `.ai` write one page per artboard: all of them, or `artboard` (0-based) / `range` (`"1-3, 5"`, 1-based). SVG and SVGZ write one file per chosen artboard. EPS writes one file of the visible art; with `artboard`, `range`, `options.artboards` or `options: {"useArtboards": true}` it writes one file per chosen artboard, after a central file of the visible art when there are two or more, and `useArtboards: false` keeps the one file. Rasters, DXF, EMF, WMF, PICT and HP-GL write one artboard, or one file per chosen artboard with `options: {"useArtboards": true}`. Rasters also take `options: {"rect": [x, y, width, height]}` (page points, y down): that area of the page at the given `ppi`/`scale`, without an artboard and without changing the document; it is refused with `artboard`, `artboards`, `range` or `useArtboards`, with a non-positive or non-finite size, and for non-raster formats. `options` carries more format options (e.g. `{"quality": 80}` for JPEG). `selection: true` exports the selected objects cropped to their bounds (the reply adds their `bounds`, and reports `format` and the encoder's `warnings` as a whole-document export does); `outlineText: true` writes SVG text as paths. Template layers are left out (in rasters, PDF, SVG, EPS, DXF, DWG, EMF, WMF, PICT, HP-GL and CMX, a layer's own fills, strokes and effects are drawn without its template sublayers), live effects are kept, and exporting `vectorcraft` never changes the document's path. `acknowledgeLoss: true` allows export to replace a file that opened with losses. The default (`false`, omitted or `null`) blocks that replacement. Other values are errors, including in `options`. A top-level `true` or `false` replaces the value in `options`. Without `path` the bytes come back as `dataBase64`. Both backends run the same `document.export` call. |
 | `add_text` | `{text, x?, y?, width?, height?, fit?, fitMinPercent?, path?, mode?, pathEffect?, size?, font?, color?, justify?, vertical?}` | Point type at (x, y) (`justify`: `left`, `center` or `right` starts, centres or ends each line on x); area type with `width`/`height` (`fit`: `none`, `autoHeight`, `shrinkText`, as `text.areaOptions`); or `path` + `mode` (`area`/`onPath`) to flow text in or along a path, with `pathEffect` for type on a path (`rainbow`, `skew`, `3dRibbon`, `stairStep`, `gravity`; SVG export writes type on a path with any effect other than `rainbow` as outlines, with a warning). An invalid effect is rejected before editing. `justify` (also `auto`, `justifyAll`) aligns the paragraphs of every kind, as `text.setStyle` does later. `color` is one color in the forms of `text.create`; `set_paint` gives the type a gradient, swatch or pattern. `vertical: true` uses the existing vertical writing mode for every kind (default `false`, horizontal). Returns `{id}`, with `overflow: true` when the text doesn't fit its frame or path. |
 | `apply_effect` | `{effect?, params?, ids?}` | Appends a live effect. Without `effect`, returns the effect catalogue with parameters and defaults. |
@@ -2456,7 +2456,7 @@ cannot be captured, the press acts at once.
 | `create_graph` | `{type?, x, y, width, height, csv? \| series?, categories?, rows?}` | The nine Illustrator graph types: column, stacked column, bar, stacked bar, line, area, scatter, pie and radar. `width` and `height` must each be at least 1. An empty CSV cell or a `null` in `rows` is a blank value; a number in straight quotes is a label. Edit later with `graph.setData` / `graph.setType` via `run_command`. `graph.column {design, columnType: vertical\|uniform\|repeating\|sliding, each, fractions: chop\|scale}` draws the columns or bars of the series picked with Group Selection (or `seriesIndexes`, or all of them) with a graph design saved by `graph.design`; with no `design` it returns the series' current design and options. Type in the design that holds a `%` followed by two digits shows each column's value, with at least the first digit's places before the decimal point and the second digit's places after it. |
 | `text_wrap` | `{ids?, offset?, invert?, release?}` | Area type below the objects (same layer) flows around them. A type object in `ids` with another of them above it in its layer is the text to wrap, not a wrap object, so the objects and the type can be selected together. The reply has a `warning` when no area type lies below any of the wrap objects or the objects have no area for text to wrap around. `offset` is in points, from -1000 to 1000 (default 6). An offset outside that range or not a number, or an `invert` or `release` that is not true or false, is an error and changes nothing; `object.textWrap.make` and `object.textWrap.options` refuse the same values. |
 | `undo` / `redo` | `{}` | Many calls that change nothing record no undo step, for example `object.align` with nothing to move, `object.move` by 0 without `copy`, `path.moveAnchors` by 0, `layer.setProps` with every row already as given and `object.showAll` with nothing hidden. A save records no undo step in the saved document, also as a `command.batch` step, in a played action or in a script. Other open documents that place the saved file may refresh and record an Update Links step; a script includes that refresh in its Run Script step. `undo` (`edit.undo`) after such a call undoes the step before it. Settings that change without an undo step stay as they are when `undo` or `redo` brings back a step that did not change them: the perspective grid's view options and active plane, the grid preferences (`gridlineEvery`, `gridSubdivisions`), the export settings (`assets.settings.set`), and the current brush and symbol. A step that changed one of them, such as a perspective grid preset that shows the grid, takes that change back. The point Automatic Plane Positioning holds comes back with the step, and is let go when the active plane kept is another one. `inspect_document` lists the undo steps as `history`. `run_command` with `edit.clearHistory` removes every undo and redo step of the active document and returns `{cleared}`, the number of steps removed; the document stays as it is, and the command records no undo step. `run_command` with `edit.newDocumentFromState` and `{index?, created?}` makes a new document holding the art as it was at that state and makes it the active document, and returns `{index, title}`. `index` is a row of the History panel, with 0 the oldest state kept, and an omitted `index` uses the current state. The current row uses the confirmed art while a dialog previews, whether the caller gives its index or omits it. An `index` that names no state fails with `no history state N`, one that is not a whole number (null included) with `` `index` must be a whole number ``, and either changes nothing. `created` is File Info's created date in Unix seconds or null, and defaults to now. The new document takes the next `Untitled-N` name, is marked unsaved, has nothing selected and has no steps to undo or redo. It is out of symbol, opacity-mask and pattern editing, and the art drawn in a pattern's tile is stored in the pattern, as `object.pattern.done` stores it. The source document and its steps stay as they are, except that typing or a drag in progress is first kept as a step. `run_command` with `history.addBookmark` and `{index?, name?, note?}` puts a bookmark on a state of the History panel and returns `{id, index, name, note}`; the panel's row for that state then shows the bookmark's name, its note and a picture of the document at that state. `index` is a row as for `edit.newDocumentFromState`, and an omitted `index` uses the current state. `name` defaults to the trimmed name of the row's step cut to 256 characters, `Bookmark` if the step name is blank after trimming, or `Open` for row 0. A supplied name must be 1 to 256 characters after trimming, and `note` is preserved as entered, with a limit of 4,096 characters including whitespace. A state holds one bookmark. A bookmark is not an undo step, does not change the document and is not saved with it: `undo` and `redo` keep it, a change recorded without an undo step keeps the current state's bookmark on it, and a bookmark is removed when its state leaves the history (the History States limit, the memory budget, `edit.clearHistory`, or a new edit that clears the steps to redo). A bookmark on a redo state that entering symbol editing set aside is kept while the step that entered symbol editing is still in the history, unless the memory budget, or the limit of 32 symbol editing entries kept at once, removes that redo state after the entering step is undone, and is listed again when leaving symbol editing without a change brings that redo state back. A bookmark on a redo state that an open undo group sets aside stays in the history while the group is open. It is absent from the list while set aside. Canceling the group restores its redo state and lists it again. Each bookmark counts its name, its note and a picture of at most 128 by 128 pixels against the history's memory budget. `history.editBookmark` with `{id, name?, note?}` renames a bookmark or changes its note (an empty note removes it) and returns `{id, name, note, changed}`; `history.removeBookmark` with `{id}` removes it and returns `{removed}`; `history.bookmarks` returns `{current, bookmarks: [{id, index, name, note}]}`, with `current` the current state's row. During an interaction preview that row refers to the committed state. Bookmark changes are excluded from actions and the journal. `history.addBookmark`, `history.editBookmark`, and `history.removeBookmark` are refused as `command.batch` steps. Before running `history.addBookmark`, keep or cancel any typing, drag, dialog preview, or pending tool edit. Adding or changing a bookmark while a script is running or an undo group is open in any document returns an error and leaves every history unchanged. Adding or editing a bookmark can trim the oldest steps in open documents to meet the shared history memory budget. The add result's `index` is the row after trimming. If trimming would remove the added or edited bookmark's state, the command returns an error and leaves every history unchanged. The History panel's `ui.history.addBookmark` keeps pending tool edits and typing first. If keeping a pending edit fails or trims the requested state, adding the bookmark returns an error. An `index` that names no state, a state that already has a bookmark, an unknown `id`, an empty name, or a name or note that is not a string or is too long are errors that change nothing. To go to a bookmarked state, run `undo` or `redo` until `current` equals its `index`. When a command keeps a drag whose preview Real-time Drawing off had not applied yet (`edit.undo`, `edit.redo`, `edit.clearHistory`, `edit.newDocumentFromState` and the other commands that end a drag first), and applying that preview gives a warning, the command's result carries it as `previewWarning`, and as `warning` too when the command gives no warning of its own; the app's status bar shows `warning`. Any other command that changes the document during a tool's drag, from `run_command`, a panel or a menu, records its own undo step before the drag's. The command acts on the document without the drag's preview, and the drag then continues from the command's result: with Real-time Drawing on, the drag's preview is applied again at once, and with it off, the release applies it as before. The release records the drag's step after the command's, `undo` takes back the drag first and the command next, and Escape cancels only the drag. The drag acts on the objects it started with, so a selection the command makes (`select.all`, `edit.duplicate`) does not change what the drag moves, and the drag's release and Escape set the selection as they do without the command (with Real-time Drawing on, so does each move of the drag); a command that records no undo step, such as `select.none`, adds no step. When the command deletes or changes the art being dragged, the drag continues with the art the command left, and a drag left with nothing to change records no step. A warning or an error from the drag's preview applied again after the command is in the command's result as `previewWarning`. Typing in progress is kept as a step of its own before the command. Two cases run the command inside the drag, which then keeps the command's edit as part of its own step: a press of the Quick Pen (an edit to its path ends the path), and `object.transform` with `copy` during an Alt-drag, which copies the art as the drag's move left it. While any dialog previews, `undo`, `redo`, `edit.clearHistory`, `command.batch` and the other commands that keep a drag first cancel the dialog's preview instead of keeping it: only the dialog's OK records its values, so `undo` takes back the step before the dialog and `redo` never brings the preview back. The journal keeps a copy made on the preview so a later Paste replays with the copied art. A save (`document.save`, `file.saveAs`, `file.saveCopy`, `file.saveAsTemplate`) writes the document without the preview as a step of its own in the journal. An engine save during an unmarked dialog preview leaves the preview and edits made inside it on show. For either kind of dialog preview, the journal replays earlier buffered print, export, package, and metadata template writes before the save, including when the preview is later canceled or kept. Replaying those writes restores the clipboard and remembered settings before the next journal entry. Committing an unmarked preview keeps the full export and its destination in a recorded action. An unconfirmed Export for Screens replacement request inside a preview leaves export settings alone and is omitted from replay. Cancel takes the tentative edits back and keeps the saved document and its written dates. A dialog that runs outside commands as steps of their own previews again after an engine save. A save through the File menu or the frontend's `document.save` validates the confirmed document, cancels the preview, then applies any pending SVG Source draft. The journal keeps copies made on the preview. A validation error leaves the preview in place. After a save takes the preview off, the dialog previews again on its next frame. If a background save finishes during a later preview, Cancel keeps the written File Info dates. A preview that leaves the drawing unchanged keeps the document clean when the write finishes. A confirmed edit made during the write stays unsaved. A press on the canvas, or a tool's edit that begins during the preview (a drag or typing with the Type tool), cancels the preview first and acts on the confirmed document. The tool uses the shown selection restricted to the confirmed document and loads its inherited paints. The dialog waits to preview again or accept confirmation until the gesture and any edit it starts finish, including a cut that runs on release. A failed preview is canceled the same way. Typing at the caret such a click placed also waits. After a click that starts no edit, choosing another tool lets a later dialog keep typing in progress before it previews. Canvas Place and other edits that run directly on release get their own undo steps. Outside edits during that drag get their own undo steps as described above. Apart from the commands above that cancel or set aside a dialog's preview, a command run while a dialog's or a panel's preview is open runs inside that preview, except during the Color Picker's preview or an add-on dialog's preview (Object › Plug-ins, other than Edit Points Only): there a command that changes the document records its own undo step, acts on the document without the preview using the shown selection restricted to objects present in that document, and stays after the dialog's Cancel or OK. A shown selection containing only preview objects becomes empty for the command. A path whose selected anchors or segments the preview renumbered (Set Corners recut it) is left out of that selection, so Clear does not delete its points. A command that is refused leaves the dialog's selection as it was. The dialog previews again from the command's result and selection, including after a failed preview when only the selection changed. An outside selection command's selection and paint defaults stay together after Cancel or OK. `edit.copy` and the `file.*` commands other than `file.documentColorMode` and `file.place` still run on the document as the preview shows it, except that a save during a dialog live preview writes the confirmed drawing. Save As, Save a Copy and Save as Template during a panel field gesture write the drawing on show. When a command from outside the dialog then changes the document, the journal records those commands with the preview they read, before that command, as a `command.batch` that a replay runs on the preview and then takes off the document again; the copy or the written file stays. A later OK or Cancel does not record them again, and an action recorded from the journal leaves that batch out. When that command cancels an undo group holding earlier edits to the dialog's document, or a later cancel takes back the undo group the batch joined, the journal leaves the batch out, and a replay skips the copy and file writes from that batch. An undo group canceled in another document leaves the batch in the journal. The journal records a command run inside a panel's preview with that preview: OK records them together in one `command.batch`, and when Cancel or the next preview drops the command, the journal records a `command.batch` with `discard: true`, the command as its step and the preview as `preview`. A print, export, package or metadata template that the journal already wrote before a save is left out of that entry. A replay of that entry runs the step on the preview and then cancels both, so the document is put back and what the step changed outside it, such as the clipboard, stays, as in the live session. Such a batch refuses a `shape.drawTrail` or `plugin.panelEvent` step, and a preview or step that ends the preview it runs in. An action recording leaves that entry out. Canceling an undo group that has an edit drops the entry with the group's other commands, as it drops a Copy run in the group. An `edit.undoGroup.*` command run inside a panel's preview is journaled where it runs, not with the preview. A preview, or a step of a `command.batch` preview, cannot begin or end an undo group. A `discard: true` batch checks its `preview` (only `command` and `params`, and the keys its command takes) before it ends a preview that is open. The keys of a few commands, such as `flattener.preview`, are not checked, so an unknown key in their params is not refused. The batch also refuses, before it ends the open preview, a command id that no command has, in `preview`, in the steps of a `command.batch` preview or in `commands`, unless a `plugin.*` command runs before it, and a `fileAccess`, `requireSavePath` or `standalonePaints` that is not true or false, on the batch or on a step in `commands` (a `fileAccess` of `null` reads as left out). A batch refused by these checks, for a step it does not accept or for `artboard`, leaves the open preview as it was. A failure when the preview or a step runs comes after the batch has ended the open preview: a preview or a step that fails, ends the preview it runs in (such as `edit.clearHistory`) or switches documents, and an unknown command id after a `plugin.*` command. The batch has then already kept that preview as a step, or canceled it when it was a dialog's live preview or could not be applied again, and the failure does not reopen it. During an add-on dialog's preview, `file.place` adds its art to the document without the preview, as a step of its own that stays after Cancel. While the Type tool edits type, `undo` and `redo` put its caret, with no characters selected, at the end of the text the step changed: after the text it puts back or retypes, or where the text it takes out was. A step that changes no characters, such as a formatting change, leaves the caret and the selection where they are. A `pointer_gesture` held between its `down` and its `up` whose tool edits only on the release (the Blob Brush, the Eraser, the Knife, the Shape Builder) is dropped by a successful `undo` or `redo`, also one inside `command.batch`: its release edits nothing, so the steps to redo stay. This also applies to a Type frame dragged on blank canvas while typing in another text object. Selection-only drags, including Selection, Direct Selection, and Group Selection marquees, and drags that only update a readout or crop box can finish after the history step. A drag that previews its edit is kept as its own step and undone first, as before. Each result also has `name`, the step's English name as History shows it. |
-| `agent_folders` | `{}` | Where VectorCraft opens and saves files for this session: `{read_folder, write_folder}`, each a path or `null`. In the open window, the agent folders the window enforces: those of Preferences › AI Integrations (`Documents/ArtCraft/Agents/VectorCraft` for an empty one), or `null` for both when a saved folder can't be used (a deleted folder, a file) and the window refuses every file (a window from before `agent.folders` was added answers with the saved folders, even one it can't use); in a headless session started for agents, the folders it was confined to (`read_folders` / `write_folders` list them all when a kind has several); a session started without automation roots answers `unrestricted: true`. An app reached with the deprecated `--connect` answers an error: its own `--automation-*-root` flags, if any, confine it. |
+| `agent_folders` | `{}` | Where MOGA Vector opens and saves files for this session: `{read_folder, write_folder}`, each a path or `null`. In the open window, the agent folders the window enforces: those of Preferences › AI Integrations (`Documents/ArtCraft/Agents/MOGA Vector` for an empty one), or `null` for both when a saved folder can't be used (a deleted folder, a file) and the window refuses every file (a window from before `agent.folders` was added answers with the saved folders, even one it can't use); in a headless session started for agents, the folders it was confined to (`read_folders` / `write_folders` list them all when a kind has several); a session started without automation roots answers `unrestricted: true`. An app reached with the deprecated `--connect` answers an error: its own `--automation-*-root` flags, if any, confine it. |
 
 For `ui.dialog.*`, until the next pass closes a dialog whose OK the app accepted, it is unreachable: `"top"` names the dialog under it; with no other dialog open, `"top"` goes to Preferences when it is open, otherwise to an open Simplify or Smooth strip. Confirming or canceling a dialog it was opened from, directly or through other dialogs, is refused without setting any fields. A dialog under it that it was not opened from can still be confirmed or canceled.
 
@@ -2920,7 +2920,7 @@ The graph saves the band's outline overprint as `bandOverprint` when a marker or
 overprint. An outline edit updates `bandOverprint` if it exists, or creates it if the series keeps a painted stroke and
 the outline's new setting differs from the shared setting. Without a saved `bandOverprint` or a kept painted stroke,
 an outline edit sets the shared stroke overprint. Taking the marker's stroke away clears the stored one, and the line
-then has its default stroke. These are VectorCraft's own rules.
+then has its default stroke. These are MOGA Vector's own rules.
 Except for
 `paint.swap`, these commands still store a stroke opacity and blend mode set on a band, and the band's outline takes them. Graph
 designs keep their own paint. A row that had no
@@ -2990,7 +2990,7 @@ The opacity masks in a graph's copies of its marker and column designs follow th
 around it, is moved, turned, scaled, warped with Free Distort, put in an envelope or reshaped by a geometry effect,
 whether the masks are linked or not, and unlinked ones stay unlinked. As with any linked mask, art keeps its shape
 under a geometry effect that one of these masks can't take with it, such as Warp on an image. A copy changed
-on its own, or in an ungrouped graph, leaves an unlinked mask in place. This rule is VectorCraft's own.
+on its own, or in an ungrouped graph, leaves an unlinked mask in place. This rule is MOGA Vector's own.
 
 When a graph is drawn again (a change to its data, its type, or its column or marker designs), it draws the art of a
 column or marker design in a series again from the design, and an edit made to that art is lost. The art is any object
@@ -3313,7 +3313,7 @@ appearance (its row's opacity, blend mode and adjustments), opacity and blend mo
 go into. A given `color` is drawn in Normal mode, at `opacity` or fully opaque, without adjustments.
 While the active tool paints with the proxy's color (the Live Paint Bucket, the Shape Builder's fill), that color is
 drawn the same way, and the selected objects' opacities and blend modes do not apply.
-`against` takes a color, or `"below"` (the default, also for `null`): the color VectorCraft draws at the center of the
+`against` takes a color, or `"below"` (the default, also for `null`): the color MOGA Vector draws at the center of the
 selection's bounds with the selected objects hidden, as the canvas shows it (locked art, opacity, blend modes and
 images included; template layers and guides left out, as exports leave them out, also of the fills, strokes and effects
 of the layers around a template sublayer; the artboard's white where nothing
@@ -3458,7 +3458,7 @@ other `opsz` setting is kept.
 Include Variable Data) writes the document's text variables and data sets as a `variableSets` element in the layout
 `variable.loadLibrary` reads, so the SVG works as a data merge
 template ([help](https://helpx.adobe.com/illustrator/desktop/automate-visualize-data/automate-actions/merge-data.html)).
-Each text variable names its bound type object by the element's id, `docRef="id('…')"` (VectorCraft's own form); an
+Each text variable names its bound type object by the element's id, `docRef="id('…')"` (MOGA Vector's own form); an
 unnamed object, or any object with `objectIds: "minimal"`, is given an id for it. A variable bound to several type
 objects names the first by object id. Variables of other kinds, text variables whose names aren't XML names, and data
 sets whose names are blank, have white space at either end, hold characters XML can't hold or repeat a name are left
@@ -3472,7 +3472,7 @@ object its `docRef` names; the art stays as the file draws it. Variables of othe
 that names each kind once, in the order it first comes, with its count: ``variables that aren't text were left out:
 Visibility (2), Linked File (1), Unknown (1), `custom` (1)``. Visibility, Linked File and Graph Data are the
 `visibility`, `fileref` and `graphdata` traits, Unknown is a variable without a `trait`, and any other `trait` is
-written as the file writes it, in backticks, with each backtick in it doubled. The status bar shows the kinds VectorCraft
+written as the file writes it, in backticks, with each backtick in it doubled. The status bar shows the kinds MOGA Vector
 names in the interface language. Variable data that `variable.loadLibrary` would refuse
 is left out with the warning "the file's variable data wasn't read", and the art opens. `svgz` takes the same options and writes the SVG gzipped (`.svgz` files also open,
 place and paste). `run_command document.save {path: "x.svg", svg: {…}}` saves as SVG (or `.svgz`).
@@ -3527,7 +3527,7 @@ lists what the file leaves out of the document or writes differently first. The 
 option not applied or applied another way while the art reaches the file as it looks, or something an option turns
 off, such as `includeImages: false` in DXF. Each kind keeps the order the writers give it. A document saved as SVG or PDF
 remembers its options, so the next save reuses them; a document not yet saved as a native file is offered the
-VectorCraft Options the last native Save or Save As used (not its artboards, nor Use Compression). A PDF opened with `pages`, `cropTo` or `password` is only part
+MOGA Vector Options the last native Save or Save As used (not its artboards, nor Use Compression). A PDF opened with `pages`, `cropTo` or `password` is only part
 of the file, so Save asks for a new name instead of writing it back.
 
 A document with more than 30 bristle brush strokes (brushes of type `bristle` in `brush.list`) gives a warning when it
@@ -3535,7 +3535,7 @@ is saved, printed or flattened, as the [Brushes page](https://web.archive.org/we
 describes, and the command goes ahead. It is in the `warnings` of `document.save`, `file.saveAs`, `file.saveCopy`,
 `file.saveAsTemplate`, `file.print` and `print.preview`, before the notes on the options, and in the `warning` and
 `warningDetails` of `object.flattenTransparency` when that command changes the document. The export commands do not give
-it. How the strokes are counted is VectorCraft's own rule. Every stroke with paint and a width above 0 counts, so an
+it. How the strokes are counted is MOGA Vector's own rule. Every stroke with paint and a width above 0 counts, so an
 object with two bristle strokes counts as two. Hidden strokes count, and so do the strokes of hidden and locked objects,
 of the frames and paths of type and of the art of opacity masks. The art of a symbol, a pattern or a graph design counts
 once, however often the document uses it. A blend counts by the objects it blends and not by its steps, and a repeat by
@@ -3582,7 +3582,7 @@ them, to a proof setup file without changing the proof view; the device must be 
 there, at most 100, which View › Proof Setup shows below Customize…. The listing holds the files named
 `<name>.vcproof` whose name `name` accepts, the first 100 by name; `truncated` is true when more are there or an entry
 could not be read or has a file name that is not valid Unicode, and a folder that cannot be read is an error. A name is
-at most 100 characters without path characters. These are VectorCraft's own choices: the file is VectorCraft's own JSON format (extension `.vcproof`) of
+at most 100 characters without path characters. These are MOGA Vector's own choices: the file is MOGA Vector's own JSON format (extension `.vcproof`) of
 at most 64 KiB, checked by size before it is read; a file whose device is a profile that is not loaded, or that only an open document carries, is refused
 with an error naming the profile, and nothing changes.
 Clear **Show Single Plates in Black** in the Separations Preview panel to see a solo plate in its ink color.
@@ -3616,7 +3616,7 @@ plate alone, and when that plate is already the only one of the active document'
 plate, spot plates included ([Print color separations](https://helpx.adobe.com/illustrator/using/printing-color-separations.html)
 describes the second Alt-click or Option-click on the eye bringing every separation back, and the first one showing
 that plate alone). A hidden plate, another plate while one shows alone, or any plate while none is shown becomes
-the only plate shown; these cases are VectorCraft's own rules. `only` always shows just the named plate, so
+the only plate shown; these cases are MOGA Vector's own rules. `only` always shows just the named plate, so
 repeating it changes nothing. Neither adds an undo step.
 The Separations panel's Assign rows (where Edit › Assign Profile… goes) act on the profile of the document's color
 mode: Don't Color Manage This Document runs `edit.assignProfile` with null for that model (no profile, so the colors
@@ -3733,7 +3733,7 @@ the first of each is read while the free memory has room for it, and the error s
 MB of document and 1 GB of images from a compressed file of any size. An uncompressed file is in its memory already, so
 those two limits don't apply to it. It reads 524,288 objects and 4,194,304 anchors from either. A placed native file, PDF, EPS or `.ai`
 file larger than 256 MB needs free memory of its size, and is refused in the web app. An editable page (`link: false`) of a PDF
-or a PDF-based `.ai` file on disk needs less where VectorCraft can read the page's parts of the file by themselves. `version: 2` or `1` writes a file older VectorCraft versions open (format name `drawcraft`, never
+or a PDF-based `.ai` file on disk needs less where MOGA Vector can read the page's parts of the file by themselves. `version: 2` or `1` writes a file older MOGA Vector versions open (format name `drawcraft`, never
 compressed). Native files and templates embed a PNG of the first artboard, at most 1024 px on its longer side, for
 file browsers and thumbnails; `preview: false` leaves it out and gives a smaller file. That picture shows the art that
 live objects (such as blends) and effects make up to 16,777,216 path elements (a move, line, curve or close), each
@@ -3746,7 +3746,7 @@ with it on), else the last native save's, else `true`. A native file without a p
 own, so its next save takes the last native save's choice and can add a preview; pass `preview: false` to keep it out.
 With `useRememberedOptions: false`, saves use format defaults for omitted options. The native defaults are
 `pdfCompatible: true`, `preview: true` and `compress: false`. Explicit options still apply.
-For VectorCraft documents and templates, `rememberCompression: false` applies `compress` to the current write.
+For MOGA Vector documents and templates, `rememberCompression: false` applies `compress` to the current write.
 When the write updates the document's saved options, later saves without `compress` use the current preference.
 `precision: 4` (0 to 9) rounds the anchors and handles of paths to that many decimal places (in the layers, symbols,
 graph designs, patterns, opacity masks and brushes); colors, transforms, opacity and type are written exactly.
@@ -3842,7 +3842,7 @@ gradient meshes whose every point is at 0% opacity, and paths and type without e
 A gradient whose every stop is at 0% opacity paints nothing. In a freeform gradient with points of its own, the opacity of
 the points decides instead, whatever its stops are: one point above 0% opacity makes it paint, and with every point at 0%
 opacity it paints nothing. A stroke with a scatter, art or pattern brush paints under any gradient. A stroke in a placed
-VectorCraft file is plotted by the brush of that file, also when the document has another brush of the same name. A layer or group whose
+MOGA Vector file is plotted by the brush of that file, also when the document has another brush of the same name. A layer or group whose
 own fill or stroke paints is measured with the paths and type in it that paint nothing, because that fill or stroke draws
 along them. While [Don't Fill Open Paths](#dont-fill-open-paths) is on, a fill of a layer or group without other visible
 effects takes only the closed subpaths of those paths into the page, in symbol art too. One with a geometry, Pathfinder, 3D, Crop
@@ -3884,7 +3884,7 @@ selection with its strokes and effects, and a brushed stroke by the stroke's wid
 on the path of type, DXF and DWG also leave room for the brush art, so the page or crop can be larger than the strokes
 there.
 A PDF of that page, from either command, carries no Preserve Editing data; when Preserve Editing is on (as it
-is in VectorCraft Default), the export comes back with a warning that says so. A `.ai` export with
+is in MOGA Vector Default), the export comes back with a warning that says so. A `.ai` export with
 `useArtboards: false` writes that one page too, without the native document and without the editing copy for other
 apps (`editingData`), and always comes back with the warning `Preserve editing was left out: an .ai file of the art's
 bounds would replace the document's artboards when reopened`; with `pdfCompatible: false` or `aiVersion: "14"`, `"15"` or `"16"` it is refused, whatever
@@ -3952,7 +3952,7 @@ file from the requested size, the reply's `warnings` name the requested and the 
 their own size (`scale: "512w"`).
 
 WebP is lossless by default (`lossless: true`). `{"format": "webp", "lossless": false, "quality": 60}` writes a lossy
-WebP file: `quality` runs from 0 to 100 (default 90, VectorCraft's own value), and a higher value keeps more detail in
+WebP file: `quality` runs from 0 to 100 (default 90, MOGA Vector's own value), and a higher value keeps more detail in
 a larger file. A lossy file keeps the alpha exactly when some pixels are not opaque. A WebP `quality` above 100, or one
 that is not a whole number, is refused; a lossless file ignores `quality`. A WebP file holds the sRGB profile in an
 `ICCP` chunk unless `embedIcc` is false. Export for Screens takes these options in a WebP row or in `settings.webp`.
@@ -4036,7 +4036,7 @@ that of other art of the layer. When a hidden sublayer is written inside a trans
 the file does not reopen with it as a layer of its own, and another warning says so.
 `tagged: true` (off by default) writes a tagged PDF: `/MarkInfo << /Marked true >>` and a structure tree with one
 paragraph (`/P`) for each type object that draws content. Everything else is marked as an artifact, including printer's
-marks. The reading order is VectorCraft's own rule: the pages in order, on each page the type objects from the bottom of
+marks. The reading order is MOGA Vector's own rule: the pages in order, on each page the type objects from the bottom of
 the stack to the top, and the frames of threaded text on one page together, in thread order, where the first of them
 painted stands. Type in an inline graphic belongs to the paragraph around it. When some of a type object's characters
 are drawn as outlines (`outlineText`, a font that can't be embedded, ruby or warichu in it, characters with only a
@@ -4052,7 +4052,7 @@ Type that crosses an artboard's edge has a paragraph on each page that shows par
 it out, each has all its characters.
 Each link of an object's URL has a paragraph with a `/Link` element that names the link annotation in an object
 reference (ISO 32000-1, 14.7.4.3 and 14.8.4.4.2), and the annotation's `/StructParent` leads back to it. The rest is
-VectorCraft's own rule. The type objects of the linked object are `/Span` elements in the `/Link` instead of paragraphs,
+MOGA Vector's own rule. The type objects of the linked object are `/Span` elements in the `/Link` instead of paragraphs,
 each in the innermost link around it, and the link is read where the first of them is. The type in a symbol instance is
 in the instance's link. A link over no type is read where its object lies in the stack, and its alternate text (`/Alt`) is
 the description of the object's Image slice (Slice Options › Alt), or its address if the description is absent, blank,
@@ -4199,11 +4199,11 @@ side divided by 3, rounded down to the next thousandth, so that the short side i
 longer than 14,400 units. Each such page adds a warning with its size and how it is written. File › Print writes pages in
 points, 14,400 pt at most.
 
-The editing data of a saved `.ai` file writes a layer's opacity mask on one group that holds the layer's art. VectorCraft
+The editing data of a saved `.ai` file writes a layer's opacity mask on one group that holds the layer's art. MOGA Vector
 opens that group as the layer's mask and art again; other apps open the masked group. The sublayers in that group are
-written as groups, with a warning. VectorCraft opens them as sublayers, and other apps open them as groups without their
+written as groups, with a warning. MOGA Vector opens them as sublayers, and other apps open them as groups without their
 color and their Template, Print, Preview and Dim Images settings. When another app puts the objects of one of these
-groups on a path (Objects on Path), VectorCraft opens it as an Objects on Path group, and a masked group keeps its mask
+groups on a path (Objects on Path), MOGA Vector opens it as an Objects on Path group, and a masked group keeps its mask
 there. A sublayer's group that is itself an object on a path stays a group. A layer with Crop Marks keeps its opacity,
 blend mode, isolation, knockout and opacity mask, and its marks open as lines in the layer. A layer that is itself 8 or
 more levels deep in opacity masks, symbols, live objects and pattern tiles loses its opacity mask in the editing data,
@@ -4214,7 +4214,7 @@ The editing copy of a CMYK document, in a PDF-compatible `.ai` file and in an EP
 CMYK, converted through the document's color settings: fills and strokes, type, gradient stops, mesh points and the colors of
 drop shadows and glows. Fills, strokes and type linked to a global or spot swatch and gradient stops linked to a spot one
 keep the link, and the swatch's own RGB or Lab color is written beside its CMYK equivalent. The document that the file
-also carries keeps the colors as they are, and VectorCraft opens that one. If native serialization fails, EPS export writes
+also carries keeps the colors as they are, and MOGA Vector opens that one. If native serialization fails, EPS export writes
 the visible artwork with a warning and omits the native document, even with `includeLinkedFiles` or `editableEps`. That EPS
 cannot reopen as the original document.
 
@@ -4234,7 +4234,7 @@ compare with the frame is kept, with a warning. Where a layer's or group's drawn
 lies over that copy's other art into the copy's group, unless the file is past the import's text-object limits.
 A text object on a layer that shows and doesn't print keeps the type the text document makes for it, on that
 layer, even where the page doesn't draw it. The layers are compared with the page as it was written: an EPS
-exported by VectorCraft with `editableEps` draws the visible layers, those that don't print too, and leaves out template
+exported by MOGA Vector with `editableEps` draws the visible layers, those that don't print too, and leaves out template
 layers. They come back as template layers with their Print and Dim Images settings; the editing data's header then has the comment
 `%%VectorCraftTemplateLayers: Flagged`. In an editable EPS from an earlier version, without that comment, they can come back as
 dimmed layers that don't print: when a layer that shows is dimmed and doesn't print, the page is compared with the layers
@@ -4279,7 +4279,7 @@ count, nor does type drawn in the fonts the file embeds. Each of these lists nam
 font of the family, style and PostScript name of horizontal type when the font's characters have other widths than on
 the file's pages, since that type can be longer or shorter than there. The differences of all the characters set in the
 font, each taken as positive and weighted by type size, are added up and compared with the sum of those characters'
-widths on the pages: more than 1% (VectorCraft's own limit) gives the warning, so type that matches can outweigh a
+widths on the pages: more than 1% (MOGA Vector's own limit) gives the warning, so type that matches can outweigh a
 short text that doesn't. Differences of at most 1/1000 em per character, characters without a glyph or page width, and
 type drawn in fonts the file embeds don't count. All Caps, Small Caps, OpenType features, variable font settings and
 files saved with only a placeholder page are excluded from the comparison.
@@ -4287,7 +4287,7 @@ files saved with only a placeholder page are excluded from the comparison.
 When a PDF uses `ActualText` to specify replacement text, editable import keeps a line as outlines and reports a glyph
 conflict if a retained embedded font cannot draw the glyphs shown in that line. This includes a painted ligature that
 the retained font can draw only as separate letters. The replacement of a span that covers several lines or styles is
-divided over them by VectorCraft's own rule: where the glyphs draw its characters, each line and style takes those its
+divided over them by MOGA Vector's own rule: where the glyphs draw its characters, each line and style takes those its
 glyphs draw, and otherwise each takes a share of its whole words, or lines alone take whole characters when there are
 fewer words than lines. A replacement that can't be divided goes to the first line or style that shows something, and
 the text of an invisible glyph goes to the visible one after it. Where the visible glyphs are in a retained embedded
@@ -4316,7 +4316,7 @@ the file opens from its PDF content. A symbol whose type the import can't make i
 saved with Illustrator's editing data holds it in `AIPDFPrivateData` streams and opens from it as a `.ai` file does.
 A PostScript `.ai` file does not follow `textAs`: its type stays type, without a warning. Any other `.ai` file saved without
 PDF compatibility has no such content, so `document.open` and `file.place` make the outlines themselves. Type that would look different as outlines, such as type in a Repeat or a Blend, then stays type, and
-`warnings` says so. When such a file restores the VectorCraft document it carries (`restored: true`), `document.open`
+`warnings` says so. When such a file restores the MOGA Vector document it carries (`restored: true`), `document.open`
 keeps all its type as type, and `file.place` makes the outlines.
 
 Editable PDF import preserves ligatures that the retained embedded font can draw in horizontal lines and vertical
@@ -4368,7 +4368,7 @@ checks. A file that runs out of memory reports an error or warns about art left 
 placed document linked to that page of the file, as `file.place` with `link` places one, instead of as editable art.
 Each page gets an artboard of its `cropTo` box (`bounding`: its art's bounds; a blank page gets its crop box), in a row from the left 36 pt apart, and
 a layer named after the page (`Page 2`). A file whose first PDF page's `PieceInfo` holds a key, in `PieceInfo` itself or in a dictionary nested in it up to four dictionaries deep counting `PieceInfo`, that starts with `AIPrivateData` or `AIPDFPrivateData` gets its trim boxes
-when no box is named, as it does when it opens as art. A PDF with only a VectorCraft native attachment (Preserve Editing) defaults to crop boxes for linked pages.
+when no box is named, as it does when it opens as art. A PDF with only a MOGA Vector native attachment (Preserve Editing) defaults to crop boxes for linked pages.
 `cropTo: "crop"` (or `crop: "crop"`) gives either file its crop boxes. A page on its trim box shows its bleed box round the artboard, and the pages give the document
 their bleed; the artboards are then 36 pt apart plus the bleed on both sides. The document opens in CMYK when most of those pages are painted mostly in
 CMYK, unless `colorMode` names a mode. All the pages' objects share one copy of the file. The Links panel lists each
@@ -4415,7 +4415,7 @@ definition and with the file's first one, where those are in CMYK, and doesn't k
 below on the space, the samples and the file apply to spaces without those definitions. An image whose space has them can
 have up to 67,108,864 pixels and 536,870,912 ink amounts (its pixels times its inks), its color space array can take up to
 16,384 bytes, and its pixels, at 4 bytes per ink and 8 more each, can take up to 2 GiB (512 MiB in the web app). These
-limits are VectorCraft's own, and an image over one of them gives a warning and uses its alternate appearance, if that can be decoded. What the draw
+limits are MOGA Vector's own, and an image over one of them gives a warning and uses its alternate appearance, if that can be decoded. What the draw
 needs applies to both, and a page that draws images under a transfer function keeps no plates.
 A DeviceN image of one process plate and one spot ink can open as one separated image. The plates follow the file's order,
 the spot ink becomes a global spot swatch, and a supported gray soft mask becomes an opacity mask.
@@ -4506,7 +4506,7 @@ read opens 64 of them at most. An import can read the editing data more than onc
 used, each time with this limit.
 Without editing data it says it can't be opened. `pages` that name every page of a file saved without PDF compatibility
 also open it from its editing data. `file.place` reads it from its editing data too and places the art of the layers
-that show on artboard `page`, clipped to that artboard unless `crop` is `bounding`. This also works for VectorCraft's
+that show on artboard `page`, clipped to that artboard unless `crop` is `bounding`. This also works for MOGA Vector's
 own `.ai` files saved with `pdfCompatible: false`, with Link on or off. The selected artboard's fill stays behind
 its artwork; an artboard without a fill stays transparent. A blank page in a PDF-compatible file stays blank when
 placed. `clipboard.importPdf` takes every object of its editing data.
@@ -4548,7 +4548,7 @@ first glyphs. Lines after them in a font kept with the document come in as outli
 warning.
 `textAs: "outlines"` keeps the glyph outlines the file draws instead
 (its embedded fonts, installed or not). Without `textAs`, `textAsDefault` (`text` or `outlines`) decides the text of
-a PDF that carries neither an editor's copy of its art nor a VectorCraft document and is not opened with `linkPages`
+a PDF that carries neither an editor's copy of its art nor a MOGA Vector document and is not opened with `linkPages`
 or placed linked; a `.ai` or `.ait` file, a PDF saved with an editor's copy of its art (which `textAs: "outlines"`
 would open from its PDF content) or with Preserve Editing, an open with `linkPages` and a linked place read `textAs`
 only. `document.open` and `file.place` tell a PDF by its
@@ -4559,7 +4559,7 @@ from the `textAs` a place gives; else a `.ai` or `.ait` file and a PDF saved wit
 Preserve Editing start from Editable (an encrypted one once it is unlocked). Another PDF starts from the
 `textAsDefault` a place gives, else from `pdfTextAs`. A PDF of more than 64 MB placed from its path starts from
 `pdfTextAs` unless the place gives a Text choice or default. Once a page has been read, the default goes back to
-Editable if the file carries an editor's copy of its art or a VectorCraft document. A Text choice already made
+Editable if the file carries an editor's copy of its art or a MOGA Vector document. A Text choice already made
 still applies. OK keeps a PDF's choice in
 `pdfTextAs` only when it was picked in the dialog or set with `ui.dialog.set`. Outlines clears Import PDF pages as
 links, and a linked place dims the choice: a linked page shows the file's own text. When the page shown can't be
@@ -4570,7 +4570,7 @@ file, as `document.open` gives them), until the document is saved; a recovered d
 PDF read from its PDF content with its
 text as type misses fonts, the app's Missing Fonts dialog says that it can open with its text as outlines, which keep
 the shapes of the fonts it embeds, and names the Import PDF Text As preference (field `pdfOutlines`). A PDF that carries an
-editor's copy of its art or a VectorCraft document, and a document opened with `linkPages`, do not show this line. Lines wrapped in a frame (each wrapped line ending in a space, sharing a left
+editor's copy of its art or a MOGA Vector document, and a document opened with `linkPages`, do not show this line. Lines wrapped in a frame (each wrapped line ending in a space, sharing a left
 edge, right edge or center, a font, size and leading) come back as one area type object, left aligned, right aligned,
 centered or justified, where laying it out breaks the lines where the file does. When a kept font cannot reproduce
 a tagged horizontal PDF line's painted glyphs from its ActualText, the import uses the outline rules above.
@@ -4582,7 +4582,7 @@ and right-aligned lines ending in spaces that a frame would not break at. A last
 goes with that one. Invisible lines that don't end in a space, lines filled or stroked with a gradient or pattern, and
 overlapping lines that are stroked, see-through or blended stay a line per object. Joined point type
 takes at most 512 runs of one style, at least one per line: past that, lines that don't end in a space are more than one
-object, and lines that do stay a line per object. Both limits, twice the size and 512 runs, are VectorCraft's own. Lines
+object, and lines that do stay a line per object. Both limits, twice the size and 512 runs, are MOGA Vector's own. Lines
 that use more than 64 embedded fonts together also stay a line per object. A stroke written as each glyph's outline stroked is the type object's stroke; glyphs set
 apart by gaps wider than a space keep their places. Strokes stay live strokes (width, cap, join, miter limit, dash and paint), and
 an object written as a fill and then a stroke of the same outline is one path with both. Optional content groups (the
@@ -4629,7 +4629,7 @@ for copies of clipping paths are left to split it. Art outside them goes to a la
 {"name":"run_command","arguments":{"command":"document.open","params":{"path":"/tmp/map.pdf","textAs":"outlines","layers":false}}}
 ```
 
-Preserve Editing (`preserveEditing`, on in the `VectorCraft Default` preset) embeds the native document in the PDF as
+Preserve Editing (`preserveEditing`, on in the `MOGA Vector Default` preset) embeds the native document in the PDF as
 an embedded file (`vectorcraft-editing.vectorcraft`; files named `drawcraft-editing.drawcraft` are read too) with a
 hash of the pages it was written with. `open_file` / `document.open` of such a PDF, `.ai` or `.ait` (no `pages` picked) restores the
 document exactly (`restored: true`), its type as type also with `textAs: "outlines"`; when another app changed the pages, or the data can't be read, the artwork is
@@ -4653,14 +4653,14 @@ are embedded (one that can't be decoded or has more than 33,554,432 pixels is wr
 In `"15"` and `"14"`, strokes with a gradient are written as filled outlines. In `"14"`, artboard names of your own are
 left out too, strokes with a width profile are written as filled outlines, strokes with an Art brush as the brush's art,
 type with a stroke of its own whose dashes are aligned to corners as its outlines, such strokes on paths and compound
-paths as filled outlines (in the newer forms too where VectorCraft would not open the path with that stroke),
+paths as filled outlines (in the newer forms too where MOGA Vector would not open the path with that stroke),
 and gradient meshes with see-through points as their drawn look. Each of these gives a warning. In a CMYK document,
 the newer form and those of `"16"` and `"15"` too write a stroke with an Art brush in Tints or in Tints
 and Shades as the brush's art, with a warning, where its RGB or Lab colors would mix to other colors when
 the editing copy holds them in CMYK. An older version is refused with
 `editingData: false`, for a `.ait` file, and for more than 100 artboards or artboards that don't fit together in
 16,381 pt by 16,381 pt. An export and `serialize` also refuse a choice that leaves artboards out; a save writes
-every artboard. VectorCraft opens the document it carries, which is unchanged.
+every artboard. MOGA Vector opens the document it carries, which is unchanged.
 `aiVersion: "7"` writes legacy `.ai` files of version 7 instead (the
 PostScript form, which keeps layers, groups, compound paths and clipping groups in apps that read it), one per artboard
 of `range` (default all; `{name}-{artboard}.ai` when several, listed in the result's `files`), with
@@ -4675,7 +4675,7 @@ stays a layer when its own effects are expanded: Crop Marks become a group above
 format has no layer transparency, so a layer with opacity, a blending mode or an opacity mask is written opaque, with a
 warning. A layer at 0% opacity is written without its art, and neither it nor a transparent layer without art to write
 gives that warning. The fills, strokes and effects in a symbol's art are expanded for each of its instances, those in
-nested symbols too. VectorCraft keeps up to 100,000 objects from symbol expansions in one file, in symbols up to 8 deep in one
+nested symbols too. MOGA Vector keeps up to 100,000 objects from symbol expansions in one file, in symbols up to 8 deep in one
 another. It stops starting expansions once they have made 1,000,000 objects, including discarded art. They also render
 up to 4,096 images and 1,024 megapixels for raster effects, Vector Halftone and recolored images, including those of
 discarded art, and all the pixels of a Rasterize image that is drawn in bands. An instance past one of these limits, in
@@ -4713,7 +4713,7 @@ leaders, a decimal tab's own character, a second tab stop at one position, tab s
 that range or past the first 1,024 by position, a distance
 between default tab stops other than a half inch in a paragraph with a tab, glyph scaling, single word justification, the other hyphenation options, other
 languages and values out of range. When a text object whose paragraphs differ in the file has more than 1,048,576 tab
-stops (VectorCraft's own limit), the file has them all, but when VectorCraft opens it, a paragraph whose tab stops
+stops (MOGA Vector's own limit), the file has them all, but when MOGA Vector opens it, a paragraph whose tab stops
 would pass that limit has the default ones in place of all of its own; `warnings` says so. Type with
 rotated characters (Character Rotation) is always written as
 outlines, which keep the rotation; without `outlineText: true` this gives the warning "type with rotated characters is
@@ -4842,7 +4842,7 @@ another form gives a warning:
 Spread (the Gradient panel's menu, beside a Repeats field) says what a linear, radial, conic or diamond gradient
 paints past the ends of its stops. `pad` (the default) carries the first and last colors on, including the outer
 stop when two linear stops share an end or two radial stops share the outer ring. `repeat` and `reflect`
-run the stops `repeats` times along the vector (1 to 100, VectorCraft's own limit; default 1) and keep going past
+run the stops `repeats` times along the vector (1 to 100, MOGA Vector's own limit; default 1) and keep going past
 both ends of it, `repeat` starting the stops again each time and `reflect` running every other run backwards. A
 radial or diamond gradient repeats in rings or squares out from its center (an off-center radial's rings grow about
 its focal point), and a conic one repeats around the turn. A freeform gradient has no ends, so a `spread` other
@@ -4946,7 +4946,7 @@ between the gradient's stops are process colors. A slice leaves the spot ink out
 white that the file writes in RGB or Lab, or mixes a tint of a spot swatch of one of those four names with another ink, and in a PDF/A export when it has any other color than the ink and paper
 white. A legacy `.ai` file gets the colors between a Perceptual gradient's stops as stops
 of their own, in process colors (at most 256, with a warning).
-`hue-clockwise` and `hue-counterclockwise` (VectorCraft's own methods) mix a linear, radial, conic or diamond
+`hue-clockwise` and `hue-counterclockwise` (MOGA Vector's own methods) mix a linear, radial, conic or diamond
 gradient's colors around the hue wheel: hue, saturation and brightness each change evenly from one stop to the next.
 With `hue-clockwise` the hue angle falls (red, magenta, blue, cyan, green, yellow, red), which is clockwise on the
 app's color wheels, and with `hue-counterclockwise` it rises. The angle keeps one direction between two stops, as the
@@ -4990,7 +4990,7 @@ requires a linear, radial, conic, or diamond gradient.
 `round`, the default, the gradient keeps the same distance from the corner all the way around
 it. With `sharp`, the gradient beside each of the two sides continues straight until they meet
 in a point. The point is cut off square 4 distances from the corner, which happens at corners
-of less than about 29 degrees. The limit of 4 is VectorCraft's own. Points where the outline
+of less than about 29 degrees. The limit of 4 is MOGA Vector's own. Points where the outline
 turns by less than about 1.15 degrees count as smooth and stay round. An inward gradient looks
 the same with either value and keeps it for when the direction changes. Files store `corners`
 only when it is `sharp`.
@@ -5004,7 +5004,7 @@ has no editable gradient with an annotator.
 {"name":"run_command","arguments":{"command":"paint.editGradient","params":{"kind":"contour","contour":{"direction":"outward","distance":18,"corners":"sharp"}}}}
 ```
 
-Native VectorCraft files keep the settings editable. SVG, PDF and EPS export their appearance
+Native MOGA Vector files keep the settings editable. SVG, PDF and EPS export their appearance
 as images and report the conversion. PDF 1.3 clips an opaque contour image to the
 outline of what the gradient paints, so narrow parts stay. An outward gradient is clipped to the samples that are at least half
 covered, with a warning, when the shape has more than 1,024 path elements, or its outer edge has more than 65,000 or
@@ -5236,7 +5236,7 @@ preferences (the folder the desktop app uses, so both see the same ones; `VECTOR
   says that linked files couldn't be read again, `missingLinks` leaves the file out, and the warning about the inks
   comes only when they would have other colors by then. A linked file that was missing at first and still is stays in
   `missingLinks`, without that warning. A linked file that changed and is not updated keeps it too and
-  is in `modifiedLinks`. That is VectorCraft's own rule. It does not cover a CMYK image
+  is in `modifiedLinks`. That is MOGA Vector's own rule. It does not cover a CMYK image
   with one bit for each ink and up to 33,554,432 pixels in the editing data of a `.ai` file: such an image keeps the
   colors it was first read in. A placed document is read again too when it shows such inks, so each open
   document shows the same file in its own colors. While a file that the placed document links to can't be read,
@@ -5293,7 +5293,7 @@ preferences (the folder the desktop app uses, so both see the same ones; `VECTOR
   placed with `link`, is not: its art is kept apart from the document's color settings. A file that comes without an
   image it had when it is read again, such as one that links to a file that is gone, keeps its images as they were first
   read, with the same warning. This also applies when a different file of the same name is found beside the drawing.
-  A copy with the same bytes can be read from its new location. That is VectorCraft's own rule. So is this one: a DXF or DWG drawing or an HP-GL plot
+  A copy with the same bytes can be read from its new location. That is MOGA Vector's own rule. So is this one: a DXF or DWG drawing or an HP-GL plot
   that is read again because the artboard it is placed on changed since is placed there from what was first read of
   each of its files that is gone or can't be read by then, with a warning that says so. A drawing or plot of more than
   64 MB is not kept in memory but held open. If it has to be read from there, because the file at its path is gone or can't
@@ -5625,7 +5625,7 @@ The save commands limit them the same way. `document.save`, `file.saveAs`, `file
 `app.save` and `file.save` refuse a key that no save format takes, given beside the path or in `options`, and an
 unknown key inside a PDF option object or the `svg` object, also when the file is not SVG. A save still leaves out a key
 that only another save format takes, and its `warnings` name the key, given beside the path or in `options`
-("`options.marks` was not used: VectorCraft files don't read it"). These warnings follow an export's `.ai` rules: a
+("`options.marks` was not used: MOGA Vector files don't read it"). These warnings follow an export's `.ai` rules: a
 legacy `.ai` file reads only its own options, and the other `.ai` and `.ait` files don't read `outlineText`,
 `hiddenObjects`, `transparentImages` or `preserveEditing`. The Save Options dialog sends a `.ai` save only the options
 the chosen version reads. When the document's own file is already a `.ai`, the `.ai` options that a save doesn't give
@@ -5779,7 +5779,7 @@ Grayscale), Resize Using Percentages, Delete Raster and Use Ratio. With no image
 - `useRatio: "width"` or `"height"`: the tiles are square as drawn, with the spacing taken off. The count on the named
   side (`columns` for `"width"`) stays, and the other count, within 1 to 1000, is the one whose tiles come closest to
   square, measured along the image's own sides when it is turned. `useRatio: true` keeps the `constrain` side, or the
-  width when `constrain` is left out. This rounding is VectorCraft's own rule. The dialog's Use Ratio button sets the
+  width when `constrain` is left out. This rounding is MOGA Vector's own rule. The dialog's Use Ratio button sets the
   counts the same way.
 
 A `width` or `height` outside 0.1 to 1000000 (points, or percent with `percentages`) is refused with
@@ -5794,7 +5794,7 @@ the call is refused with `` the image's proportions leave no size with both side
 On an image changed by Perspective Distort or Free Distort, each tile is its cell of the image's pixels placed between
 the image's corners, so the tiles are four-sided shapes that follow the perspective. A new size scales the tiles from
 the top left of the image's bounds, as it does for any image. The spacing and Use Ratio measure a pixel by the mean
-length of the image's two sides along each axis. This is VectorCraft's own rule.
+length of the image's two sides along each axis. This is MOGA Vector's own rule.
 
 The result also gives the `columns` and `rows` the mosaic was made with, here for a 100 × 50 pt image:
 
@@ -5820,7 +5820,7 @@ A level or upright line has one side to scale. With `basis` `page`, and for dire
 level line turned by 90 degrees still scales by its `width`. In a box that `object.rotateBoundingBox` turned to an
 angle at which no side follows the line, such as 45 degrees, the line has two sides, and a size for either one changes
 it. With Use Preview Bounds off, a size given for a side with no length leaves the line as it is, with `proportional`
-too, and adds no undo step. With `copy: true` it still makes the copy, in one undo step. This is VectorCraft's own
+too, and adds no undo step. With `copy: true` it still makes the copy, in one undo step. This is MOGA Vector's own
 rule.
 The Transform box for a selected group uses its visible members, including when it holds elements
 placed from SVG with `display:none`. Hidden members stay editable and move and scale with the group.
@@ -5967,7 +5967,7 @@ were. `graph.setType` refuses `` `columnWidth` must be a number, not "50" `` for
 `` `ticks` must be a number, not "5" ``. `ticks` and `rightTicks` range from 0 to 100. `tickMarks`, `rightTickMarks`, and
 `categoryTickMarks` range from 1 to 20.
 `lineWidth`, the Line Width of Draw Filled Lines in points (3 when the graph sets none), takes a number from 0.01 to
-1000 (VectorCraft's own range); `"4"` is refused with `` `lineWidth` must be a number, not "4" ``, and a width below
+1000 (MOGA Vector's own range); `"4"` is refused with `` `lineWidth` must be a number, not "4" ``, and a width below
 0.01 or past 1000 with `` `lineWidth` must be from 0.01 to 1000 pt, not 0 ``. The graph stores a width only when it is
 not 3, so a graph without one is saved and drawn as before. In `.ai` the graph records carry Draw Filled Lines and
 widths up to 100 pt; a graph with a wider Line Width is written to `.ai` as its art, without the editable graph
@@ -5984,7 +5984,7 @@ graph need no selection.
 What a graph draws in its default colors (series, axis lines, tick marks, rings, labels, the outlines of Filled Lines
 bands, drop shadows and the white lines and labels of pies and stacked series) follows the document's color mode when
 the graph is drawn: RGB black, grays and white in an RGB document, and black ink alone, with no cyan, magenta or yellow,
-in a CMYK one. The grays are VectorCraft's own. `file.documentColorMode` converts a graph's colors like other art, and
+in a CMYK one. The grays are MOGA Vector's own. `file.documentColorMode` converts a graph's colors like other art, and
 with `convert: false` it leaves them as they are. Either way the graph takes the defaults of the new mode when it is next
 drawn again, for example by `graph.setData`. A graph from a document of the other mode does the same after a paste or a
 placement, also inside a symbol. Labels that keep a size and lines and series that keep a weight keep a color with it. A
@@ -6122,7 +6122,7 @@ These commands refuse a string, a number, an explicit null or another value that
 `overrideCharColor` in `graphicStyle.setOptions`, `stop` in `links.findFiles` and `text.findFontFiles`, `copy` in
 `links.relink`, `add` in `select.anchorsMany`, `appearance`, `size` and `includeCanvas` in `select.globalEditOptions` and
 when `select.globalEdit` starts, `source` in `shaper.select`, and `selectionOnly` in `text.fonts` and `text.replaceFont`.
-The `separateArtboards` option of a save in a VectorCraft format, `.ai` or `.ait` and the `selectedOnly` option of an EPS save
+The `separateArtboards` option of a save in a MOGA Vector format, `.ai` or `.ait` and the `selectedOnly` option of an EPS save
 are checked in the same way, but there a null counts as left out. The `range` that goes with `separateArtboards` must be a
 string or null, which saves every artboard. A save with `aiVersion` `"7"` does not read
 `separateArtboards`. `document.patch` refuses such an `editLocked`. A saved step with
@@ -6210,7 +6210,7 @@ command has a summary, and `deprecated: true` when the command is deprecated. Th
 `enum` for a list of names; `items` for the values of a list; `prefixItems`, `items: false` and `minItems: 2` for a
 point; `anyOf` and `minItems: 3` for a color, which is a string, a list of at least three numbers or an object;
 `description` for a parameter's doc text; `default` for a default the engine fills in; and `deprecated: true` for a
-deprecated parameter. VectorCraft's own fields are `x-since` (the API level that added the command or the parameter), `x-deprecatedSince`, `x-lenient`,
+deprecated parameter. MOGA Vector's own fields are `x-since` (the API level that added the command or the parameter), `x-deprecatedSince`, `x-lenient`,
 `x-unit`, `x-kind` (`id`, `color` or `point`), `x-default` (a default the command works out, such as `toggle`),
 `x-cost`, `x-writes` (`nothing`, `session`, `preferences` or `document`) and `x-returns`. A parameter that reads null
 as left out is an `anyOf` with `{"type": "null"}`. Null params read as `{}`, so a schema with no required parameter has
@@ -6408,7 +6408,7 @@ describes that menu item. Its warning before the run lists what `script.check` f
 the document, read without running it: each `outside` category of the report (files it writes, moves or deletes,
 files it opens in other apps, messages to other apps, the network, native code, environment variables, the reference
 app's preferences and code the checker can't read), the files and dialogs it needs, features only the reference app
-has, and the files its `#include` lines name (the first 20, then the count of the rest; VectorCraft's own limit). It
+has, and the files its `#include` lines name (the first 20, then the count of the rest; MOGA Vector's own limit). It
 says when the script is too large to check, compiled or not a script, when the check failed, and when a list was cut
 short at its limit. The listing does not stop the run. Run checks the script again, and when the report has changed
 since the warning opened, nothing runs and the warning opens again with the new report. A script from the Scripts
@@ -6433,14 +6433,14 @@ arrow function within one; elsewhere, through an indirect `eval` and in a `Funct
 class can extend a class, a function, `null` or the built-in constructors `Object`, `Function`, `Array`, `String`,
 `Number`, `Boolean`, `RegExp`, `Date`, the error types, `GeneratorFunction` and `AsyncFunction`. A class can name another built-in constructor in
 `extends`, but `new` on that class throws a `TypeError` when it reaches the built-in constructor, a rule that is
-VectorCraft's own. Spread,
+MOGA Vector's own. Spread,
 `for`-`of` and array patterns use the iterator protocol. A loop or pattern left early, by `break`, `return`, a
 `continue` to an outer loop or an exception, calls the iterator's `return` method when it has one. An iterator is not
 closed when its `next()` throws or gives a result that is not an object, when reading the result's `done` or `value`
 throws, or when the result says it is done. Destructuring `undefined` or `null` throws a `TypeError`. Object rest properties
 (`{ a, ...rest }`, ECMAScript 2018) are syntax errors. In an engine that `#targetengine` keeps and a `.jsx` script
 started, which has no `Symbol`, spread, `for`-`of` and array patterns read arrays, proxies of arrays (through their
-traps, reading the length again before each element), `arguments` objects and strings (by code point), by index, and throw a `TypeError` for any other value; that rule is VectorCraft's own. Object
+traps, reading the length again before each element), `arguments` objects and strings (by code point), by index, and throw a `TypeError` for any other value; that rule is MOGA Vector's own. Object
 literals there also take methods (`{m() {}}`, `{[key]() {}}`), and `__proto__: value` sets the new object's
 prototype (https://262.ecma-international.org/6.0/, sections 14.3 and B.3.1). Functions get a `name` property
 (section 9.2.11): a declaration's or expression's own name, or else the name of the binding, parameter, default
@@ -6549,7 +6549,7 @@ to the proxy. Later calls return `undefined` without revoking another object. A 
 run as scripts read ES5.1 and `const name = value;` statements. The other ECMAScript 2015 forms are syntax errors
 there, and `yield` is a name like any other. The example on page 321 of
 https://web.archive.org/web/20211230134545/https://www.adobe.com/content/dam/acom/en/devnet/illustrator/pdf/AICS2-JavaScriptGuide.pdf
-declares a library's version. By VectorCraft's own rules, such a `const` declares its name for the whole script or
+declares a library's version. By MOGA Vector's own rules, such a `const` declares its name for the whole script or
 function, as `var` does, and needs a value. A name the script declares outside its functions is read-only from then
 on: a later assignment leaves its value as it is, or throws a `TypeError` with `#strict on` and in `'use strict'`
 code. Names that strict mode `eval` code declares are ordinary variables. A `const` statement that runs again, in a loop or in a later run in the same named engine, gives the name its
@@ -6568,7 +6568,7 @@ also reads two ECMAScript 2020 forms (https://262.ecma-international.org/11.0/):
 `f?.(args)`), which give `undefined` and skip the rest of the chain when the value before `?.` is `undefined` or
 `null`, and `??`, which evaluates its right side only when its left side is `undefined` or `null`. Mixing `??` with `&&`
 or `||` without parentheses, and assigning to an optional chain, are syntax errors. In a `.jsx` file and a `source`
-string that runs as a script, `?.` and `??` are syntax errors. Which files read these forms is VectorCraft's own rule.
+string that runs as a script, `?.` and `??` are syntax errors. Which files read these forms is MOGA Vector's own rule.
 Every script, `.js`, `.jsx` or `source`, also reads ECMAScript for XML (E4X, ECMA-357, 2nd edition,
 https://ecma-international.org/publications-and-standards/standards/ecma-357/): XML and XMLList literals, the `..`,
 `.@`, `.*`, `.()` and `::` selectors, `for each`, `default xml namespace`, and the global `XML`, `XMLList`,
@@ -6625,7 +6625,7 @@ names the specifier.
   `Realm::start_module` and `Realm::run_module` end a paused or waiting run before loading replacement source,
   including when that source fails to compile. Existing globals remain available.
 - Module files count against the limits of `#include` files: 8 MiB a file, 32 MiB of source in all, 64 files
-  besides the script, imports 16 deep and 1,024 paths looked up. These limits are VectorCraft's own.
+  besides the script, imports 16 deep and 1,024 paths looked up. These limits are MOGA Vector's own.
 
 The script reaches the app through the global object `vc`, and writes to the Script Console and runs other files
 through `$`:
@@ -6646,7 +6646,7 @@ through `$`:
   below) and `app.executeMenuCommand(name)`. `app.redraw()` returns without changing
   anything. `app.undo()` and `app.redo()` run `edit.undo` and `edit.redo` in the active document and reach
   only the steps the run made; with no such step they change nothing, and with no document open they throw
-  `No active document` (VectorCraft's own rules). After a run that succeeds, each document that was open
+  `No active document` (MOGA Vector's own rules). After a run that succeeds, each document that was open
   before it, is still open and whose content changed has one new undo step. `executeMenuCommand` runs the command of a menu item
   on the active document, as the type definitions at https://www.indesignjs.de/indesignapi/illustrator/illustrator.d.ts
   describe the method, and takes these names from the list at
@@ -6656,12 +6656,12 @@ through `$`:
   `compoundPath` (`object.compoundPath.make`) and `noCompoundPath` (`object.compoundPath.release`), and
   `Fit Artboard to artwork bounds` (https://gist.github.com/shalakolee/df3246659d4289eb99149b9ed00a00ee), which runs
   `artboard.fitToArt` on the active artboard. Names are matched exactly. Any other name throws an error that names
-  it, and a name that is not a string throws a `TypeError`. VectorCraft's own rule: a menu item that is not
+  it, and a name that is not a string throws a `TypeError`. MOGA Vector's own rule: a menu item that is not
   available, with no document open, nothing selected that it acts on, or a locked active artboard or one with no art
   for `Fit Artboard to artwork bounds`, does nothing and adds no undo step. An available menu item runs its command,
   and an error that command returns throws. A script may name the application's members without `app.`, as
   [Accessing and referencing objects](https://ai-scripting.docsforadobe.dev/scriptingJavascript/objectReferences/)
-  describes; in VectorCraft that holds for `activeDocument`, `documents` and `selection`. VectorCraft's own rules:
+  describes; in MOGA Vector that holds for `activeDocument`, `documents` and `selection`. MOGA Vector's own rules:
   assigning `activeDocument` or `selection` without `app.` assigns the application's member. A top-level
   `var selection = ...` does the same and does not make a variable of the script. An assignment to `documents`
   leaves its value unchanged. Outside strict mode the assignment is ignored, and in strict mode code
@@ -6671,7 +6671,7 @@ through `$`:
   names the current tool when the run ends without an error; the tool chosen last in a run is the one that counts,
   and a run that fails leaves the tool as it was. A name no tool has throws `No tool is named "<name>"`, a name that
   is not a string throws a `TypeError`, and a name of more than 4,096 bytes throws a `RangeError`. Which tool each
-  name in that thread chooses is VectorCraft's own reading; names with no VectorCraft tool throw. `app.documents`
+  name in that thread chooses is MOGA Vector's own reading; names with no MOGA Vector tool throw. `app.documents`
   (https://ai-scripting.docsforadobe.dev/jsobjref/Documents/) has `length`, `[i]`, `index(key)`, `getByName(name)`
   and `add(colorSpace?, width?, height?, numArtBoards?, artboardLayout?, artboardSpacing?, artboardRowsOrCols?)`,
   which runs `file.new` (`artboardRowsOrCols` is the number of rows for `GridByCol` and `RLGridByCol` and the number
@@ -6717,7 +6717,7 @@ through `$`:
   that window divided by 72). A zoom outside that range, or a `centerPoint` outside the canvas after
   coordinate conversion, throws a `RangeError`. A `centerPoint` that is not two numbers throws a `TypeError`. `screenMode` reads Normal as
   `ScreenMode.MULTIWINDOW`, Full Screen Mode with Menu Bar as `ScreenMode.DESKTOP` and Full Screen Mode and
-  Presentation Mode as `ScreenMode.FULLSCREEN` (VectorCraft's own mapping); the screen mode is the app's, so setting it
+  Presentation Mode as `ScreenMode.FULLSCREEN` (MOGA Vector's own mapping); the screen mode is the app's, so setting it
   on one view sets it on every view. Changing a view runs no command, adds
   no undo step and stays when the run fails. A view object keeps its target when windows are renumbered. While its
   document remains open, closing its window makes it throw `Stale view`. `pageItems` (https://ai-scripting.docsforadobe.dev/jsobjref/PageItems/)
@@ -6729,7 +6729,7 @@ through `$`:
   Attributes panel's note, trimmed as `attributes.set` trims it), `hidden`, `locked`, `selected` (assigning it adds
   or removes only that object, as `select.add` with `whole: true` and `select.toggle` do, and the other objects stay
   selected as they were; a path with only some anchors or segments selected reads `true`, and assigning `true` selects
-  it whole, which is VectorCraft's own rule), `opacity` (0 to
+  it whole, which is MOGA Vector's own rule), `opacity` (0 to
   100), `blendingMode` (the object's own blend mode as a `BlendModes` value such as `"BlendModes.MULTIPLY"`
   (https://ai-scripting.docsforadobe.dev/jsobjref/scripting-constants/), set with `object.setProps`; `COLORBLEND` and `SATURATIONBLEND` are the Color and Saturation modes, and any other value
   throws `blendingMode needs a BlendModes value`), `position`, `left`, `top`, `width`, `height`, `geometricBounds`, `visibleBounds`, `controlBounds` (the
@@ -6770,12 +6770,12 @@ through `$`:
   A clipping path can move below adjacent artwork and keeps its clipping role. The one exception is `opacity` or `blendingMode` given the value the object already has, which
   changes nothing and does not throw; on a graph's mark or label whose series or kind keeps another opacity or blend mode, that
   value would still change the graph, so it throws `Cannot edit` as well. Its `name` and `note` still change, and an
-  object that is hidden or locked itself takes `hidden`, `locked`, `opacity` and `blendingMode` (VectorCraft's own rule).
+  object that is hidden or locked itself takes `hidden`, `locked`, `opacity` and `blendingMode` (MOGA Vector's own rule).
   `sliced`, a Boolean, is whether the object is an object slice (see [Slices](#slices)): `true` runs
   `object.slice.make` and `false` runs `object.slice.delete`, and the selected objects stay selected. An object inside a
   group or a compound path can be one too. Changing it on an object that is hidden or locked, itself or by a layer or
   group it is in, or on a locked artboard throws `Cannot edit`, and assigning the value it has runs no command
-  (VectorCraft's own rules). Position,
+  (MOGA Vector's own rules). Position,
   size and stacking-order changes also require a selectable object. Other targets excluded by selection filtering,
   including guide paths while Lock Guides is on, throw `Cannot select`. `move` with the object itself
   as the relative object and `PLACEBEFORE` or `PLACEAFTER` leaves it where it is and adds no undo step. When `move`
@@ -6784,7 +6784,7 @@ through `$`:
   `pathItems.removeAll()` also leaves it, empty. `pathItems.removeAll()` throws and deletes nothing when it would
   delete the clipping path of a group or layer that keeps other objects. An object with nothing in it, such
   as an empty group or that compound path, reads its bounds, `position`, `width` and `height` as zeros, and
-  assigning them does nothing (VectorCraft's own rule). `duplicate` on a path inside a compound path throws
+  assigning them does nothing (MOGA Vector's own rule). `duplicate` on a path inside a compound path throws
   `Duplicating a path inside a compound path is not available yet`, and `zOrder` on one throws
   `Reordering a path inside a compound path is not available yet` and leaves the document unchanged. When a placed image is embedded, an
   object a script holds for it is stale, and the next read gives a new `RasterItem` object. The
@@ -6798,7 +6798,7 @@ through `$`:
   changeLineWidths?, scaleAbout?)` scales it by the percentages, and `transform(transformationMatrix, changePositions?,
   changeFillPatterns?, changeFillGradients?, changeStrokePattern?, changeLineWidths?, transformAbout?)` applies a
   `Matrix` record (https://ai-scripting.docsforadobe.dev/jsobjref/PageItem/). Each one runs `object.transform` on the
-  object. VectorCraft's own rules for them: offsets, angles and matrices have Y up whatever `app.coordinateSystem` is,
+  object. MOGA Vector's own rules for them: offsets, angles and matrices have Y up whatever `app.coordinateSystem` is,
   so `translate(0, 10)` moves the object up and a positive angle turns it counterclockwise. `rotate`, `resize` and
   `transform` act about the center of the geometric bounds unless a `Transformation` value names another point of
   them; `Transformation.DOCUMENTORIGIN` is the bottom-left corner of the first artboard. A path without points takes
@@ -6825,13 +6825,13 @@ through `$`:
   `pageItems` lists the art topmost first, as the example on
   [CMYKColor](https://ai-scripting.docsforadobe.dev/jsobjref/CMYKColor/) reads the frontmost path as `pathItems[0]`,
   and a document's `selection` lists the selected objects in the same order, whatever order they were selected or
-  made in. This is VectorCraft's own rule: the page cited below says the first object in a selection is the one last
-  added to the page, and VectorCraft does not follow that sentence. A collection read with a name, such as
+  made in. This is MOGA Vector's own rule: the page cited below says the first object in a selection is the one last
+  added to the page, and MOGA Vector does not follow that sentence. A collection read with a name, such as
   `pageItems["Logo"]` or `documents["Untitled-1"]`, gives the object `getByName` gives, as
   [Accessing and referencing objects](https://ai-scripting.docsforadobe.dev/scriptingJavascript/objectReferences/)
   shows. A read with a name that nothing has, a name the collection class lacks as a member included, throws
   `Not found`; `"name" in pageItems` is false then, and assigning to such a name throws `Not found` too
-  (VectorCraft's own rule). Every collection that has `getByName` is read this way: `documents`, `textFonts`, the
+  (MOGA Vector's own rule). Every collection that has `getByName` is read this way: `documents`, `textFonts`, the
   document's collections, a layer's, group's or compound path's collections, `tags`, and a text range's
   `characterStyles` and `paragraphStyles`. A member of the collection or its prototypes is read before a name, so
   `tags["length"]` is the number of tags even when a tag is named `length`, and an array index, such as
@@ -6840,12 +6840,12 @@ through `$`:
   when nothing has it; assigning to such a name is then ignored outside strict mode and throws a `TypeError` in
   strict mode code or with `#strict on`, instead of `Not found`. This applies only to the text JavaScript writes for that number: `pageItems["1.50"]` is a
   plain name and throws `Not found` when nothing has it. `"-1" in pageItems` is true when an object has that name; `index(key)` takes a number as
-  a position only (VectorCraft's own rule). `JSON.stringify` does not read `toJSON` from a collection this way, and a promise resolved with a collection, as `await` and an `async` function's `return` do, does not read `then` from it. `name` and `note`
+  a position only (MOGA Vector's own rule). `JSON.stringify` does not read `toJSON` from a collection this way, and a promise resolved with a collection, as `await` and an `async` function's `return` do, does not read `then` from it. `name` and `note`
   take a number or a Boolean as the text `String(value)` gives. `String(object)` gives
   `[PathItem Logo]` for a page item named `Logo` (`[PathItem ]` with no name), `[Document <name>]`,
   `[Layer <name>]`, `[Artboard <name>]`, `[Application]`, `[PageItems]`, `[Layers]`, `[GroupItems]`,
-  `[CompoundPathItems]` and `[Artboards]` (VectorCraft's own rule).
-  `documents[0]` is always the active document, as the same page says. VectorCraft's own rules: the other
+  `[CompoundPathItems]` and `[Artboards]` (MOGA Vector's own rule).
+  `documents[0]` is always the active document, as the same page says. MOGA Vector's own rules: the other
   documents follow from the one active most recently to the one active longest ago, and a change a script
   makes to a document in the back does not move it in the list; page items are listed with the objects inside groups and compound paths after their group and without layers and ruler guides (the layers
   paragraph below gives the order of a layer's, a group's and a compound path's lists). A document's
@@ -6932,7 +6932,7 @@ through `$`:
   reads, or one that stores as the same opacity, runs no command. `sliced`, a Boolean, is whether the layer is an
   object slice (see [Slices](#slices)): `true` runs `object.slice.make` and `false` runs `object.slice.delete`. Changing
   it on a layer that is hidden or locked, itself or by a layer it is in, throws `Cannot edit`, and assigning the value
-  it has runs no command (VectorCraft's own rules). `move` and `zOrder` run `node.move`; a layer goes into
+  it has runs no command (MOGA Vector's own rules). `move` and `zOrder` run `node.move`; a layer goes into
   another layer, to the top level of the document, or directly above or below another layer. Every page item has
   `layer`, the layer it is in. A `GroupItem` (https://ai-scripting.docsforadobe.dev/jsobjref/GroupItem/) also has
   `clipped`, `pageItems`, `groupItems`, `compoundPathItems`, `pathItems`, `symbolItems`, `placedItems` and
@@ -6951,7 +6951,7 @@ through `$`:
   `rulerOrigin`, `rulerPAR` (0.1 to 10), `showCenter`, `showCrossHairs`, `showSafeAreas` and `remove()`; its
   properties run `artboard.setProps`, and `rulerOrigin` runs `document.setRulerOrigin`. One document always keeps
   one artboard.
-  VectorCraft's own rules: `layers` lists layers top first, as the Layers panel shows them. A layer's or group's
+  MOGA Vector's own rules: `layers` lists layers top first, as the Layers panel shows them. A layer's or group's
   `pageItems`, `groupItems`, `compoundPathItems`, `symbolItems`, `placedItems` and `rasterItems`, and a compound
   path's `pathItems`, list the objects directly in it, topmost first. `add()` of a layer's or group's `symbolItems`
   and `placedItems` puts the object on top of its contents (the `parent` of `symbol.place` and `file.place`) and leaves
@@ -7038,7 +7038,7 @@ through `$`:
   1000) and `wrapInside` are the Offset and Invert Wrap of `object.textWrap.options`.
   `bringInPerspective(posX, posY, perspectiveGridPlane)` puts the object on a plane of the perspective grid, a
   `PerspectiveGridPlaneType` value.
-  VectorCraft's own rules: `uuid` is the object's `id` as decimal text, and `getPageItemFromUuid` throws `Not found`
+  MOGA Vector's own rules: `uuid` is the object's `id` as decimal text, and `getPageItemFromUuid` throws `Not found`
   for any other text, a layer's id included. The one exception is a tracing that the run traced again, as assigning a
   tracing option does: its `uuid` changes, and until the run ends the `uuid` it had before still gives the tracing
   instead of throwing `Not found`. After an undo, a new object can get the `uuid` of an object that was undone, so a
@@ -7092,11 +7092,11 @@ through `$`:
   `addDocument` with the same preset keeps the preset's own. `startupPresetsList` is a read-only array of the
   startup preset names, each of which `addDocument` and `getPresetSettings` take: `Print`, `Web`, `Mobile`,
   `Film & Video`, `Art & Illustration`, `Branding`, `Social`, `Basic CMYK` and `Basic RGB`, in that order, so
-  `app.startupPresetsList[0]` is `Print`. This order is VectorCraft's own. Each read gives a new array; a script
+  `app.startupPresetsList[0]` is `Print`. This order is MOGA Vector's own. Each read gives a new array; a script
   that changes that array does not change the list a later read gives. As the Document page describes,
   `showPerspectiveGrid` and `setActivePlane` give `true` on success, and `hidePerspectiveGrid` gives `true` when it
   hides a grid and `false` when the grid was already hidden.
-  VectorCraft's own rules: `showPerspectiveGrid` and `setActivePlane` also give `true` when nothing changed.
+  MOGA Vector's own rules: `showPerspectiveGrid` and `setActivePlane` also give `true` when nothing changed.
   `INVALIDGRIDPLANETYPE` makes no plane active. A preset name that is not
   listed, a preset whose grid is not of `gridType`, `InvalidPerspectiveGridType` and a name of more than 4,096 bytes
   throw an error with nothing changed. Changing the `DocumentPreset` `getPresetSettings` gives changes nothing else.
@@ -7107,7 +7107,7 @@ through `$`:
   (https://ai-scripting.docsforadobe.dev/jsobjref/Application/) save the panels and bars as a workspace and make it
   current, switch to a workspace, delete a saved one and put the current one back as it was saved, as
   `window.workspace.new`, `window.workspace`, `window.workspace.delete` and `window.workspace.reset` do. Each gives a
-  boolean. The rest are VectorCraft's own rules. The calls act on the run's own copy of the workspaces, and the app
+  boolean. The rest are MOGA Vector's own rules. The calls act on the run's own copy of the workspaces, and the app
   makes the changes in order when the run ends without an error, so a saved workspace holds the panels and bars as they
   are then; a run that fails or is stopped changes no workspace. A call gives `true` when the change can be made, and
   `false`, with nothing changed, when no workspace has the name to switch to or delete, the name to save is a built-in
@@ -7135,7 +7135,7 @@ through `$`:
   They run `perspective.presets.export` and `perspective.presets.import` and return nothing. The files are
   `.vcperspective` files, whatever extension the name has. The file must be one the script may write, or read, as
   its `File` objects may, and one no `File` object holds open for writing.
-  VectorCraft's own rules: an export writes every saved preset, leaves out the built-in presets and the document's
+  MOGA Vector's own rules: an export writes every saved preset, leaves out the built-in presets and the document's
   own grid, and replaces a file that exists. With no saved preset, or with presets an import would refuse, it throws
   and writes nothing. An import takes the preset whose name matches exactly, else the one that matches in any case,
   else the one that matches without a built-in preset's brackets, and the first of several.
@@ -7171,12 +7171,12 @@ through `$`:
 - `app.preferences` (https://ai-scripting.docsforadobe.dev/jsobjref/Preferences/) has `getBooleanPreference(key)`,
   `getIntegerPreference(key)`, `getRealPreference(key)`, `getStringPreference(key)`, the four matching `set…(key,
   value)` and `removePreference(key)`. The key `ShowExternalJSXWarning` is the preference `showExternalScriptWarning`.
-  Setting it to `true` or removing it turns the warning on. VectorCraft's own rule: setting it to `false` while the
+  Setting it to `true` or removing it turns the warning on. MOGA Vector's own rule: setting it to `false` while the
   warning is on shows a confirm, with No as its default, and turns the warning off only after Yes; with nobody to ask
   (a run with `script.run` outside the app, or a call from a callback of a built-in function) it throws an error that
   names `ShowExternalJSXWarning` and changes nothing, and `answers` cannot answer that confirm. Other keys are
   stored with the preferences under `scriptPreferences`, with the type they were set as, and are kept across runs and restarts; a run that fails or is stopped puts them back.
-  VectorCraft's own rules: a key that was never set reads as `false`, `0`, `0` or `""`; a getter of another type
+  MOGA Vector's own rules: a key that was never set reads as `false`, `0`, `0` or `""`; a getter of another type
   converts the value as `Boolean`, `Number` and `String` do, and `getIntegerPreference` drops the fraction and gives
   `0` for a value that is not a number. A key has a `length` of 1 to 256 UTF-16 code units (a character outside
   the Basic Multilingual Plane, such as an emoji, counts 2) and no control characters, a string value at most
@@ -7192,7 +7192,7 @@ through `$`:
   passed in needs only those six fields; each record a function gives also has `typename` `"Matrix"`. Each
   function other than `isEqualMatrix` and `isSingularMatrix` gives a new record; those two give `true` or `false`.
   No function changes the records passed to it. A record maps `(x, y)` to
-  `(a·x + c·y + tx, b·x + d·y + ty)`, as a PDF `cm` matrix does (ISO 32000-1, 8.3.4), with Y up. VectorCraft's own
+  `(a·x + c·y + tx, b·x + d·y + ty)`, as a PDF `cm` matrix does (ISO 32000-1, 8.3.4), with Y up. MOGA Vector's own
   rules: `concatenateMatrix(m, n)` applies `m` and then `n`, and the other `concatenate…` functions apply the record
   and then the transformation they make; a left-out move or angle is 0, a left-out `scaleX` is 100 and a left-out
   `scaleY` is `scaleX`; quarter turns are exact; each value `concatenateMatrix` gives is its exact sum of products
@@ -7204,8 +7204,8 @@ through `$`:
 - `app.copy()`, `app.cut()` and `app.paste()` (https://ai-scripting.docsforadobe.dev/jsobjref/Application/) run
   `edit.copy`, `edit.cut` and `edit.paste` on the active document inside the run's transaction. With nothing selected
   `copy` and `cut` do nothing, and with the clipboard empty `paste` does nothing; `paste` with no document open throws
-  `No active document`. While text of the active document is selected, the three act on that text ("Selected text" below). VectorCraft's own rules: `paste` takes what VectorCraft's clipboard holds (a Copy or Cut in
-  VectorCraft, or what the last Paste took from another app), not art another app copied since. A run that finishes
+  `No active document`. While text of the active document is selected, the three act on that text ("Selected text" below). MOGA Vector's own rules: `paste` takes what MOGA Vector's clipboard holds (a Copy or Cut in
+  MOGA Vector, or what the last Paste took from another app), not art another app copied since. A run that finishes
   after a Copy or Cut (these functions, or `edit.copy`, `edit.cut`, `artboard.copy` or `artboard.cut` through
   `vc.run`, also inside `command.batch` or an action), with the clipboard still holding what the Copy or Cut put
   there and not what a `clipboard.import…` command put there since, has `copied: true` in its report, and the desktop
@@ -7251,7 +7251,7 @@ through `$`:
   `unitScaleRatio` (a percentage: at 100 one `unit` is one drawing unit; at least 0.0001 and at most 1000), `colors`, `rasterFormat`,
   `exportOption`, `alterPathsForAppearance`, `convertTextToOutlines`, `exportSelectedArtOnly` and `scaleLineweights`.
   An option the object leaves out takes its help page's default; `colors`, `rasterFormat`, `unit` and
-  `unitScaleRatio`, which have none there, default to true colors, PNG, millimeters and 100, VectorCraft's own values.
+  `unitScaleRatio`, which have none there, default to true colors, PNG, millimeters and 100, MOGA Vector's own values.
   `AutoCADRelease13`, `14` and `15` hold no true color: with them `colors` defaults to `Max256Colors`, and
   `AutoCADColors.TrueColors` throws an error.
   `AutoCADExportFileFormat.DWG`, the help page's default, writes a `.dwg` file of the drawing the DXF export writes,
@@ -7280,7 +7280,7 @@ through `$`:
   `cssProperties` uses, is defined as well. A
   path whose real file name is not valid UTF-8 throws `Script file path is not valid UTF-8` before anything is written
   or opened.
-  VectorCraft's own rules: each path is checked as a `File` opened for reading or writing is checked, before the
+  MOGA Vector's own rules: each path is checked as a `File` opened for reading or writing is checked, before the
   command runs. A resolved path that is not valid UTF-8 throws before the command runs. `app.open` keeps the
   supplied name for format detection, so a `.vctemplate` link to a native document opens an untitled copy.
   A path outside the script's folders throws `Script file access denied`, also when it is an open
@@ -7303,7 +7303,7 @@ through `$`:
   pages do not list throws an error that names it (`PDFFileOptions` also accepts its read-only `typename` and
   `parent`), and an `undefined` one is left out. With `pDFPreset` named, a `PDFSaveOptions` option still at a new object's default
   keeps the preset's value. A `pDFPreset` in square brackets, such as `[Smallest File Size]`, names the built-in
-  preset of the name inside them; the default preset's name in brackets names VectorCraft Default, and
+  preset of the name inside them; the default preset's name in brackets names MOGA Vector Default, and
   `[PDF/X-4:2008]` names PDF/X-4:2010. Any other name throws `unknown PDF preset`. `artboardRange` takes
   a whole number from 1 as well as a string, read as `String(number)` reads it; any other number throws. With `saveMultipleArtboards` true, a `.ai` range
   (every artboard when it is empty) goes to `file.saveAs`'s `separateArtboards`, which also writes each of its
@@ -7360,7 +7360,7 @@ through `$`:
   file's name. The enumerations `ExportForScreensType`, `ExportForScreensScaleType`, `AntiAliasingMethod`,
   `JPEGCompressionMethodType`, `RasterImageLocation`, `SVGCSSPropertyLocation`, `SVGFontType` and `SVGIdType` hold
   strings such as `"ExportForScreensType.SE_PNG24"`.
-  VectorCraft's own rules: the folder is checked as a `File` opened for writing in it is checked, before the command
+  MOGA Vector's own rules: the folder is checked as a `File` opened for writing in it is checked, before the command
   runs: a folder outside the script's folders throws `Script file access denied`, and a file throws `Script folder is
   a file`. A volume root (`/`, `E:\`) is taken when the script's folders and the automation write roots hold it. The command writes only where the script's folders allow. The files go into the folder without
   sub-folders, each named `<fileNamePrefix><name><suffix>.<extension>` as `document.exportForScreens` names them (`@2x`
@@ -7391,7 +7391,7 @@ through `$`:
   include a spot. Other images get `imageColorSpace` from the header. A `RasterItem` also has `colorizedGrayscale`,
   `colorize(color)`, `colorants`, `overprint`, `embedded`, `file`, `status`, `matrix` and `boundingBox`. The enumeration values are
   strings such as `"ImageColorSpace.Grayscale"` and `"RasterLinkState.NODATA"`
-  (https://ai-scripting.docsforadobe.dev/jsobjref/scripting-constants/). VectorCraft's own rules: `file` is assigned
+  (https://ai-scripting.docsforadobe.dev/jsobjref/scripting-constants/). MOGA Vector's own rules: `file` is assigned
   once, on a `placedItems.add()` result, and is read-only after (`PlacedItem.file is read-only: use relink`). A file
   to place or relink must be a `File` the script may read, checked as `app.open` checks its file, of at most
   256 MiB, holding an image; its size is read before its contents, and anything else throws an error with nothing
@@ -7438,7 +7438,7 @@ through `$`:
   the image). `TracingOptions` (https://ai-scripting.docsforadobe.dev/jsobjref/TracingOptions/) has `tracingMode`,
   `threshold`, `maxColors`, `palette`, `fills`, `strokes`, `ignoreWhite`, `minArea`, `viewRaster`, `viewVector`,
   `preset`, `parent`, `loadFromPreset(name)` and `storeToPreset(name)`, and the enumerations `TracingModeType`,
-  `ViewRasterType` and `ViewVectorType` hold strings such as `"TracingModeType.TRACINGMODECOLOR"`. VectorCraft's own
+  `ViewRasterType` and `ViewVectorType` hold strings such as `"TracingModeType.TRACINGMODECOLOR"`. MOGA Vector's own
   rules: `trace()` returns once the trace is made. It throws `The image is the source art of a tracing` on an image an
   Image Trace object holds, and `Linked image is missing` on a linked image whose file is missing. `pathCount` does not
   count the seam fills of an Abutting trace, `usedColorCount` counts the different fill and stroke paints, and
@@ -7499,7 +7499,7 @@ through `$`:
   The enumerations `PrintColorProfile`, `PrintColorIntent`, `PrintColorSeparationMode`, `PrintOrientation`,
   `PrintPosition`, `PrintTiling`, `PrintArtworkDesignation`, `PrintingBounds`, `PrintFontDownloadMode`,
   `FontSubstitutionPolicy`, `PageMarksTypes`, `PostScriptImageCompressionType` and `PrinterPostScriptLevelEnum` hold
-  strings such as `"PrintTiling.TILEFULLPAGES"`. VectorCraft's own rules: `print` writes the file `jobOptions.file`
+  strings such as `"PrintTiling.TILEFULLPAGES"`. MOGA Vector's own rules: `print` writes the file `jobOptions.file`
   names. `jobOptions.file` keeps the assigned File object and uses its current path when printing. When a script
   changes that object's prototype, `jobOptions.file` keeps the path it held at the last call to a host object.
   The file is checked as `saveAs` checks its file: PostScript when the name ends with `.ps` (any case, including `.ps` alone) or `postScriptLevel` is
@@ -7515,7 +7515,7 @@ through `$`:
   while a text field or text being typed on the canvas has the keyboard; it opens once neither does. Text the run left
   in edit in the current tool does not hold it back until the person types, presses a key, copies or clicks there. The
   jobs are sent only after the person at the keyboard clicks its Print button, or presses Space once Tab has moved the focus to
-  it: the button takes no click for the first second after the dialog appears (VectorCraft's own value), and Enter
+  it: the button takes no click for the first second after the dialog appears (MOGA Vector's own value), and Enter
   does not print. `ui.dialog.set` refuses `answer: "print"`, `ui.dialog.confirm` is refused unless `answer` is
   `"cancel"`, and a Print that synthetic input gives is refused and the dialog opens again. Cancel, Escape,
   `ui.dialog.cancel` and `answer: "cancel"` drop the jobs and keep the run's changes. A run that fails or is stopped sends
@@ -7595,7 +7595,7 @@ through `$`:
   or of a group while an artboard is locked, is made there with `memberOf`, so a symbol being edited whose art is that
   compound path or compound shape keeps it as its art. In a compound shape the path becomes a member, or a part of the
   member it goes in.
-  VectorCraft's own rules: a layer's or group's `pathItems` list the paths directly in it, topmost first, leaving out
+  MOGA Vector's own rules: a layer's or group's `pathItems` list the paths directly in it, topmost first, leaving out
   paths in its groups, compound paths and sublayers; a layer or group that is hidden or locked, or that is in a
   hidden or locked layer or group, throws `Cannot add a path to a hidden or locked layer or group` and no path is made.
   A Live Paint group's `pathItems`, `groupItems` and `compoundPathItems` throw
@@ -7653,7 +7653,7 @@ through `$`:
   (https://ai-scripting.docsforadobe.dev/jsobjref/NoColor/) make plain color objects; assigning a `NoColor` removes
   the fill or stroke. The enumerations `PointType`, `PathPointSelection`, `StrokeCap`, `StrokeJoin`, `PolarityValues`
   and `Transformation` hold strings such as `"StrokeCap.ROUNDENDCAP"`.
-  VectorCraft's own rules: a point's index counts across the path's subpaths; `closed` is true when every subpath is
+  MOGA Vector's own rules: a point's index counts across the path's subpaths; `closed` is true when every subpath is
   closed, and assigning it opens or closes them all. An empty path keeps an assigned closure state for its first
   subpath. `polarity` is `PolarityValues.NEGATIVE` while `area` is negative and `PolarityValues.POSITIVE` otherwise.
   Assigning the other value reverses every subpath of the path, so holes in it stay holes; its selected anchors and
@@ -7694,7 +7694,7 @@ through `$`:
   was. Reading `fillColor` or `strokeColor` gives a new object each time, a `GradientColor`, `SpotColor` or `PatternColor` among them (a color linked to a
   global or spot swatch reads as a `SpotColor` with its `tint`, and with its `spot` when the swatch is a spot color or
   Registration). Assigning a `SpotColor` (https://ai-scripting.docsforadobe.dev/jsobjref/SpotColor/) links the fill or
-  stroke to its `spot`, a `Spot` of the path's document, at its `tint` (0 to 100; VectorCraft's own defaults are 100
+  stroke to its `spot`, a `Spot` of the path's document, at its `tint` (0 to 100; MOGA Vector's own defaults are 100
   for `new SpotColor()` and 0 for a color object without a `tint`), with `paint.setFill` or `paint.setStroke`. A `SpotColor` read from a color linked to a global process
   swatch has no `spot` and does not name the swatch, so assigning it, or a `SpotColor` whose `spot` was never set,
   throws an error that says `SpotColor.spot` must be a Spot, and the path keeps its paint. Assigning a `GradientColor` (https://ai-scripting.docsforadobe.dev/jsobjref/GradientColor/) paints
@@ -7704,7 +7704,7 @@ through `$`:
   Assigning a color whose `gradient` is null throws an error. The angle, origin, length and matrix of a `GradientColor`
   are not read or written, and a path that draws the gradient already keeps it at the angle and place it has. Assigning a `PatternColor`
   (https://ai-scripting.docsforadobe.dev/jsobjref/PatternColor/) paints the fill or stroke with its `pattern`, a `Pattern` of the path's
-  document, placed by its `matrix`, a `Matrix` such as `app.getScaleMatrix` makes. VectorCraft's own rules: the `matrix` of a color read from a
+  document, placed by its `matrix`, a `Matrix` such as `app.getScaleMatrix` makes. MOGA Vector's own rules: the `matrix` of a color read from a
   path holds the whole placement, from where the pattern's art was drawn to where the paint draws it, with Y up from the bottom-left corner of the first
   artboard whatever `app.coordinateSystem` is, and is the identity when it is left out. `reflect`, `reflectAngle`, `rotation`, `scaleFactor`, `shearAngle`, `shearAxis`, `shiftAngle` and
   `shiftDistance` then read as `false`, 0 and `[100, 100]`. An assigned color applies them before its `matrix`, about the same corner and
@@ -7741,7 +7741,7 @@ through `$`:
   `defaultStrokeWidth`, `defaultStrokeCap`, `defaultStrokeJoin`, `defaultStrokeMiterLimit`, `defaultStrokeDashes`
   (`[]` or `{}` for a solid line) and `defaultStrokeDashOffset`. Assigning one runs `appearance.setNewArt`, which
   leaves the selection, its art, the active Fill or Stroke proxy and Recent Colors as they were and adds no undo step.
-  A value that changes nothing runs no command, and a bad value throws an error with nothing changed. VectorCraft's
+  A value that changes nothing runs no command, and a bad value throws an error with nothing changed. MOGA Vector's
   own rules: assigning a color also makes `defaultFilled` or `defaultStroked` true, and a `NoColor` makes it false;
   `defaultFilled` or `defaultStroked` set to true with no fill or stroke gives black; an RGB color is stored in the
   front document's color mode, as `paint.setFill` stores it; the `Spot`, `Gradient` or `Pattern` of a `SpotColor`,
@@ -7751,7 +7751,7 @@ through `$`:
   needs a dash pattern unless it is 0; while New Art Has Basic Appearance is off and an object is selected, assigning
   a default throws an error, since new art then takes that object's appearance. `scaleFactor`
   (https://www.indesignjs.de/indesignapi/illustrator/illustrator.d.ts lists it as read-only) is always 1, since
-  VectorCraft draws every document at its own size; after an assignment it still reads 1.
+  MOGA Vector draws every document at its own size; after an assignment it still reads 1.
 - A `Document` also has `swatches`, `spots`, `gradients`, `patterns`, `swatchGroups`, `symbols`, `symbolItems`, `graphicStyles` and `brushes`
   (https://ai-scripting.docsforadobe.dev/jsobjref/Swatches/, https://ai-scripting.docsforadobe.dev/jsobjref/Spots/,
   https://ai-scripting.docsforadobe.dev/jsobjref/Gradients/, https://ai-scripting.docsforadobe.dev/jsobjref/Patterns/,
@@ -7785,7 +7785,7 @@ through `$`:
   and `remove()` (`graphicStyle.delete`). A `Brush` (https://ai-scripting.docsforadobe.dev/jsobjref/Brush/) has a
   read-only `name` and `applyTo(item)` (`brush.apply`). The enumerations `SymbolRegistrationPoint`, `ColorModel`,
   `GradientType` and `SpotColorKind` hold strings such as `"ColorModel.SPOT"`.
-  VectorCraft's own rules: `swatches` lists None, Registration, the other ungrouped swatches and then each color
+  MOGA Vector's own rules: `swatches` lists None, Registration, the other ungrouped swatches and then each color
   group's, and `swatchGroups` lists the color groups. `swatches.add()` saves the current fill (a color, gradient or
   pattern) or black when the fill is None, and `spots.add()` the current fill, converted to the document's color
   space unless it is Lab, or black when it is not a solid color. `swatches.getSelected()` reads the panel's selection as
@@ -7804,7 +7804,7 @@ through `$`:
   colors only; `SwatchGroup.remove()` deletes the group with its swatches, and its `removeAll()` deletes the swatches
   and keeps the group. `spots` lists Registration and the spot colors. A spot's color, set through `Spot.color` or
   `Swatch.color`, takes an `RGBColor`, a `CMYKColor` or a `LabColor` in a document of either color space, and the spot
-  keeps that color space. This is VectorCraft's own rule: the Spot page says a color in another space than the
+  keeps that color space. This is MOGA Vector's own rule: the Spot page says a color in another space than the
   document's gives an error, and `spots.add()` follows the page by converting the fill. A process swatch's
   `Swatch.color` stores a new `RGBColor` in a CMYK document as CMYK, through the profiles that document is assigned. A
   process swatch that holds an RGB color in a CMYK document (one made with `keepModel: true`) and is given that same
@@ -7855,7 +7855,7 @@ through `$`:
   `endTValue` of 0 or none is the end of an open path and once round a closed one; a value that is not on the path
   throws and leaves the path as it was),
   and `baseFrame` and `postFix` thread the new frame as the threaded-type paragraph below describes. A `Layer` and a
-  `GroupItem` have `textFrames` with the same members. VectorCraft's own rules for
+  `GroupItem` have `textFrames` with the same members. MOGA Vector's own rules for
   them: they list the type objects directly in the layer or group, topmost first, and their `add()`, `pointText`,
   `areaText` and `pathText` put the new type on top of the layer's or group's contents, whatever the current layer.
   Point type goes there with `text.create`'s `parent`, which takes a shown, unlocked layer or group and ignores the
@@ -7909,7 +7909,7 @@ through `$`:
 
   The area members throw for a frame that is not area type, the path members for one that is not type on a path, and
   `anchor` for one that is not point type, read or set. A bad value throws and changes nothing. These ranges, the meaning
-  of a T value and the errors are VectorCraft's own rules.
+  of a T value and the errors are MOGA Vector's own rules.
 
   `TextFrame.textPath` is read-only: the `TextPath` (https://ai-scripting.docsforadobe.dev/jsobjref/TextPath/) of area
   type or type on a path. It has:
@@ -7933,7 +7933,7 @@ through `$`:
     throws. The text frame's `opacity` and `blendingMode` change the path and the characters together;
   - `parent` (the frame's), `editable` and `typename`.
 
-  These are VectorCraft's own rules: `textPath` of point type and of type in perspective throws. A width or height is more
+  These are MOGA Vector's own rules: `textPath` of point type and of type in perspective throws. A width or height is more
   than 0 and at most 3,999,856 points, on an infinite canvas too. A size or position in range still throws when the path
   would reach past the document's coordinate limit (4,000,000 points from the origin on either axis, 1,000,000,000 on an
   infinite canvas). A size the path does not have, such as the height of a level line, cannot be set. A change to the
@@ -7975,7 +7975,7 @@ through `$`:
   the family and style joined by a space; a `TextFont` has `name` (its PostScript name), `family` and `style`. The enumerations `TextType`,
   `TextOrientation`, `TextAntialias`, `Justification` and `CaseChangeType` (`LOWERCASE`, `SENTENCECASE`, `TITLECASE`,
   `UPPERCASE`) hold strings such as `"Justification.CENTER"`.
-  VectorCraft's own rules: offsets and lengths count UTF-16 code units, as a JavaScript string does, and an offset
+  MOGA Vector's own rules: offsets and lengths count UTF-16 code units, as a JavaScript string does, and an offset
   inside a surrogate pair takes in its whole character; one item of `characters` is one code point. `contents` gives a
   paragraph break as `\r` and a forced line break as `\u0003`, and takes `\r`, `\n` or `\r\n` for a paragraph break. A
   word is a run of characters that are not white space; a range's `words` and `paragraphs` are the whole words and
@@ -8035,7 +8035,7 @@ through `$`:
   (https://ai-scripting.docsforadobe.dev/jsobjref/Story/) is an array of the selected text ranges in it.
   While text is selected, its document's `selection`, and `app.selection` when that document is active, is the
   `TextRange` and not a list (https://ai-scripting.docsforadobe.dev/jsobjref/Document/).
-  VectorCraft's own rules: a run has at most one text range selected, in one text frame or over the whole text of a
+  MOGA Vector's own rules: a run has at most one text range selected, in one text frame or over the whole text of a
   threaded story; a range over part of the text of several frames throws. So `textSelection` holds one range or none.
   `select()` makes the range's text frame the only selected object, a frame that cannot be selected, such as a hidden
   or locked one, throws `Cannot select`, and an empty range is an insertion point. `select(true)` joins the range to
@@ -8080,7 +8080,7 @@ through `$`:
   objects until the script selects text there. Commands run with `vc.run` act on the selected objects.
 - `app.copy()`, `app.cut()` and `app.paste()` while text of the active document is selected, by the script or by the
   person (https://ai-scripting.docsforadobe.dev/jsobjref/Application/), follow Copy, Cut and Paste in the Type Tool.
-  VectorCraft's own rules: `copy` takes the selected characters with their character and paragraph attributes. `cut`
+  MOGA Vector's own rules: `copy` takes the selected characters with their character and paragraph attributes. `cut`
   also takes them out of the text and leaves an insertion point there. At an insertion point both do nothing and the
   clipboard keeps what it holds. `paste` puts the clipboard's text in place of the selected characters, or at the
   insertion point, and leaves an insertion point after it. Characters keep the attributes they were copied with, unless
@@ -8113,7 +8113,7 @@ through `$`:
   (https://ai-scripting.docsforadobe.dev/jsobjref/TextRange/) list the styles the range's text is in, with `length`,
   `[i]`, `index(key)` and `getByName(name)`. A script loads styles from another document with `vc.run` and
   `charStyle.load`, `paraStyle.load` or `textStyle.loadAll`, from a file the script may read.
-  VectorCraft's own rules: a document's list starts with `[Normal Character Style]` or `[Normal Paragraph Style]`,
+  MOGA Vector's own rules: a document's list starts with `[Normal Character Style]` or `[Normal Paragraph Style]`,
   followed by the panel's order. A name is trimmed and must then have 1 to 256 characters and no control characters.
   An attribute a style does not set reads `undefined`, and setting one changes text in the style where it had the
   style's old value. A character style's `fillColor` and `strokeColor` take and give the color objects a text range's
@@ -8158,7 +8158,7 @@ through `$`:
   `Document.stories` lists the stories with `length`, `[i]` and `index(key)`. A `Story` has
   `parent` (its document), `length`, `textFrames` (an array of its frames in thread order), `textRange`, `characters`,
   `words`, `paragraphs`, `lines`, `insertionPoints`, `textRanges` and `textSelection`.
-  VectorCraft's own rules: point type, a frame of another document, the frame itself, a frame inside a story, a link
+  MOGA Vector's own rules: point type, a frame of another document, the frame itself, a frame inside a story, a link
   that would make a loop and a story with a hidden or locked frame are refused with nothing changed, and assigning the
   link that is already there, or `null` where there is none, runs no command. `postFix` is true when it is left out,
   and a `baseFrame` given with a path inside a compound path is refused before the path is turned into type.
@@ -8201,7 +8201,7 @@ through `$`:
   `insertionPoints` is an `InsertionPoint` (https://ai-scripting.docsforadobe.dev/jsobjref/InsertionPoint/) with
   `parent`, `story`, `characters`, `words`, `lines`, `paragraphs` and `textRanges`; `characters.add(contents)` on it
   inserts text there.
-  VectorCraft's own rules: `lines` are the whole lines a range touches as the text is laid out at that moment, a
+  MOGA Vector's own rules: `lines` are the whole lines a range touches as the text is laid out at that moment, a
   story's from its first frame to its last. Text that does not fit its frame is in no line. A line keeps the spaces at
   its end and leaves out the paragraph break or forced line break that ends it; the parts of a line on two sides of an
   object the text wraps around are two lines, and type on a path is one line. The empty line after a break at the end
@@ -8238,7 +8238,7 @@ through `$`:
   `variable.setBinding`, `importVariables` runs `variable.loadLibrary` and `exportVariables` runs
   `variable.saveLibrary`. `kind` is one of the strings of the enumeration `VariableKind`
   (`"VariableKind.TEXTUAL"`, `VISIBILITY`, `IMAGE`, `GRAPH` and `Unknown`); `Unknown` cannot be assigned.
-  VectorCraft's own rules: a `Variable` or `Dataset` names its variable or data set by name. A rename made through
+  MOGA Vector's own rules: a `Variable` or `Dataset` names its variable or data set by name. A rename made through
   it keeps it working; once the name leaves the document any other way (a delete, an undo, a rename or kind change by
   another command, or an import that replaces the data sets), it throws `Stale variable` or `Stale data set`, also
   after the name comes back. A run gives out at most 10,000 of each. `visibilityVariable` and `contentVariable` give
@@ -8265,7 +8265,7 @@ through `$`:
   Artwork Bounds step act on those instead, as in the panel's playback, until the script calls
   `setActiveArtboardIndex` on that document or adds, inserts or removes one of its artboards; after a revert discards
   that choice, the selection applies again. A step of a recorded `command.batch` step that
-  names its `artboard` acts on that artboard, or the last one past the end, as `command.batch` gives it. VectorCraft's
+  names its `artboard` acts on that artboard, or the last one past the end, as `command.batch` gives it. MOGA Vector's
   own rules: the action and its set are matched by their exact names, and a name that matches no action or more than
   one throws an error before any step runs, as does an action with no included step. A stop, and a step whose command a script may not run or the engine does not have
   (a View or Window menu step, or a step that plays an action or runs a script), throw an error that names the step before any
@@ -8281,7 +8281,7 @@ through `$`:
 - `PageItem.tags` and `Document.tags` are `Tags` collections (https://ai-scripting.docsforadobe.dev/jsobjref/Tags/)
   with `typename`, `length`, `parent`, `[i]`, `index(key)`, `getByName(name)`, `add()` and `removeAll()`, and each
   `Tag` (https://ai-scripting.docsforadobe.dev/jsobjref/Tag/) has `typename`, `name`, `value`, `parent` (its page
-  item) and `remove()`; they run the `object.tag.*` commands. VectorCraft's own rules: a collection lists the tags in
+  item) and `remove()`; they run the `object.tag.*` commands. MOGA Vector's own rules: a collection lists the tags in
   their order on the object, and `Document.tags` lists every page item's tags in `pageItems` order and throws an error
   on `add()`; `add()` gives a tag with an empty name and value; `getByName` gives the first tag with the name;
   `name` and `value` take strings of at most 65,536 bytes, and an object has at most 64 tags. A tag that was deleted
@@ -8300,7 +8300,7 @@ through `$`:
   document's raster effects settings do not change the result. The enumerations `AntiAliasingMethod` and
   `RasterizationColorModel` (https://ai-scripting.docsforadobe.dev/jsobjref/scripting-constants/) hold strings such
   as `"AntiAliasingMethod.TYPEOPTIMIZED"`. A property the options class does not have throws an error that names it.
-  VectorCraft's own rules: `clipBounds` is `[left, top, right, bottom]` in the run's script coordinates, as
+  MOGA Vector's own rules: `clipBounds` is `[left, top, right, bottom]` in the run's script coordinates, as
   `geometricBounds` gives them, and bounds whose right edge is not right of the left one, or whose bottom edge is not
   below the top one, throw an error. For bounds that miss all the art, `rasterize` throws an error and `imageCapture`
   writes a blank image of that area. `rasterize` takes one page item or a list of at most 10,000; an object of another
@@ -8340,7 +8340,7 @@ through `$`:
   `$.evalFile` ran, also when a function that file defined is called after `$.evalFile` returned. It is empty in code
   from a script given as `source`. In code that `eval` or `Function` compiled it is the file being run, which is the
   file `$.evalFile` is running while it runs. `$.includePath` is the current `#includepath` list, separated by `;`. `$.engineName` is
-  the name `#targetengine` gave the engine the script runs in (`VectorCraft` without the line) and is read-only.
+  the name `#targetengine` gave the engine the script runs in (`MOGA Vector` without the line) and is read-only.
 - `alert(message[, title, errorIcon])`, `confirm(message[, noAsDflt, title])` and `prompt(message, preset[, title])`
   open a dialog, described below. `vc.api.has("dialogs")` is true.
 - `vc.args` gives a read-only copy of the `args` object each time it is read.
@@ -8348,7 +8348,7 @@ through `$`:
 
 In a `.js` script, `Promise` follows ECMA-262 11th edition section 25.6
 (https://262.ecma-international.org/11.0/#sec-promise-objects): the constructor, `then`, `catch`, `finally`,
-`Promise.resolve`, `reject`, `all`, `allSettled` and `race`. `Promise.any` is not provided. These are VectorCraft's
+`Promise.resolve`, `reject`, `all`, `allSettled` and `race`. `Promise.any` is not provided. These are MOGA Vector's
 own rules:
 
 - `Promise.prototype[Symbol.toStringTag]` is `"Promise"` when Symbols are available. The property is configurable,
@@ -8400,7 +8400,7 @@ work around it. Async functions cannot be called with `new` and have no `prototy
 reached through `Object.getPrototypeOf(async function () {}).constructor` and is not a global. In script code
 outside an async function `await` is an ordinary name; module code does not accept `await` as a name. In a `.jsx`
 file or a `source` string run as a script, `async` and `await` are ordinary names and an async function is a syntax
-error. These are VectorCraft's own rules: each time a function resumes
+error. These are MOGA Vector's own rules: each time a function resumes
 counts as a job and takes 1 unit of fuel, and a function still waiting when no job is left stays suspended, and the
 run ends.
 
@@ -8408,7 +8408,7 @@ Before any of the script runs, its preprocessor lines are read. The help page
 https://extendscript.docsforadobe.dev/extendscript-tools-features/preprocessor-directives/ describes these lines, and
 https://extendscript.docsforadobe.dev/extendscript-tools-features/dollar-object/ describes `$.evalFile`, `$.fileName`
 and `$.includePath`. A line counts when it starts with `#` or `//@`, after blanks only, outside strings and comments.
-VectorCraft reads them by these rules of its own:
+MOGA Vector reads them by these rules of its own:
 
 - A value in quotes ends at the next quote of the same kind, and the rest of the line is not read. A value without
   quotes drops all trailing comments, semicolons and blanks. A comment starts after a blank, a `;` or
@@ -8428,7 +8428,7 @@ VectorCraft reads them by these rules of its own:
   included file does not rename the run.
 - `#target` takes any value and does not change how the script runs.
 - `#strict on` turns on the checks the dollar-object help page gives for `$.strict`: an assignment to a read-only
-  property throws a `TypeError`, and so does adding a property to an object that takes no new ones. By VectorCraft's
+  property throws a `TypeError`, and so does adding a property to an object that takes no new ones. By MOGA Vector's
   own rules, an assignment to a property with only a getter is checked as a read-only one, and the objects that take
   no new properties are those that are not extensible: objects passed to `Object.preventExtensions`, `Object.seal` or
   `Object.freeze`, and the frozen `vc` and `$` objects. Other objects take new properties as before. The rest of ES5
@@ -8441,7 +8441,7 @@ VectorCraft reads them by these rules of its own:
 - `#targetengine name` and `//@targetengine name` run the script in the named engine. The help page above describes
   the line: the engine it names lasts for the application session, and a later script that names it sees the globals
   and functions earlier ones left. A script without the line, and `#targetengine main`, get a new engine for each
-  run, as before. The rest are VectorCraft's own rules, described under Script engines below.
+  run, as before. The rest are MOGA Vector's own rules, described under Script engines below.
 - `#engine name` and `//@engine name` name the engine as `#targetengine` does, with the same place and length rules, and
   a script has one of the two lines. A `//@engine` line in an included file, or after the script's first code, ends the
   run as a `//@targetengine` line there does. In a file `$.evalFile` runs, either line makes that call throw a
@@ -8466,17 +8466,17 @@ VectorCraft reads them by these rules of its own:
 `$` also has the other members the Dollar object page lists, besides `$.evalFile`, `$.fileName` and `$.includePath`
 above. Each run
 starts with its own `$`: what a script changes there lasts until the run ends. The values and rules below are
-VectorCraft's own, and `vc.api.has("dollar")` is true where they are available:
+MOGA Vector's own, and `vc.api.has("dollar")` is true where they are available:
 
-| Member | In VectorCraft |
+| Member | In MOGA Vector |
 |--------|----------------|
-| `about()` | `"VectorCraft script engine <version>"`; no window opens |
+| `about()` | `"MOGA Vector script engine <version>"`; no window opens |
 | `appEncoding` | `"UTF-8"`; setting `"UTF-8"` is accepted, any other encoding throws a `RangeError` |
 | `bp()`, `colorPicker()` | throw an `Error`: scripts have no debugger and cannot show a dialog |
-| `build`, `version` | VectorCraft's version |
+| `build`, `version` | MOGA Vector's version |
 | `buildDate` | `null` |
 | `decimalPoint` | `","` for a locale whose language writes a decimal comma (such as `de`, `fr`, `ru`), otherwise `"."` |
-| `engineName` | the name `#targetengine` or `#engine` gave the engine the script runs in, or `"VectorCraft"` without either line |
+| `engineName` | the name `#targetengine` or `#engine` gave the engine the script runs in, or `"MOGA Vector"` without either line |
 | `error` | the last `Error` object the run threw, caught or not, or `null` before one |
 | `flags` | `0`, or `512` while localization is on; only `0` and `512` can be set, and setting `512` turns `$.localize` on |
 | `gc()` | does nothing; the interpreter collects its own garbage |
@@ -8508,7 +8508,7 @@ date, a regular expression, an error, a host object such as `vc`, an array with 
 object whose prototype is not `Object.prototype`, a property that is not enumerable, or an object that contains
 itself throws a `TypeError`. So does a property that is not writable or not configurable, an object or array after
 `Object.preventExtensions`, `Object.seal` or `Object.freeze`, and an array whose `length` is read-only, since the text
-would make each of them writable, configurable and extensible again (VectorCraft's own rule). A value deeper than 64 levels, with more than 1,048,576 entries or with text longer than 16,777,216
+would make each of them writable, configurable and extensible again (MOGA Vector's own rule). A value deeper than 64 levels, with more than 1,048,576 entries or with text longer than 16,777,216
 characters throws a `RangeError`.
 
 `UnitValue` holds a measurement: a number and a unit
@@ -8524,7 +8524,7 @@ give a new `UnitValue` in its unit; with two, the right one is converted to the 
 `baseUnit` for `px` and `%`, and the result is in the left one's unit. `<`, `<=`, `==` and `!=` compare the numbers the same way, `>` is true when `<=` is false and
 `>=` when `<` is false, and `===` compares objects as usual. Unary `+` and `-` give the number and its negation, `~`
 inverts its 32-bit integer, and `!` is true for a number that is not 0. Other operands, and the other operators,
-work as in standard JavaScript. VectorCraft's own rules: an unknown unit, text that is not a number and a unit (or
+work as in standard JavaScript. MOGA Vector's own rules: an unknown unit, text that is not a number and a unit (or
 longer than 64 characters), and a number that is not finite make an object whose `type` is `?` and whose `value` is
 0, which prints as `UnitValue 0.00000`; converting it, using it with any of these operators, a result that is not finite (a division
 by 0 included) and a comparison with a number that is not finite throw a `RangeError`; an unknown unit given to `as`, `convert` or `type` throws an
@@ -8541,7 +8541,7 @@ array index), `description`, `help`, `type` (`readonly`, `readwrite`, `method`, 
 `dataType`, `defaultValue`, `min`, `max`, `isCollection` and `arguments`; an entry is also under its name in its array
 when that name is not an array index or `length`. `app`, its documents, page items and layers, `DocumentPreset` and
 each class's constructor list the members of their class and its parents, with the types, bounds, defaults and method
-arguments the object model declares for them (VectorCraft's own values); members that are not available yet are left
+arguments the object model declares for them (MOGA Vector's own values); members that are not available yet are left
 out. Any other object lists its own properties: a function value is a method, with a JavaScript function's parameter
 names as its arguments, a data property gives the type of its value, and an accessor gives `unknown`. A string, number
 or boolean lists its prototype's own properties. No getter runs. `reflect` has no setter, and nothing in a reflection
@@ -8627,7 +8627,7 @@ This example creates up to 1,000 labels in one run. Make more room between large
 
 A named engine (`#targetengine` or `#engine`) keeps its globals and functions between the runs that name it, until it
 is dropped or the session ends. Engines stay on the thread that made them: a session used on another thread starts there with
-no engines, and the engines it left are dropped when their own thread next uses engines. These are VectorCraft's own rules:
+no engines, and the engines it left are dropped when their own thread next uses engines. These are MOGA Vector's own rules:
 
 - The name in a `#targetengine` line is either a name of ASCII letters, digits and `_` that does not start with a digit,
   or a name in single or double quotes of 1 to 64 bytes of UTF-8 without control characters. The name in an `#engine`
@@ -8710,7 +8710,7 @@ vc.log([version, random(6)]);
   a function called from the engine `a` cannot call back into `a`.
 - `script.engine.drop` refuses an engine that the running script called.
 
-VectorCraft sets these limits itself:
+MOGA Vector sets these limits itself:
 
 | Limit | Value |
 |-------|-------|
@@ -8813,7 +8813,7 @@ empty object are the same.
 `app.showColorPicker(color)` opens the Color Picker on `color` and returns a color, as the type definitions at
 https://www.indesignjs.de/indesignapi/illustrator/illustrator.d.ts describe it. `color` must be an `RGBColor`,
 `CMYKColor`, `GrayColor` or `LabColor`; anything else throws a `TypeError`, and a component out of its range throws a
-`RangeError`. The rest of this paragraph gives VectorCraft's own rules. OK returns the color picked; in the app,
+`RangeError`. The rest of this paragraph gives MOGA Vector's own rules. OK returns the color picked; in the app,
 when the run's active document (a document the script made included) is in CMYK, an RGB pick is returned as CMYK, so
 the color's `typename` can differ from the picker's model and from the color given. RGB values typed into the
 picker convert from the RGB profile of the document the window shows (the working RGB profile when it shows none) to the RGB profile of the run's active
@@ -8854,7 +8854,7 @@ controls. `vc.api.has("scriptui")` is true. A script builds a modal dialog and s
   the container's property `name`, a list's `items` gives its item texts, and every other `name: value` sets that
   property. A value is `null`, `true`, `false`, a quoted string, a number, an inline array or an inline object,
   and the commas between properties may be left out. A malformed specification throws a `SyntaxError`, and one longer than 1 MiB or nested more than 64
-  deep throws a `RangeError` (VectorCraft's own limits).
+  deep throws a `RangeError` (MOGA Vector's own limits).
 - `container.add(type[, bounds, ...])` adds a control to the dialog, a `group` or a `panel` and returns it. The
   types are `group`, `panel`, `statictext`, `edittext`, `button`, `checkbox`, `radiobutton`, `dropdownlist`,
   `listbox`, `slider` and `progressbar`. After `bounds`, a text control takes its text and `properties` (`name`,
@@ -8864,7 +8864,7 @@ controls. `vc.api.has("scriptui")` is true. A script builds a modal dialog and s
   `properties` right after `bounds` in place of its items, with the item texts in `properties.items`; a list given
   items both ways throws a `TypeError`. The `alignment` in `properties`,
   and a container's `orientation`, `alignChildren`, `spacing` and `margins` there, are the control's first values
-  (VectorCraft's own rule). A `listbox` with `multiselect` and the other control types (`tabbedpanel`, `tab`,
+  (MOGA Vector's own rule). A `listbox` with `multiselect` and the other control types (`tabbedpanel`, `tab`,
   `scrollbar`, `image`, `iconbutton`, `treeview` and the rest) throw that they are not available yet, and an
   unknown type throws too. An `edittext` with `noecho` in its `properties` makes `show()` throw that a field that
   hides its text is not available yet, before the dialog opens.
@@ -8875,7 +8875,7 @@ controls. `vc.api.has("scriptui")` is true. A script builds a modal dialog and s
 - A control has `text`, `value`, `enabled`, `visible`, `name`, `bounds`, `preferredSize`, `size`, `minimumSize`,
   `maximumSize`, `alignment`, `parent`, `window`, `show()`, `hide()` and `notify([event])`. Each size starts as an
   object whose `width` and `height` are -1, so a script can set one side, as in `preferredSize.width = 100`; a side
-  of 0 or less is left to the layout (VectorCraft's own starting values). A container also has `children`,
+  of 0 or less is left to the layout (MOGA Vector's own starting values). A container also has `children`,
   `orientation` (`row`, `column` or `stack`; a group starts as a row and the dialog and a panel as a column),
   `alignChildren`, `spacing` (10 to start), `margins` (15 to start, 0 for a group), `findElement(name)`, `update()`
   and `remove(what)`, which removes the control given by its index, the control itself or its text. Removing an item
@@ -8903,7 +8903,7 @@ controls. `vc.api.has("scriptui")` is true. A script builds a modal dialog and s
   and `removeEventListener` with the same arguments removes it, so that it does not run even when the event it was
   waiting for is already running; a function registered twice for the same type and phase runs once. `show` can
   be registered only on the dialog, and on a control it throws an `Error`. A window or control takes at most 256
-  handlers, past which `addEventListener` throws a `RangeError` (VectorCraft's own
+  handlers, past which `addEventListener` throws a `RangeError` (MOGA Vector's own
   limit). A handler gets an event with `type`, `target`, `currentTarget`, `eventPhase`, `bubbles`, `cancelable`
   (always false), `detail` (1 for a click), `stopPropagation()` and `preventDefault()`, which does nothing. The
   containers above the control run their `capture` handlers first, then the control runs its `onClick`,
@@ -8922,7 +8922,7 @@ and a handler that does not end stops the run at its limit. `show()` returns the
 (0 when left out), 1 when the default button is clicked and 2 when the cancel button is clicked, and 0 for the
 close box. The default or cancel button closes the dialog only when it has no `onClick` and no `click` handler of
 its own and no `capture` handler on a container stopped the click; `click` handlers on the containers that do not
-capture do not keep it from closing (VectorCraft's own rule). `onClose` runs before the dialog closes, and
+capture do not keep it from closing (MOGA Vector's own rule). `onClose` runs before the dialog closes, and
 returning `false` keeps it open. The default button is `defaultElement`, else a button named or titled OK, and the
 cancel button is `cancelElement`, else a button named or titled Cancel, in any case; a button found by its name or
 title counts only while it is enabled and visible. A `show()` inside a handler while a dialog is showing, or of a
@@ -8941,7 +8941,7 @@ list was read, or adds or removes a control after the controls were read, it rea
 `alignChildren`, `spacing` and `margins` and each control's `alignment`, `preferredSize` (each side of `size` that
 is above 0 takes the place of `preferredSize`'s), `minimumSize`, `maximumSize` and `bounds`, which places it in its
 container. A control whose `visible` is false, and every control in it, takes no room in the layout. Sizes and places
-are kept within 8,192 pixels. These limits are VectorCraft's own.
+are kept within 8,192 pixels. These limits are MOGA Vector's own.
 
 The dialog and each control have a `graphics` object
 (https://extendscript.docsforadobe.dev/user-interface-tools/graphic-customization-objects/):
@@ -8950,7 +8950,7 @@ The dialog and each control have a `graphics` object
   `graphics.BrushType.SOLID_COLOR` or `graphics.BrushType.THEME_COLOR` (`graphics.PenType` for a pen; `ScriptUIGraphics.BrushType` and
   `ScriptUIGraphics.PenType` hold the same values). A solid color is an array of red, green, blue and an optional
   opacity, each from 0 to 1 (1 when the opacity is left out), and a theme color is a name. A theme brush paints with
-  the dialog's background color and a theme pen with its text color (VectorCraft's own rule). `lineWidth` is 1 when
+  the dialog's background color and a theme pen with its text color (MOGA Vector's own rule). `lineWidth` is 1 when
   left out. An unknown brush or pen type throws an `Error`. A solid color that is not an array of numbers throws a
   `TypeError`. An array with fewer than three or more than four values, a channel outside 0 to 1, an empty theme
   name or a negative width throws a `RangeError`.
@@ -8989,7 +8989,7 @@ The dialog and each control have a `graphics` object
   operations and 65,536 points; past these, drawing throws a `RangeError`, and `show()` throws one when filling the
   dialog's paths would take more than 67,108,864 steps. An `onDraw` that throws leaves its control in its own look:
   the window stays usable. The run's console prints up to 16 distinct drawing errors or notes per dialog or palette.
-  The dialog also lists those entries in its report's `drawErrors`. These limits are VectorCraft's own.
+  The dialog also lists those entries in its report's `drawErrors`. These limits are MOGA Vector's own.
 
 In the app, the dialog (kind `scriptWindow`) draws the controls where they were laid out and has a Stop button,
 which ends the run as `script.stop` does. It stays open while one of its handlers runs and closes when `show()`
@@ -9049,7 +9049,7 @@ the same controls, handlers and limits:
   and when the session ends. The palette shows its controls as `show()`, `add()`, each event's handlers and each
   run of its engine leave them, also a run that `script.stop` ended. A run that a limit ended can leave it showing
   them as they were, and so can a stopped run whose getters on the controls throw or take more than 5,000,000
-  instructions (VectorCraft's own limit); the report does not name that error. After a run that failed or was stopped,
+  instructions (MOGA Vector's own limit); the report does not name that error. After a run that failed or was stopped,
   those getters may read files but write none, and make no folder: `Folder.temp` and `Folder.userData` are `null` in
   them when the folder has not been made yet.
   `update()` on the palette, or on a group or panel in it, first runs the handlers of the clicks, changes and
@@ -9063,7 +9063,7 @@ the same controls, handlers and limits:
   handlers before it left it, as an event's own run would be, so a click on a control that an earlier handler
   disabled, hid or removed runs no handler. In the app, an `update()` in the script's own code, the handler of an
   event that has a run of its own included, then pauses the run so the app draws the palette as it is, at most once every 16 ms of the run's time
-  (VectorCraft's own interval); an `update()` within the same 16 ms does not pause the run, and the app draws
+  (MOGA Vector's own interval); an `update()` within the same 16 ms does not pause the run, and the app draws
   its changes at the next pause or when the run ends. An `update()` in a handler that another `update()` runs, in a callback of a built-in
   function such as `forEach`, in a getter or in a conversion does not pause the run, since the run cannot
   pause there, and on the web `update()` does not pause the run; the app draws those changes when the run ends.
@@ -9105,7 +9105,7 @@ the same controls, handlers and limits:
   calls throw an `Error` there. With nobody to ask, a handler's run has no `answers` and ends at the first dialog.
 - A session keeps at most 16 palettes, shown or hidden, past which `show()` throws a `RangeError`, and at most 64
   waiting events, past which an event is refused. Hiding or closing a palette drops its waiting events. These
-  limits are VectorCraft's own.
+  limits are MOGA Vector's own.
 
 `script.palettes {}` lists the palettes in the order they were first shown: `{palettes: [{id, engine, title,
 visible, controls: [{index, kind, name, text, enabled, visible, value?, items?, selection?}]}], waiting, limit: 16,
@@ -9136,7 +9136,7 @@ script reads files with them:
   without `new` gives a `Folder` for an existing folder, and `Folder(path)` gives a `File` for an existing file. Two
   objects for the same path are different objects.
 - `name`, `displayName`, `localizedName`, `fsName`, `absoluteURI`, `fullName`, `relativeURI`, `path`, `parent` and
-  `toString()` come from the path. `localizedName` gives the same decoded name as `displayName`: VectorCraft does not
+  `toString()` come from the path. `localizedName` gives the same decoded name as `displayName`: MOGA Vector does not
   look up a name the system shows in another language. `exists`, `length`, `created`, `modified`, `hidden`,
   `readonly` and `alias` read the file system. `exists` is true for a `File` only when the path names something
   other than a folder, and for a `Folder` only when it names a folder.
@@ -9151,7 +9151,7 @@ script reads files with them:
   denied`, `Script file does not exist` or `Script file is not open`. A count or a position that is not a finite
   number, or a negative count, throws a `RangeError`.
 
-VectorCraft reads files by these rules of its own:
+MOGA Vector reads files by these rules of its own:
 
 - A script run from a file reads only in that file's folder and the folders below it, as its includes are read, and
   a script given as `source` reads no files. When automation read roots are set, as for a run over MCP or the command
@@ -9216,7 +9216,7 @@ The help page's writing members work as it describes
   picked, and the files it gives a false value for are left out of the result; when none is left, the dialog
   gives `null`. The dialog itself then shows every file.
 
-VectorCraft writes files by these rules of its own:
+MOGA Vector writes files by these rules of its own:
 
 - A script writes only in `Folder.temp`, `Folder.userData` and what a person allowed it in a file dialog. Its own
   folder is only read. `Folder.temp` is a folder for the run, made when the script first names it and deleted when
@@ -9299,7 +9299,7 @@ VectorCraft writes files by these rules of its own:
 
 `new ExternalObject("lib:AdobeXMPScript")` defines the globals `XMPMeta`, `XMPFile`, `XMPUtils`, `XMPDateTime` and `XMPConst`
 ([the help page](https://extendscript.docsforadobe.dev/scripting-xmp/xmpscript-object-reference/)); any other library
-name throws `ExternalObject: the library … is not available`, and no native library is loaded. VectorCraft's own
+name throws `ExternalObject: the library … is not available`, and no native library is loaded. MOGA Vector's own
 rules for these objects:
 
 - `XMPMeta` reads a packet given as a string (`new XMPMeta(packet)`) and writes one with
@@ -9326,7 +9326,7 @@ rules for these objects:
   except where `serialize` keeps it (see below), and `getProperty` gives its options. An
   array item with an `xml:lang` qualifier has the qualifier and language options in `getProperty` and `getArrayItem`.
   `getLocalizedText` returns an `XMPProperty` with the selected text, locale and options; its `namespace` and `path` are empty strings.
-  VectorCraft returns `undefined` when the property is absent or its language alternative array is empty.
+  MOGA Vector returns `undefined` when the property is absent or its language alternative array is empty.
   `appendArrayItem` keeps explicit item options, value and array options in their parameter slots, including `undefined` or `null` item options.
   A string value can use the shorter call form; a null value with numeric array options can also use that form. A
   value with qualifiers in the `rdf:value` form also gives the text of its `rdf:value`, and an empty property element
@@ -9442,7 +9442,7 @@ rules for these objects:
 - `XMPUtils` is an object with functions
   ([the help page](https://extendscript.docsforadobe.dev/scripting-xmp/xmpscript-object-reference/#xmputils-object)). An
   argument that is not of its type throws, `null` is an optional argument left out, and an option the function does not
-  take throws. The numbers of its `XMPConst` options are VectorCraft's own. A call that throws leaves the metadata as it was.
+  take throws. The numbers of its `XMPConst` options are MOGA Vector's own. A call that throws leaves the metadata as it was.
 - `XMPUtils.composeArrayItemPath(ns, array, index)`, `composeFieldSelector(ns, array, fieldNS, field, value)`,
   `composeLanguageSelector(ns, array, locale)`, `composeStructFieldPath(ns, struct, fieldNS, field)` and
   `composeQualifierPath(ns, property, qualNS, qualifier)` give a path with one more step, starting with the prefix of its
@@ -9523,7 +9523,7 @@ rules for these objects:
   publishing `ExternalObject`, in both ES5 and ES2015 realms. Serialization consumes fuel even
   when its escaped output exceeds the packet limit. Packet-info scans and metadata size accounting during edits also consume fuel.
   Property getters charge fuel before copying the selected text and locale or scanning whole-array language options.
-  The sidecar-write host binding accepts packets up to VectorCraft's 8 MiB packet limit.
+  The sidecar-write host binding accepts packets up to MOGA Vector's 8 MiB packet limit.
 - A packet over 8 MiB, one that is not well-formed XML, one with a document type declaration or an undefined entity,
   one with text beside its `rdf:Description` elements or their properties, and one nested more than 64 elements deep
   throws. Only spaces, tabs, carriage returns and line feeds count as indentation. A qualified name's prefix
@@ -9595,8 +9595,8 @@ vectorcraft-cli run --cmd script.run --params '{"source": "$.writeln(\"layers: \
 ```
 
 File › Scripts lists the scripts of the `Scripts` folder next to the preferences: `~/Library/Application
-Support/VectorCraft/Scripts` on macOS, `%APPDATA%\VectorCraft\Scripts` on Windows, and
-`$XDG_CONFIG_HOME/vectorcraft/Scripts` or `~/.config/vectorcraft/Scripts` on Linux and BSD. VectorCraft does not make
+Support/MOGA Vector/Scripts` on macOS, `%APPDATA%\MOGA Vector\Scripts` on Windows, and
+`$XDG_CONFIG_HOME/vectorcraft/Scripts` or `~/.config/vectorcraft/Scripts` on Linux and BSD. MOGA Vector does not make
 the folder: create it, and put `.js` or `.jsx` files in it. Each file is a menu item named after the file without its
 extension, and each subfolder is a submenu that holds the scripts in it. The help page
 https://helpx.adobe.com/illustrator/desktop/automate-visualize-data/automate-actions/install-and-run-scripts.html and
@@ -9604,11 +9604,11 @@ the page https://ai-scripting.docsforadobe.dev/introduction/executingScripts/ de
 way. The listed scripts come first in the menu, above Check Script… and Other Script…. Choosing one runs the file as
 `script.run` runs a file, without the warning that Other Script… shows.
 
-The rest of this section is VectorCraft's own rules:
+The rest of this section is MOGA Vector's own rules:
 
 - The folder is read when the app starts, each time its window becomes the active one, each time the File menu opens
   where the menus are in the window (Windows, Linux and BSD), and each time a menu of the macOS menu bar opens. A
-  script added while VectorCraft runs is listed after the next of these; in the macOS menu bar it shows the next time
+  script added while MOGA Vector runs is listed after the next of these; in the macOS menu bar it shows the next time
   the menu opens. A read takes names only, never a script's text, and runs off the UI thread, one read at a
   time.
 - Each level is sorted by label without regard to case, with scripts and subfolders mixed. A script whose label
@@ -9622,7 +9622,7 @@ The rest of this section is VectorCraft's own rules:
   most 250 ms. A label longer than 128 characters is cut, and control and bidirectional formatting characters in a
   name are shown as `\u{…}` escapes. When a read stops at a limit or cannot read a subfolder, the menu keeps what it
   found and shows `Some scripts were not listed`. The menu also shows that note, and leaves the rows out, when a
-  read finds new names after the menus have shown 16,384 different script and folder names since VectorCraft started.
+  read finds new names after the menus have shown 16,384 different script and folder names since MOGA Vector started.
   When the folder is there and cannot be read, the menu shows
   `The Scripts folder cannot be read`.
 - Until the first read ends, the menu shows `Loading scripts…` in place of the listing, and
@@ -9662,16 +9662,16 @@ vectorcraft-cli run --cmd script.listInstalled --params '{}'
 ### Startup scripts
 
 With Preferences › General › Run Startup Scripts on (`runStartupScripts`, off by default), the `.jsx` files of the
-`Startup Scripts` folder next to the preferences run when VectorCraft starts, and again before each script chosen from
+`Startup Scripts` folder next to the preferences run when MOGA Vector starts, and again before each script chosen from
 File › Scripts, whether a listed script or Other Script…. The folder is `~/Library/Application
-Support/VectorCraft/Startup Scripts` on macOS, `%APPDATA%\VectorCraft\Startup Scripts` on Windows, and
+Support/MOGA Vector/Startup Scripts` on macOS, `%APPDATA%\MOGA Vector\Startup Scripts` on Windows, and
 `$XDG_CONFIG_HOME/vectorcraft/Startup Scripts` or `~/.config/vectorcraft/Startup Scripts` on Linux and BSD.
-VectorCraft does not make the folder. The scripting guide
+MOGA Vector does not make the folder. The scripting guide
 https://web.archive.org/web/20210515232518/https://www.adobe.com/content/dam/acom/en/devnet/illustrator/pdf/Illustrator_Scripting_Guide_cc.pdf
 (page 11) describes startup scripts as `.jsx` files that run when the application starts and each time a script is
 run.
 
-The rest of this section is VectorCraft's own rules:
+The rest of this section is MOGA Vector's own rules:
 
 - Only the folder's own `.jsx` files run, never its subfolders. Links, names that start with a dot, files Windows marks
   hidden or system, names longer than 255 bytes and other file types are left out. A listing stops at 2,048 folder
@@ -9877,7 +9877,7 @@ fits but nothing in it does is still refused. When only a clipping path is left,
 or if a group around it in the art paints its members, and for a paste also if the group pasted into or one around that
 does.
 
-A file that VectorCraft exported before it wrote these marks, or whose text changed since, also keeps its masks as
+A file that MOGA Vector exported before it wrote these marks, or whose text changed since, also keeps its masks as
 opacity masks. Changed line endings and changes in `<metadata>` do not count, unless they add a `<style>` element.
 
 Groups are not isolated unless Isolate Blending is on: a blend mode inside a group with opacity, a blend mode, an
@@ -10098,7 +10098,7 @@ With anchor points selected (Direct Selection) and a key object, `object.align` 
 `object.distribute {spacing}` and `object.distributeSpacing {spacing}` place the selected points from the key object, stepping outward for positive spacing and across the reference for negative spacing, whatever `to` is. `object.distribute` measures from the chosen edge or center line, so points can remain inside the key object: for a key spanning x=250–350, right-edge distribution with spacing 10 places three points to its left at x=320, 330 and 340. `object.distributeSpacing` measures from the full bounds instead, placing those points at x=220, 230 and 240. With `spacing: -10`, the same three points go to x=380, 370 and 360 for right-edge distribution, or x=280, 270 and 260 for Distribute Spacing.
 When a selected group or compound path contains the key object, aligning to the key and distributing with `spacing` keep that whole group or compound path in place. `object.align` aligns to the key object's own bounds, and the Distribute commands use the chosen line or full bounds of the group or compound path for spacing. For example, with the group starting at x=250 and the key path at x=300, left-edge distribution with spacing 10 places the nearest point to the left at x=240. If what they space from has no bounds, as with an empty group, both Distribute commands with `spacing` return an error and move nothing; without `spacing` they still work.
 Without `spacing` and with `to` left out or `"key"`, the Distribute commands space the points among themselves and leave the key object's points in place, with all the points of a selected group or compound path that contains it.
-With `to: "selection"` or `"artboard"`, `object.align` and the Distribute commands without `spacing` move a key path's selected points with the others (all its points if the whole path is selected). These are VectorCraft's own rules.
+With `to: "selection"` or `"artboard"`, `object.align` and the Distribute commands without `spacing` move a key path's selected points with the others (all its points if the whole path is selected). These are MOGA Vector's own rules.
 The canvas draws the key anchor as a larger filled square in a frame, and the Align panel and the Control bar then name the Align To choice Align to Key Anchor.
 The `ui.pointer` and `pointer_gesture` replies list it as `key` beside `selection`.
 The command palette lists `select.key` as Cancel Key Object and runs it without an id.
@@ -10312,7 +10312,7 @@ objects matching the reference used by `by` and returns `{count, by}`. `by` is `
 `symbolInstance`, which runs the `select.same.*` command of that name, or `all`, which selects the objects whose fill
 and stroke colors, stroke weight, opacity and blending mode all match (tints, compound paths and Live Paint faces as
 `select.same.fillColor`); Select › Reselect repeats `all` as `all`. The menu's items, their order and what `all`
-compares are VectorCraft's own. A `by` given is kept for the session once the selection is made, and the menu checks
+compares are MOGA Vector's own. A `by` given is kept for the session once the selection is made, and the menu checks
 it; without `by` the command uses the kept one, `all` until one is given. Any other `by` is an error that keeps the
 selection and the kept attribute, and an error of the `select.same.*` command it runs (for example "the selection has
 no graphic style") keeps the kept attribute too. It needs an object selection or a targeted layer when `by` is
@@ -10494,7 +10494,7 @@ preference off).
 
 Rotated copies are edited together as in [Design a modern geometric
 logo](https://helpx.adobe.com/vn_vi/illustrator/how-to/modern-logo-design.html), where copies of a group rotated
-around a point are edited at once from one of their objects. These rules for them are VectorCraft's own. A copy's
+around a point are edited at once from one of their objects. These rules for them are MOGA Vector's own. A copy's
 angle is the one that lays each anchor and handle of the selected object on the copy's anchor and handle of the same
 order, so a square whose anchors were turned a quarter turn is a copy rotated a quarter turn. The copy is the same
 shape when, laid so, every anchor and handle lies within a millionth of the larger side of the copy's box of its own. A
@@ -10564,7 +10564,7 @@ nothing shows. The command edits no document and adds no undo step. Scripts rais
 `commands` and `doc.read` permissions, and `app.toast` in its `commandAllowlist`. An action recording records it as a
 step that shows the message again when the action plays, except while a drag or typing is in progress, when no
 command is recorded. A script run that fails puts the documents back, and the messages it raised still show. The headless MCP server and `vectorcraft-cli run` have no window: they keep the last 32 messages they were
-given and show none. These limits are VectorCraft's own values.
+given and show none. These limits are MOGA Vector's own values.
 
 ```json
 {"name":"run_command","arguments":{"command":"app.toast","params":{"message":"Exported 4 artboards","level":"success"}}}
@@ -10581,7 +10581,7 @@ The Navigator panel menu's Panel Options… opens the `ui.navigatorPanelOptions`
 and `ui.navigatorPanelOptions {color?, solidDashes?, viewArtboardContentsOnly?}` sets the options without it →
 `{color, solidDashes, viewArtboardContentsOnly}`; with none of the keys it opens the dialog. `color` is the color the
 panel's view box is drawn in: `#rrggbb` or a preset name.
-The presets are VectorCraft's own list: Light Red (`#ff3030`, the default), then the layer colors ("Light Blue",
+The presets are MOGA Vector's own list: Light Red (`#ff3030`, the default), then the layer colors ("Light Blue",
 "Red", "Green" and the rest). `solidDashes` (Draw Dashed Lines as Solid Lines, off by default) makes the panel's
 thumbnail draw dashed strokes without their dashes; the canvas, printing and exports keep the dashes.
 `viewArtboardContentsOnly` is the panel menu's View Artboard Contents Only, on by default: the thumbnail fits the
@@ -10590,7 +10590,7 @@ and a shape that crosses an artboard's edge is cut there. Off, the thumbnail als
 artboards. The view box still shows the canvas's view either way. All three are kept with the UI state and apply to
 every document; UI state saved without `viewArtboardContentsOnly` reads it as on, and a saved off stays off. Fitting
 the thumbnail to the union of the artboards with a small margin, cutting the art at each artboard, and keeping the
-choice with the UI state are VectorCraft's own rules. A `color` that is not a color, or a `solidDashes` or
+choice with the UI state are MOGA Vector's own rules. A `color` that is not a color, or a `solidDashes` or
 `viewArtboardContentsOnly` that is not true or false, is an error and changes none of the options. Behavior
 references: [View artwork](https://helpx.adobe.com/illustrator/using/viewing-artwork.html) and
 [Navigate and zoom artwork](https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/navigate-and-zoom-artwork.html).
@@ -10629,7 +10629,7 @@ percentages. Between drags, Show Options measures the pointer's distance and ang
 bounding box at its stored angle. The Zoom tool adds the view's magnification and the Paintbrush its brush's name.
 Several selected objects show only the fill, stroke and type values they share. Show Options adds a tint's swatch
 and percentage and the name of a gradient's swatch. The number formats, the rows shown between drags and the Direct
-Selection and Group Selection readouts are VectorCraft's own. Behavior reference: the Info panel overview in the
+Selection and Group Selection readouts are MOGA Vector's own. Behavior reference: the Info panel overview in the
 [archived user guide](https://web.archive.org/web/20220911143322/https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf#page=76).
 
 ```json
@@ -10648,7 +10648,7 @@ off. With no panels docked on the left, both edges put Tools in the same place (
 New Toolbar docked there), and a drop on either docks it where the setting puts it and leaves the setting as it
 is; so does a drop in the column both edges share when left-side panels are collapsed to icons narrower than the
 window's edge strip. With the setting on, `window.panel.dock {panel: "tools"}` docks it beside the canvas. A
-floating Tools panel stays floating when the setting changes. The setting is VectorCraft's own layout option, off
+floating Tools panel stays floating when the setting changes. The setting is MOGA Vector's own layout option, off
 by default; it is kept with the workspace, and built-in workspaces and workspaces saved without it keep Tools at
 the window's edge.
 
@@ -10684,7 +10684,7 @@ The change shows at once and is saved with the preferences. Any other value is a
 
 Preferences › User Interface › Tool Icon Size (`prefs.set {key: "toolIconSize", value}`) enlarges the tools without UI
 Scaling. `regular` is the default, `large` draws the tool buttons at 125% and `extraLarge` at 150%, and the icons grow
-with them, rounded to whole points. The sizes are VectorCraft's own. The setting covers the Tools panel in one or two
+with them, rounded to whole points. The sizes are MOGA Vector's own. The setting covers the Tools panel in one or two
 columns, docked or floating, torn-off tool groups and the toolbars made with New Toolbar. The icons in the tool flyouts
 and the drawing mode, screen mode and other buttons under the tools grow as well, and the Fill and Stroke wells take the
 width of the panel. Default Fill and Stroke, Swap Fill and Stroke, and a custom toolbar's command buttons that show a
@@ -10737,11 +10737,11 @@ range, or only one of `x` and `y` is an error and changes nothing. `window.toolb
 and `order` for each toolbar.
 
 Dragging the toolbar's title bar also docks and floats it. Placement is kept with the
-workspace. These are VectorCraft's own layout rules.
+workspace. These are MOGA Vector's own layout rules.
 
 The toolbar's + button (Add Tool…) opens its menu beside the toolbar, level with the + button: after the toolbar in
 reading order, or before it when the menu does not fit after it and there is more room before. A menu that fits on
-neither side opens under or over the + button's row. This placement is VectorCraft's own.
+neither side opens under or over the + button's row. This placement is MOGA Vector's own.
 
 ```json
 {"name":"invoke_menu","arguments":{"command":"window.toolbar.dock","params":{"name":"Toolbar 1","side":"left","order":0}}}
@@ -10773,7 +10773,7 @@ and `window.toolbar.list` reports those ids. When several saved buttons load as 
 that is valid. A toolbar whose command buttons all show an icon alone widens until its tools, the Edit Toolbar button,
 the command buttons and the + button stand in one row; narrower, the command buttons and the + button stand under the
 tools, side by side in the toolbar's columns. A button that shows a label or a slot number has a line of its own at
-every width. Command buttons are VectorCraft's own.
+every width. Command buttons are MOGA Vector's own.
 
 `toolbar.renameCommand {command, toolbar, label?}` (Rename Button… in the button's context menu) gives a button a
 label of its own, and `toolbar.addCommand` takes the same optional `label`. Spaces at the ends of the label are
@@ -10810,7 +10810,7 @@ the Add Tool… menu of a toolbar made with New Toolbar, and a click adds a butt
 command from a submenu shows the innermost submenu's translated name before its own, as in “Slice: Make”. A Quick
 Actions button's context menu has Move Left, Move Right and Remove from Quick Actions. The More Quick Actions menu's
 Edit Quick Actions submenu has the same items for each button, including dimmed buttons. The Properties panel menu
-has Reset Quick Actions. These are VectorCraft's own. The `ui.quickActions.*` commands run in the app's window, and
+has Reset Quick Actions. These are MOGA Vector's own. The `ui.quickActions.*` commands run in the app's window, and
 headless automation refuses them.
 
 - `ui.quickActions.add {command}` adds `command` at the end of the selection's Quick Actions. `command` is a default
@@ -10851,10 +10851,10 @@ one is not kept.
 
 ## Help search
 
-Help › VectorCraft Help… and F1 show the Help panel. `help.discover {query?}` opens it without
-toggling it closed. A supplied string searches tools, menu commands, and VectorCraft's built-in
+Help › MOGA Vector Help… and F1 show the Help panel. `help.discover {query?}` opens it without
+toggling it closed. A supplied string searches tools, menu commands, and MOGA Vector's built-in
 tutorials. Omitting `query` preserves the current search. Empty or whitespace-only text clears
-the results. VectorCraft limits a query to 1024 characters and rejects a longer supplied string.
+the results. MOGA Vector limits a query to 1024 characters and rejects a longer supplied string.
 
 `help.discover.search {query}` runs the same search and shows the panel. Both commands return
 `{query, results: [{kind, id, label, path, shortcut}], selected}`. `kind` is `tool`, `command`, or
@@ -10862,7 +10862,7 @@ the results. VectorCraft limits a query to 1024 characters and rejects a longer 
 words without regard to case, using translated tool labels, command labels as their menus show
 them, and the English labels, ids, and menu paths. A result's `path` names the menus as they are
 drawn, with plug-in submenus and Scripts folders under their own names. Outside macOS, items of
-the VectorCraft application menu, which only the macOS menu bar shows, are left out. Tutorial text remains in English. After a shortcut or the interface
+the MOGA Vector application menu, which only the macOS menu bar shows, are left out. Tutorial text remains in English. After a shortcut or the interface
 language changes, the kept results show the current shortcuts, labels, and menu paths, with the
 query and the selected result unchanged. A command result also shows its menu item's current
 label (Show Grid becomes Hide Grid), and a command that no menu lists any more, such as a removed
@@ -10922,7 +10922,7 @@ opens a web page.
 ## Learn panel
 
 Window › Learn shows and hides the Learn panel. Its For you tab holds a Get started section with a Quick skill guide card; choosing the card opens
-the Skills tab. The Skills tab lists VectorCraft's own skills, each with a progress ring and the count of its tutorials
+the Skills tab. The Skills tab lists MOGA Vector's own skills, each with a progress ring and the count of its tutorials
 finished of all its tutorials. Choosing a skill lists its tutorials, choosing a tutorial shows its numbered steps, and
 Back goes up one level.
 The tutorial text is English. `window.learn {show?}` shows the panel (`show: true`), hides it (`show: false`) or
@@ -10947,12 +10947,12 @@ which shows the panel and goes up one level on the Skills tab, from a tutorial's
 from a skill's tutorials to the list of skills, and answers what `learn.tab` answers; on the list of skills or the For
 you tab the view stays as it is.
 
-Under a tutorial's steps, View more opens the tutorial's practice sample, a small drawing of VectorCraft's own with the
+Under a tutorial's steps, View more opens the tutorial's practice sample, a small drawing of MOGA Vector's own with the
 art its steps work on, as a new untitled document that becomes the active one; Save asks where to save it. Once the
 sample is open, Finish tutorial marks the tutorial finished. A finished tutorial shows Next Up with the title of the
 next tutorial in the same skill, which Next Up shows without opening its sample. A skill's last tutorial, finished,
-says so and shows Back to skills instead; Next Up never moves to another skill. These are VectorCraft's own rules; the
-help page also plays a short video, which VectorCraft does not have. `learn.openSample {tutorial}` runs View more →
+says so and shows Back to skills instead; Next Up never moves to another skill. These are MOGA Vector's own rules; the
+help page also plays a short video, which MOGA Vector does not have. `learn.openSample {tutorial}` runs View more →
 `{tutorial, index, title}` of the new document, and moves the Learn view to that tutorial; each call opens another
 copy and leaves the open documents as they are. `learn.finish {tutorial}` runs Finish tutorial →
 `{tutorial, finished: true, next}`, where `next` is the next tutorial's id in the skill, or null after the skill's
@@ -10970,7 +10970,7 @@ marking every step does not finish the tutorial. Finish tutorial marks all its s
 steps stay marked. Reset progress under the list of skills, shown while there is progress, clears every tutorial
 finished and every step marked. The desktop app keeps the progress in its preferences, so it lasts to the next start;
 when two windows change it, the one that saves last keeps its progress. The web build keeps it while the page is open.
-Marking steps by hand, keeping the progress and Reset progress are VectorCraft's own rules.
+Marking steps by hand, keeping the progress and Reset progress are MOGA Vector's own rules.
 `learn.markStep {tutorial, step, complete?}` runs a step's check box → `{tutorial, step, complete}`: `step` is the
 zero-based step number, and `complete` marks the step done (`true`, omitted or null) or not done (`false`). A missing,
 non-string or unknown `tutorial`, a missing `step` or one the tutorial does not have, a `complete` that is not true or
@@ -10983,7 +10983,7 @@ The Home screen has a Learn section after the new-file presets, as
 lists Learn, with in-app tutorials, among the Home screen's options. Its heading row ends in the Quick skill guide
 link, which runs `learn.skills`, and a card per skill lists that skill's tutorials as links, each running
 `learn.show {tutorial}`. The panel shows beside the Home screen; no document is opened, closed or switched, and a
-second choice keeps the panel shown. The section's place, its layout and what a choice opens are VectorCraft's own
+second choice keeps the panel shown. The section's place, its layout and what a choice opens are MOGA Vector's own
 rules.
 
 ```json
@@ -11011,7 +11011,7 @@ The mark lasts 3 seconds after it first shows; Escape or the next locate removes
 the toolbar made with New Toolbar that holds the tool (null for the Tools panel's). While Presentation Mode or Tab hides
 the toolbars, the reply is `unavailable` with
 a `reason`, and nothing changes. A missing, non-string or unknown `tool` is an error and changes nothing. The mark,
-its 3 seconds, the flyout, strip and All Tools behavior and the hidden-toolbar replies are VectorCraft's own rules;
+its 3 seconds, the flyout, strip and All Tools behavior and the hidden-toolbar replies are MOGA Vector's own rules;
 the help page (https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/learn-skills-quick-skill-guide.html)
 describes selecting a tool's name in a step to find the tool.
 
@@ -11135,7 +11135,7 @@ released over the canvas (with the Artboard tool, as an artboard guide of the ac
 vertical guide dropped off the canvas onto its ruler is deleted (undo step Delete Guide), or, with Alt down, stays
 where it was with no copy and no undo step, and hidden guides (View › Guides › Hide Guides) can't be picked. An artboard guide is picked, drawn and snapped to across its artboard only.
 Preferences › Guides & Grid › Artboard Guides with Cmd/Ctrl + Ruler Drag (`cmdRulerDragArtboardGuides`, off by
-default) is VectorCraft's own option. With it on, Cmd/Ctrl held when a drag leaves a ruler makes the guide an artboard
+default) is MOGA Vector's own option. With it on, Cmd/Ctrl held when a drag leaves a ruler makes the guide an artboard
 guide of the active artboard, with any tool but the Artboard tool, and with the Artboard tool a canvas guide. The key
 is read when the drag starts, so letting it go during the drag keeps the kind of guide. Such an artboard guide shows,
 and is made, only where it lies within the active artboard: a vertical guide between its left and right edges, a
@@ -11194,7 +11194,7 @@ already walks Image Trace. Short agent entry points:
   vertical straight segments of the paths in the symbol's art snap to whole points (half points for an odd centered
   stroke) as the art is drawn at the symbol's natural size, its stroke weights of 1 pt or more become whole points, and each instance
   placed at that size, reflected across one axis or not, moves to whole points and goes back to them after every move;
-  VectorCraft leaves a scaled, rotated (a half turn included) or sheared instance, and an instance in another symbol's
+  MOGA Vector leaves a scaled, rotated (a half turn included) or sheared instance, and an instance in another symbol's
   art, where it is, snaps the art again after it is edited, and does not count
   instances in `select.object.notAlignedToPixelGrid`; values the symbol already has, `newName` included, do not change
   the document or its revision and add no undo step),
@@ -11236,7 +11236,7 @@ already walks Image Trace. Short agent entry points:
   effect on the instance itself, and to an instance that takes part in a Pathfinder operation or effect.
 - Reset Transformation (the Symbols panel menu, and Reset on the Control bar while symbol instances are selected):
   `symbol.instance.resetTransform {ids?}` gives the selected symbol instances, in groups too, their symbol's own
-  scale again, without rotation, shear or reflection, as one undo step. VectorCraft's own rules: each instance keeps
+  scale again, without rotation, shear or reflection, as one undo step. MOGA Vector's own rules: each instance keeps
   the center of its bounding box in place; other objects, instances in perspective and instances already at their
   symbol's scale are left as they are, and no undo step is added when nothing changes; an id that names no object, or
   objects without a symbol instance, is an error. It returns `{ids}`, the instances it changed. The menu item and the
@@ -11268,7 +11268,7 @@ already walks Image Trace. Short agent entry points:
   `{scrunch?, size?, spin?, screen?, stain?, style?}`, each `average` or `userDefined`, with `color`, `keepModel` and
   `style` for the User Defined stain and style (with `style: userDefined`, a `style` the document does not have is an
   error, and with no `style` the instances get no style). `symbol.setDensity {from, to, ids?|id?}` gives the selected symbol
-  sets a new Symbol Set Density. VectorCraft's own rules:
+  sets a new Symbol Set Density. MOGA Vector's own rules:
   - `random` gives each instance its own share of the tool's change for the whole stroke, from none of it to twice
     it (the Spinner: a turn either way; the Styler without `shift`: from none to the `userDefined` amount), the same
     each time the stroke is applied.
@@ -11305,7 +11305,7 @@ already walks Image Trace. Short agent entry points:
   `shift: true` with `symbol.adjust`: a Shift-click with the Symbol Shifter brings the instances under the brush
   forward in the stacking order and Alt+Shift sends them backward; the Symbol Sizer keeps the set's density while it
   resizes; the Symbol Stainer and the Symbol Styler keep the amount of stain or style and move the color or style
-  toward the current fill or the selected style. VectorCraft's own rules:
+  toward the current fill or the selected style. MOGA Vector's own rules:
   - The Shifter moves each instance within `radius` of any stroke point one place forward among its siblings (with
     `alt`, one place backward), past the next one that is not under the brush, once for the whole stroke. It does not
     move them on the canvas. It returns `{count}`, the instances that moved.
@@ -11323,15 +11323,15 @@ already walks Image Trace. Short agent entry points:
   compound paths, type, groups and layers take both. A symbol instance takes a solid color or `none` as its fill,
   which stains its art, and no gradient or pattern fill and no stroke. An image takes a fill or stroke only when that
   fill or stroke has a Convert to Shape or Outline Object effect. A guide, blend, envelope, Repeat, Intertwine group,
-  gradient mesh or placed document takes neither. A refused fill or stroke (VectorCraft's own rule) gives an error
+  gradient mesh or placed document takes neither. A refused fill or stroke (MOGA Vector's own rule) gives an error
   that names the key and the object, and nothing of the call is applied; `opacity`, `blend` and `null` are taken for
   every object, so a stored change can be taken back. `opacity` is 0..100 and `blend` a blend mode name; `null` gives
   one back to the symbol. It is refused for a static symbol and for a path that names no object. When
   `symbol.delete`, or while the dynamic symbol is edited `symbol.breakLink` or `object.expand {stroke: false}`, puts a nested
-  symbol instance's art in its place (VectorCraft's own rule), a solid `fill` on that instance stays as a tint of
+  symbol instance's art in its place (MOGA Vector's own rule), a solid `fill` on that instance stays as a tint of
   every solid fill and stroke of the art. A new `fill` for the same `path` goes over the tint, and a null `fill`
   takes both back; an instance inside that art with a fill of its own keeps it. Art inside it that the tint
-  did not reach stays out of the tint, also after a null `fill` for its own `path`. An instance with such a tint is written to an `.ai` file as its art. On the canvas (VectorCraft's own rule), a Direct Selection click on an instance of a
+  did not reach stays out of the tint, also after a null `fill` for its own `path`. An instance with such a tint is written to an `.ai` file as its art. On the canvas (MOGA Vector's own rule), a Direct Selection click on an instance of a
   dynamic symbol selects the path, compound path, type object or nested symbol instance of its art under the pointer and outlines it
   (`symbol.instance.selectPart {id, path}`; Alt or Shift selects the instance whole). While it is selected,
   `paint.setFill` and `paint.setStroke` (solid, none, gradient or pattern) and `paint.invert` and `paint.complement`
@@ -11384,8 +11384,8 @@ already walks Image Trace. Short agent entry points:
   `symbol.replace {name, path, ids?|id?}` replaces the symbol instance nested at `path` in the art by symbol `name`, for
   the given instances only; without `ids`, `id` and `path` it replaces the nested instance selected with Direct
   Selection, and so do Replace on the Control bar and Replace Symbol in the Symbols panel menu
-  ([VectorCraft follows the reference manual here](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=185)).
-  The rest is VectorCraft's own rule. The new symbol is drawn at its own size where the nested one stood, with the same
+  ([MOGA Vector follows the reference manual here](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=185)).
+  The rest is MOGA Vector's own rule. The new symbol is drawn at its own size where the nested one stood, with the same
   rotation, scale and shear, and without the nested instance's own changes to objects of the old symbol. The canvas,
   every export, Expand, Break Link and the bounds use the replacement, and area type in the art flows around a replacement
   that is a wrap object. The instance stays linked: an edit of the dynamic symbol reshapes it and keeps
@@ -11455,7 +11455,7 @@ already walks Image Trace. Short agent entry points:
   a caret while editing a text object, or a selected group containing text. Flattener Preview needs a
   document, and Transform needs its object controls. A panel that cannot change size in the current context returns
   an error and keeps its saved size, as does an unknown panel or a panel without display sizes. It answers
-  `{panel, size, sizes}`, where `size` 0 is the largest. The order of the sizes and the panels that have them are VectorCraft's own.
+  `{panel, size, sizes}`, where `size` 0 is the largest. The order of the sizes and the panels that have them are MOGA Vector's own.
 - `document.deleteUnused {}` deletes, as one undo step, the graphic styles, symbols, brushes and swatches that
   `graphicStyle.unused`, `symbol.unused`, `brush.unused` and `swatch.unused` list, and then the ones only they used, and
   returns `{graphicStyles, symbols, brushes, swatches}`, how many of each it deleted. The Default Graphic Style, None and
@@ -11470,7 +11470,7 @@ already walks Image Trace. Short agent entry points:
   strokes in the art of a brush that is used. The art of a brush that is not used does not count, so a brush whose own
   art is the only art that paints with it is listed. The panel's Delete Brush asks Yes/No when every brush it deletes
   is unused, and offers Remove Strokes, Expand Strokes or Cancel when one of them is in use. Expand Strokes runs
-  `brush.delete` with `expandStrokes: true` (VectorCraft's own): each path, compound path or compound shape in the
+  `brush.delete` with `expandStrokes: true` (MOGA Vector's own): each path, compound path or compound shape in the
   layers and in opacity masks that a visible stroke paints with one of the brushes has its whole appearance expanded,
   as `effect.expandAppearance` does, and then the brushes go, in one undo step. Expanding an object removes its hidden
   fills and strokes, those with the deleted brushes included, and `plainStrokes` doesn't count them. Strokes that can't
@@ -11496,7 +11496,7 @@ already walks Image Trace. Short agent entry points:
   Each group takes the text wrap options of the object it replaces, unless its outline has more than 20,000 anchors and
   subpaths and is larger than the object's, or type below would take too much work to wrap around it. A negative offset and an
   inverted wrap also need pieces with at most 800 anchors and subpaths together, or one piece alone. The reply has the Text Wrap warning in
-  `warning` and `warningDetails` when a group goes without the options. These limits are VectorCraft's own.
+  `warning` and `warningDetails` when a group goes without the options. These limits are MOGA Vector's own.
   Expanding a brushed compound shape makes the brush art around the area its members make, and the group that replaces
   the shape keeps it, still editable, when it has a painted fill or a painted stroke without a brush, even when
   that row is hidden. Hidden rows stay hidden. When a visible raster effect such as Drop Shadow is listed before a
@@ -11570,7 +11570,7 @@ already walks Image Trace. Short agent entry points:
   Any other value that gives no color is refused. A `brush.options` whose `params` and `newName` leave the brush as it is, and a
   `brush.apply` of the current brush whose paths' top strokes already have the brush, paint, a width above 0 and no
   settings of their own, do not change the document or its revision and record no undo step. `brush.apply` clears the own settings
-  (`brush.objectOptions`) of each path's top stroke, and clearing them is one undo step; lower strokes keep theirs. A scatter brush's `hue_jitter` (0 to 180 degrees, VectorCraft's own range; 0, the
+  (`brush.objectOptions`) of each path's top stroke, and clearing them is one undo step; lower strokes keep theirs. A scatter brush's `hue_jitter` (0 to 180 degrees, MOGA Vector's own range; 0, the
   default, leaves every copy's colors as the colorization gives them) turns the hue of each copy's solid fills and
   strokes, its type's characters included, by that copy's own amount between minus and plus that many degrees. The
   turn comes after the colorization: with None it turns the art's own colors, with Tints and Tints and Shades the
@@ -11585,7 +11585,7 @@ already walks Image Trace. Short agent entry points:
   jitter does not change where the copies go or their size and rotation. A value outside the range is clamped, as
   the brush's other values are. A brush saves `hue_jitter` only when it is above 0, and a brush without the key
   reads as 0; `brush.get` shows it for every scatter brush. A scatter brush's `saturation_jitter` (0 to 100
-  percent, VectorCraft's own range; 0, the default, leaves every copy's colors as they are) moves the saturation of
+  percent, MOGA Vector's own range; 0, the default, leaves every copy's colors as they are) moves the saturation of
   each copy's solid fills and strokes, its type's characters included, by that copy's own amount between minus and
   plus that many percentage points, after the colorization and the hue jitter. A color keeps its hue and brightness
   and moves in its own model: RGB in the HSB of its values, CMYK over its C, M and Y with its K kept, and Lab by
@@ -11597,7 +11597,7 @@ already walks Image Trace. Short agent entry points:
   after Save and Open, and in export, and the copies keep their places, sizes and rotations. A value outside the
   range is clamped. A brush saves `saturation_jitter` only when it is above 0, a brush without the key reads as 0,
   and `brush.get` shows it for every scatter brush. A scatter brush's `brightness_jitter` (0 to 100 percent,
-  VectorCraft's own range; 0, the default, leaves every copy's colors as they are) moves the brightness of each
+  MOGA Vector's own range; 0, the default, leaves every copy's colors as they are) moves the brightness of each
   copy's solid fills and strokes, its type's characters included, by that copy's own amount between minus and plus
   that many percentage points, after the colorization and the hue and saturation jitter. A color keeps its hue and
   saturation and moves in its own model: RGB in the HSB of its values, Gray by that much less or more ink, Lab by
@@ -11628,7 +11628,7 @@ already walks Image Trace. Short agent entry points:
   `brush.objectOptions {ids?, params?, useWidthProfile?, reset?}` (the Brushes panel menu's Options of Selected Object…, from the
   [Modify brushes](https://helpx.adobe.com/illustrator/desktop/paint-and-fill/apply-and-edit-strokes/modify-brushes.html)
   page) changes the brush settings of the selected brushed paths on those paths only; the brush and its other strokes
-  keep their settings. The fields a path can set are VectorCraft's own choice: calligraphic `angle` (counter-clockwise from
+  keep their settings. The fields a path can set are MOGA Vector's own choice: calligraphic `angle` (counter-clockwise from
   level), `roundness`, `size`, `variation` and `modes`; scatter `size`, `spacing`, `scatter`, `rotation`
   (counter-clockwise), `modes`,
   `rotation_relative_to_path`, `colorization`, `hue_jitter`, `saturation_jitter` and `brightness_jitter`; art `width`, `width_mode`, `width_max`, `flip_along`, `flip_across`,
@@ -11722,14 +11722,14 @@ already walks Image Trace. Short agent entry points:
   Blob Brush's `path.blob` Fidelity stays in points, 0.01 to 100 pt, and is
   not used when left out or null. `path.blob` rejects a `fidelity` outside 0.01 to 100 pt, an `angle` outside -180° to
   180° and a `roundness` outside 0% to 100% with an error such as `` `angle` must be from -180 to 180 degrees ``; the
-  document does not change and no undo step is recorded. These ranges are VectorCraft's own values.
+  document does not change and no undo step is recorded. These ranges are MOGA Vector's own values.
 - Variables: `variable.list`, `variable.define {name, kind: text|visibility|image|graph}`, `variable.bind {variable, ids?}`,
   `variable.makeTextDynamic`, `variable.makeVisibilityDynamic`, `variable.makeImageDynamic`, `variable.makeGraphDynamic`
   (`variable.bind` and `variable.makeTextDynamic` refuse type that already has another text variable and name it),
   `variable.unbind`, `variable.rename`, `variable.delete`, `variable.highlight` (image values are file paths, graph
   values CSV as `graph.setData`). An image variable binds linked images and placed documents.
   `variable.bind` also binds an embedded image so a data set can give it a file, while `variable.setBinding` refuses
-  embedded images. A data set's image file shows as a linked image, and its EPS, PDF, `.ai` or VectorCraft file as a
+  embedded images. A data set's image file shows as a linked image, and its EPS, PDF, `.ai` or MOGA Vector file as a
   placed document of its first page, in the bounds of the bound object; the page that a placed document of the same file
   shows stays. A data set skips a placed
   document file for an image with a color mask or one changed by Perspective Distort or Free Distort. It reports why
@@ -11741,19 +11741,19 @@ already walks Image Trace. Short agent entry points:
   A kind change unbinds each object that can't hold the new kind (a text variable keeps type with no other text
   variable, an image variable keeps image objects and placed documents, a graph variable keeps graph roots, a visibility variable keeps
   every object; locks and hidden layers don't unbind anything) and drops the variable's values in every data set.
-  That rule is VectorCraft's own. `variable.lock {locked?}` (Lock Variables) locks or unlocks the variables;
+  That rule is MOGA Vector's own. `variable.lock {locked?}` (Lock Variables) locks or unlocks the variables;
   without `locked` it toggles, and the lock is saved with the document. While the variables are locked,
   `variable.define`, `variable.delete`, `variable.rename`, the four `variable.make…Dynamic` commands and a
   `variable.loadLibrary` that would delete or define a variable (below) fail with "variables are locked";
   `variable.bind`, `variable.unbind` and the `dataset.*` commands still run (except a `dataset.import` whose header
   would define a variable, below), and `variable.list` reports `locked`. A variable that an opened `.ai` declares
-  without a kind VectorCraft reads is listed with `kind: "unknown"`: it takes no values, and `variable.bind`
+  without a kind MOGA Vector reads is listed with `kind: "unknown"`: it takes no values, and `variable.bind`
   refuses it. When an opened `.ai`'s layers are read, the objects it binds to its text, visibility, image
   and graph variables come in bound when they are of the variable's kind (any object or layer for a visibility
   variable), locked and hidden objects included, and `variable.list` counts them in `bindings`.
   `variable.sort {by: name|object|type|none, descending?}` sorts the Variables panel's list, as a click on its
   Variables, Objects or type column header does (a second click on the same header sends `descending: true`): by
-  variable name, by the name of the bound object, or by type in VectorCraft's order (text, image, graph,
+  variable name, by the name of the bound object, or by type in MOGA Vector's order (text, image, graph,
   visibility, then unknown); `none` is the order the variables were defined in. Names compare without
   regard to case; by object, unbound variables come first and variables bound to several objects last, and ties go by
   name. Another `by` value, or a `descending` that is not true or false, is an error. The sort is panel state, not
@@ -11781,7 +11781,7 @@ already walks Image Trace. Short agent entry points:
   Commas separate the cells in any other file. Characters inside quoted cells don't count. A quote that never closes is an error.
   A decimal comma in a semicolon-separated file stays in its cell
   (`1,5`). `dataset.export` writes commas, and quotes a header that holds a semicolon or starts with `sep=`. These rules
-  are VectorCraft's own. Every header cell is a variable, whatever its case (`name` and `Name` included). The
+  are MOGA Vector's own. Every header cell is a variable, whatever its case (`name` and `Name` included). The
   first row holds the field names, as the
   [set-up page](https://helpx.adobe.com/illustrator/desktop/automate-visualize-data/automate-actions/set-up-data-source-files.html)
   describes. The rows replace every data set of the document and are named `Data Set 1`, `Data Set 2` and so on, in file order;
@@ -11808,7 +11808,7 @@ already walks Image Trace. Short agent entry points:
   graph value, which `dataset.select` applies as `graph.setData` applies it, so the graph gets the data that Import
   Data and Apply give it. The files are read at import. A relative path is taken from `dataset.import`'s `base`
   folder, else from the folder of the CSV file at `path`; with neither (`csv`, `data` or `dataBase64` and no `base`),
-  it fails the import. This is VectorCraft's own rule, and it differs from an `@` column's: an image path is kept as
+  it fails the import. This is MOGA Vector's own rule, and it differs from an `@` column's: an image path is kept as
   the cell gives it, and a relative one is taken from the document's folder when a data set is selected. A `%` path is
   followed as an image path is: a path on another computer, or on a network share other than the one `base` or the
   CSV file is on, a device, and a URL other than a `file:` URL without a host fail the import with the line, the
@@ -11846,7 +11846,7 @@ already walks Image Trace. Short agent entry points:
   the library also declares with the same kind: it keeps its bindings, so selecting one of the library's data sets
   changes the objects bound to it. Then the library's other variables are defined, unbound, with the kind their
   `trait` gives: `textcontent` is text, `visibility` is visibility, `fileref` (a linked file) is image and
-  `graphdata` is graph. A variable without a `trait`, or with one VectorCraft doesn't know, is defined of unknown
+  `graphdata` is graph. A variable without a `trait`, or with one MOGA Vector doesn't know, is defined of unknown
   kind and takes no values. In each data set, the element named after a variable gives its value:
   - text: the text of its `p` elements, one paragraph each; an element without a `p` element gives no value;
   - visibility: `true` or `false`, in any case;
@@ -11953,7 +11953,7 @@ already walks Image Trace. Short agent entry points:
   stepIndex, batchStep?, command}]`, the first 1,000 such steps (`step` and `batchStep` count from 1, `actionIndex` and
   `stepIndex` from 0, and `batchStep` is the command's place in a `command.batch` step), and `unknownCount`, how many
   there are; the status bar names the first and the count, with control characters replaced and long names cut at 80
-  characters. These are VectorCraft's own rules. An action set file (`.vcactions`) is JSON:
+  characters. These are MOGA Vector's own rules. An action set file (`.vcactions`) is JSON:
   `{"format": "vcactions", "version": 1 to 14, "name", "actions": [{"name", "steps": [{"command", "params", "excluded"?, "dialog"?}], "automaticAlignTo"?}]}`, each step
   a command id and its params as `command.batch` takes them, or a stop: the command `action.stop` with
   `{message, allowContinue}`. A Select Object step is the command `select.byNote` with `{note, caseSensitive,
@@ -12004,7 +12004,7 @@ already walks Image Trace. Short agent entry points:
   refused (an empty one too), a canceled pick (`cancelled`), or a replace while an action records or plays (also while
   it waits at a stop) is an error and changes nothing. Replace records no undo step. The menu item asks no question
   first, and it is disabled where there is no open dialog (the web) and while an action records or plays. These are
-  VectorCraft's own rules.
+  MOGA Vector's own rules.
 - Actions: `ui.action.rename {set, action, name}` renames the Actions panel's action at `action` in set `set` (0 is
   the top set) to `name` with spaces trimmed from both ends, keeps its steps, function key and color, and returns
   `{name}`. An index past the last set or action, or an empty name, is an error, and then nothing is renamed. So is a
@@ -12040,7 +12040,7 @@ already walks Image Trace. Short agent entry points:
   step, and plays on; a value that the step refuses, or another active document than the action's, keeps the dialog
   open with the reason. Cancel ends the playback, and the steps already played stay. The recorded step keeps its
   values. A param that is not in the dialog plays as it was recorded. Batch… and scripts play the included steps with
-  their recorded values and show no dialog. Which params get a row is VectorCraft's own rule. An action that a control
+  their recorded values and show no dialog. Which params get a row is MOGA Vector's own rule. An action that a control
   or MCP request plays reads and writes only inside the automation roots at every step, also at the steps that play
   after the request, at any speed and after a stop or a dialog. So do the steps left of a person's action once a request
   answers a step's dialog or plays on from a stop.
@@ -12058,7 +12058,7 @@ already walks Image Trace. Short agent entry points:
   none is there. `object.distribute` and `object.distributeSpacing` steps play with the `to` they were recorded with.
   The stored steps keep the `to` they were recorded with, and the action plays them as recorded again when the option
   is turned off. It is false when left out or null, and a value that is not true, false or null is an error. These are
-  VectorCraft's own rules. Action function
+  MOGA Vector's own rules. Action function
   keys take priority over command shortcuts and preserve the command's binding. On Windows F1, Ctrl+F4 and Ctrl+F6
   cannot be used. While an action is recording, and for an index past the last set,
   an empty name, or a key or color that is not one of these, it is an error and nothing is added. So is an action that
@@ -12162,7 +12162,7 @@ already walks Image Trace. Short agent entry points:
   there). A file that a Save or Save As step saved the same document to for the same file or data set is written
   again, and so is a linked image that the batch last wrote with the same bytes and cannot read back (the Batch entry
   above has the conditions). Two names count as one file when the folder opens them as one, as names that differ only
-  in case do in a folder that ignores case. These are VectorCraft's own rules.
+  in case do in a folder that ignores case. These are MOGA Vector's own rules.
   `overrideExport` also points recorded `document.exportFont` steps there, ending the name in the step's `format`
   (`ttf`, `otf`, `woff`, `woff2`, `svg`, `ufoz`, `png` or `csv`, and `.zip` for `web`), and `document.exportFontSpecimen` steps, ending it in
   `.pdf`. A later redirected export in the same pass numbers its name past an earlier `web` package's `.zip`.
@@ -12235,7 +12235,7 @@ already walks Image Trace. Short agent entry points:
   [the help page](https://web.archive.org/web/20220911143322/https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf#page=467)
   describes; a click on a button plays its action (`ui.action.playAt`) without its excluded steps. With `false` the
   panel shows its list again, and with `enabled` left out or null the command switches to the other view. It returns
-  `{enabled}`. The panel menu's Button Mode runs this. VectorCraft's own rules: the menu item shows a check mark while
+  `{enabled}`. The panel menu's Button Mode runs this. MOGA Vector's own rules: the menu item shows a check mark while
   Button Mode is on; the actions of every set show, in set order and then action order; an action without a color is
   an ordinary button; the bottom bar shows only Stop Playing/Recording while an action plays or records, and Play
   Current Selection while one waits at a stop; the panel menu's items for a selected action or the current set are
@@ -12246,7 +12246,7 @@ already walks Image Trace. Short agent entry points:
   `{set, action, step}`. Without them it goes into the recording in progress, after the steps recorded so far, and
   returns `{recording: true}`. `message` is the text playback shows (default: none), and `allowContinue` (default:
   false) offers Continue in the message box. An action with an empty message still waits at the stop, which is
-  VectorCraft's own rule. A stop in an action becomes the panel's selected step, and its action and set become the
+  MOGA Vector's own rule. A stop in an action becomes the panel's selected step, and its action and set become the
   selected ones. An index past the last set, action or step, a param of another type, params that are not an
   object, no action and no recording, or a stop that would give the action more than 10,000 steps or its set's file
   more than 8 MiB is an error, and then nothing changes. The limits count the steps that the recording in progress
@@ -12270,7 +12270,7 @@ already walks Image Trace. Short agent entry points:
   aligns to the key object fails in playback when the selection has no key then. In an action with `automaticAlignTo`
   on (`ui.action.new`), playback sends `to: "auto"` for every `object.align` step instead. With anchor points selected the click
   sends no `to`, and neither does the step. A command such as Outline Stroke that journals
-  `trimInnerStrokeLobes` also keeps the value in force at insertion for playback. These are VectorCraft's own rules. A
+  `trimInnerStrokeLobes` also keeps the value in force at insertion for playback. These are MOGA Vector's own rules. A
   View or Window menu step plays as `ui.action.play` describes. Object › Collect for Export's As Single Asset and As Multiple
   Assets insert `assets.add {multiple: false}` and `assets.add {multiple: true}` respectively. Playback collects the
   current selection; ordinary menu clicks also show Asset Export through `ui.collectForExport`. With `set` and `action`, the
@@ -12302,7 +12302,7 @@ already walks Image Trace. Short agent entry points:
   is an error, and the selection stays as it was. So a Select Path step finds its path in the document it was stored
   from, and in another document only an object with the same id and the same fingerprint. A selection change alone adds
   no undo step. In an Accelerated playback the error undoes the steps before it, and at Step by Step and Pause For it
-  ends the playback after them. Returns `{count, ids}`. These rules are VectorCraft's own.
+  ends the playback after them. Returns `{count, ids}`. These rules are MOGA Vector's own.
 - Actions: `ui.action.insertSelectObject {set?, action?, step?, note, caseSensitive?, wholeWord?}` inserts a Select
   Object step without running it. The step is `select.byNote {note, caseSensitive, wholeWord}`: during playback it
   selects the objects whose Attributes note matches `note`, and the steps after it act on them. `note` loses its
@@ -12315,7 +12315,7 @@ already walks Image Trace. Short agent entry points:
   played stay. The panel's row for the step reads `Select Object: <note>`. The panel menu's Select Object… opens the
   `actionSelectObject` dialog, Set Selection (`note`, `caseSensitive`, `wholeWord`, `set`, `action`, `step`), whose OK
   runs this; OK is off while the note is empty. The two options, the 1,024-byte limit and stopping when nothing is
-  found are VectorCraft's own rules.
+  found are MOGA Vector's own rules.
 - Select: `select.byNote {note, caseSensitive?, wholeWord?}` selects the objects whose Attributes note
   (`attributes.set {note}`) holds `note` without its leading and trailing spaces, and returns `{count, ids}`. By default
   the text may be anywhere in the note and in any letter case. `caseSensitive: true` asks for the same letter case, and
@@ -12352,7 +12352,7 @@ already walks Image Trace. Short agent entry points:
 - Actions: `ui.action.playbackOptions {speed?, seconds?}` sets how the Actions panel plays actions and returns
   `{speed, seconds}`. `speed` is `accelerated` (the default: every step at once), `step` (one step at a time, with the
   window drawn after each step before the next runs) or `pause` (a pause of `seconds` between steps). `seconds` is a
-  whole number from 1 to 60, VectorCraft's own range, and stays set while another speed is chosen. A param left out
+  whole number from 1 to 60, MOGA Vector's own range, and stays set while another speed is chosen. A param left out
   keeps its value. Any other `speed` or `seconds` is an error, and then nothing changes. The setting is kept with the UI
   preferences. The panel menu's Playback Options… opens the `actionPlayback` dialog (`speed`, `seconds`), whose OK runs
   this. Batch… (`action.batch`) plays every step at once whatever the setting.
@@ -12380,7 +12380,7 @@ already walks Image Trace. Short agent entry points:
   panel menu's Duplicate runs this for the selected action, else the current set.
   `ui.actionSet.reset {mode?: "replace" | "append"}` is Reset Actions, and returns `{changed, mode, set}` (`set` is
   the index of the first built-in set). `replace`, the default, replaces every set in the panel with a new copy of
-  VectorCraft's built-in Default Actions set, makes it current and selected, clears the panel's selected action and
+  MOGA Vector's built-in Default Actions set, makes it current and selected, clears the panel's selected action and
   step and its expanded actions, and closes an open Set Options, New Action, Batch or step dialog that names a set;
   when the panel already shows only the built-in set as it comes in that state, nothing changes, the sets keep their
   ids and `changed` is false. `append` adds a new copy of the built-in set after the sets there are, with the
@@ -12398,7 +12398,7 @@ already walks Image Trace. Short agent entry points:
   `ids` that is not a list of ids, or a clear while an action records or plays (also while it waits at a stop) is an
   error and changes nothing. Clear records no undo step, and an empty panel stays empty after a restart. The panel
   menu's Clear Actions is disabled with no sets and while an action records or plays; it opens a `confirm` question,
-  OK runs this, and `ui.dialog.cancel` changes nothing. These are VectorCraft's own rules.
+  OK runs this, and `ui.dialog.cancel` changes nothing. These are MOGA Vector's own rules.
 - Image Trace: `imageTrace.presets`, `imageTrace.make {id?, preset?, params?, view?}` (or `imageTrace.makeAndExpand`),
   `imageTrace.setView`, `imageTrace.expand`, `imageTrace.release`. A key inside `params` that is not one of the trace
   settings, such as `colours`, is an error that names it and the nearest setting (`colors`), as for a command's own keys.
@@ -12426,7 +12426,7 @@ already walks Image Trace. Short agent entry points:
   The samplers share the cached ink buffer for opaque images.
   Fitting CMYK inks shown through a profile to the tracing pixel limit uses at most 24 KiB of column sums,
   regardless of image width.
-  `imageTrace.setView {view: "split", split?}` is VectorCraft's own view: the window shows the source image on the part of
+  `imageTrace.setView {view: "split", split?}` is MOGA Vector's own view: the window shows the source image on the part of
   the image left of a divider across it and the tracing result everywhere else. `split` (0 to 1, default 0.5) is the fraction of the source
   image's width, measured from its left edge in its own pixels, that shows the image, so the divider turns with the
   image; a value outside 0 to 1, or one that is not a number, is an error. The object keeps `split` when another view is
@@ -12448,7 +12448,7 @@ already walks Image Trace. Short agent entry points:
   An Abutting trace with Fills (not Flat Logo) also holds a clip group named `Seam Fills` under its paths. For each
   color it holds one stroke along the edges where a filled path of that color meets a filled path drawn after it, in
   that color (a gradient path's stroke takes its gradient), with butt caps and round joins. The stroke is 1.5 image
-  pixels wide, VectorCraft's own width. On an image stretched more one way than another, the group holds each
+  pixels wide, MOGA Vector's own width. On an image stretched more one way than another, the group holds each
   stroke's outline in image pixels as a filled path instead; the outline covers 0.75 image pixels on each side of its
   edge. The group clips the strokes or outlines to the image's box within the box of the traced paths, and its
   bounds lie within that box. Where a shared edge ends at, or runs within 0.75 image pixels of, a
@@ -12468,7 +12468,7 @@ already walks Image Trace. Short agent entry points:
   smoothed for a photo) and leaves out the semi-transparent pixels along a cut-out image's edge that are the color
   beside them blended with the transparent background. A single pixel whose
   longest border is tied between two or more colors always joins by border. In Black and White an area has only one
-  neighboring color. These distances and fractions are VectorCraft's own values. The built-in presets 6 Colors and 16
+  neighboring color. These distances and fractions are MOGA Vector's own values. The built-in presets 6 Colors and 16
   Colors use Noise 8, and Black and White Logo uses Noise 5.
   `imageTrace.presets.save {name?, newName?, preset?, enhanced?, params?}` saves tracing settings as a preset kept with
   the preferences: `params` over `preset`'s (default: the saved preset `name`, else Default), checked as `imageTrace.make`
@@ -12479,7 +12479,7 @@ already walks Image Trace. Short agent entry points:
   presets change. `imageTrace.make {preset}` takes a saved preset's name, with ASCII letters matching in either case.
   Its journal entry records the saved preset's settings as `savedPreset`, so a replay traces with them after the preset
   is changed, renamed or deleted. `imageTrace.presets.export {names?, path?}` writes saved presets (default: every one;
-  a built-in preset's name is an error) as a `.vctracepresets` file, VectorCraft's own JSON layout
+  a built-in preset's name is an error) as a `.vctracepresets` file, MOGA Vector's own JSON layout
   (`{"format": "vctracepresets", "version": 1, "presets": [{"name", "params"}]}`), to `path`, else returns its text as
   `data`; it refuses more than 1,000 presets or a file over 4 MiB, the limits of the import.
   `imageTrace.presets.import {path? | data? | dataBase64?, replace?, names?}` adds the presets of such a file (at most
@@ -12708,7 +12708,7 @@ already walks Image Trace. Short agent entry points:
   ellipse. As in `paint.setStroke`, a `gradient` with a `dither` of true given for an edge is an error (a gradient `swatch`
   keeps its own dither), and so is a `tint` without a `swatch` in either command. Paints match wherever a gradient or a pattern lies on its part: a gradient matches one with the same gradient settings, contour, angle, aspect, focal point in its ellipse
   and swatch, a pattern the same pattern, and a freeform gradient with placed points only an equal one. These rules for
-  what faces and edges join, how a paint is placed and what paints match are VectorCraft's own. The help page describes the gestures:
+  what faces and edges join, how a paint is placed and what paints match are MOGA Vector's own. The help page describes the gestures:
   https://helpx.adobe.com/illustrator/desktop/paint-and-fill/learn-painting-basics/paint-with-the-live-paint-bucket-tool.html.
   `livePaint.fill {scope}` and `livePaint.strokeEdge {scope}` take `scope` as `"one"` (the default), `"connected"` or
   `"samePaint"`; any other value is an error and changes nothing. `match` is a paint in the model JSON that
@@ -13017,7 +13017,7 @@ for Multiply and Color Burn on paths, type and groups of them without effects or
 see-through group, or in type or a symbol instance with an opacity below 100%, overprinting fills, strokes and
 characters leave the ink below the group as solid as it is, unless the group isolates its blending. The faces
 that a 3D effect makes from an overprinting fill or stroke, and overprinting art in a symbol mapped onto them, knock
-out in both previews, as they do in exported and printed art; this rule is VectorCraft's own. A colorized
+out in both previews, as they do in exported and printed art; this rule is MOGA Vector's own. A colorized
 image overprints as a whole: when one of its fills or strokes with an opacity above 0 draws a shape (Convert to Shape
 or Outline Object) and does not overprint, the whole image knocks out in the previews and on printed plates. On
 printed plates an image whose pixels do not take its color (a preview of its file) knocks out and prints as those
@@ -13026,7 +13026,7 @@ pasteboard color and the artboards draw no shadows; turning it off brings both b
 Black objects in the document get the flags on load. On a graph, `object.setOverprint`, `attributes.set`,
 `edit.colors.overprintBlack` and `addon.color.printFixes` also store the overprint for every mark of a series, for
 every axis line and tick mark or every radar ring, and for the characters and rows of every label of a kind, so it is
-there when the graph is drawn again; this rule is VectorCraft's own. With `item` on a hidden row, or on a row under the
+there when the graph is drawn again; this rule is MOGA Vector's own. With `item` on a hidden row, or on a row under the
 topmost visible one of its kind, the graph stores nothing, and neither does it for a row without paint, such as the fill
 of a line. `edit.colors.overprintBlack` and `addon.color.printFixes` store the overprint they change on a mark's,
 line's or label's fill or stroke, and only when that fill or stroke shows the paint the graph stores for it or draws by
@@ -13040,7 +13040,7 @@ also decides for the art of files placed in it, on the canvas and in output. Pap
 white. Spot white objects keep overprinting
 ([white overprint](https://helpx.adobe.com/illustrator/desktop/manage-colors/apply-transparency-and-blending/white-overprint.html),
 [reference, White Overprint](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=650)).
-These are VectorCraft's own rules: a spot white is a white linked to a solid spot swatch at a tint above 0% (an opaque
+These are MOGA Vector's own rules: a spot white is a white linked to a solid spot swatch at a tint above 0% (an opaque
 white ink, for example), so a 0% tint of a spot swatch is paper white, and so is a spot white that printed separations
 convert to process inks. A spot white's fills, strokes, characters and colorized image colors keep overprinting in PDF
 export, Overprint Preview, Separations Preview and printed separations, its fills, strokes and colorized image colors
@@ -13089,7 +13089,7 @@ or with a blend mode, lets the overprinting paint in it keep the inks below the 
 (`isolate`) it does not, and the paint overprints only inside it. Brush art below 100% opacity on an overprinting stroke
 keeps the inks below too, or knocks out with a warning when the art isolates blending. Where opaque pieces of the brush
 art of one overprinting stroke overlap, each keeps the inks of the ones below it, so their inks add up. Fills and strokes
-at 0% opacity do not overprint. These are VectorCraft's own rules.
+at 0% opacity do not overprint. These are MOGA Vector's own rules.
 In a PDF/A file every image colored with a spot color or [Registration] is written in process
 colors without the spot inks, whether or not it overprints, and an overprinting spot, gray or CMYK color knocks out the
 art below it, each with a warning. The previews and printed separations show a colorized image knocking out when it has
@@ -13185,7 +13185,7 @@ section covers the shaded faces. With `shadow` on, the first light casts a
 shadow of the solid, drawn behind the solid as one path filled black at 50% opacity times the opacity
 of the art that casts it, in that art's blending mode. At the first light's `softness` (or `lightSoftness`) 0 the
 path is hard-edged; above 0 it carries a Gaussian Blur of radius softness × the object's largest size × (5% + 20% ×
-`shadowDistance`), at most 1,000 pt (VectorCraft's own mapping), drawn, measured, exported and expanded (to an
+`shadowDistance`), at most 1,000 pt (MOGA Vector's own mapping), drawn, measured, exported and expanded (to an
 image) as that effect is. `"behind"` puts it
 on a plane square to the view behind the object; `"below"` puts it on the floor under the object, square to the
 object's own vertical axis and turned with it, so with no X rotation the floor is seen edge-on and draws nothing.
@@ -13194,9 +13194,9 @@ limits the plane to a square about the foot of the object's center, four times t
 at 100%. No shadow is drawn when `shade` is false, when the first light's intensity is 0, or when it does not
 reach the plane (a light behind the object for a shadow behind it); a fill, stroke or group member at 0% opacity
 casts none. Values out of range, another `shadowPosition` and a `shadow` that is not a boolean are refused before
-the document changes. A shadow is cast from at most 327,680 faces, the solids of one object together (VectorCraft's
+the document changes. A shadow is cast from at most 327,680 faces, the solids of one object together (MOGA Vector's
 own limit); past that, a command is refused with "The 3D shadow is too complex; turn Shadows off or simplify the
-art", and a loaded file draws the source path, as it does for a solid past its limits. The color, the opacity and how Distance and Bounds scale are VectorCraft's own; the public
+art", and a loaded file draws the source path, as it does for a solid past its limits. The color, the opacity and how Distance and Bounds scale are MOGA Vector's own; the public
 documentation names the controls and their ranges
 ([3D and Materials panel options](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/3d-materials-panel-options.html)).
 The settings are saved in the native file; SVG and PDF exports draw the shadow, and `effect.expandAppearance` keeps
@@ -13218,7 +13218,7 @@ any other setting is reflected by every material while `ambient` and `environmen
 reflections and reflects the other environments. Wireframe draws the same edges
 in every environment, `effect.lightingPreset` leaves it unchanged, and Export 3D Object does not write it. An unknown
 name, a value out of range or of another type, and any of the three on the Classic effects are refused before the document
-changes. The names, ranges and defaults are VectorCraft's own. See [three-d.md](three-d.md#environment).
+changes. The names, ranges and defaults are MOGA Vector's own. See [three-d.md](three-d.md#environment).
 
 ```json
 {"name":"run_command","arguments":{"command":"effect.setParams","params":{"index":0,"item":null,"params":{"environment":"sunset","environmentRotation":45,"material":{"roughness":0.2,"metallic":1}}}}}
@@ -13231,7 +13231,7 @@ Revolve, Extrude & Bevel, Inflate and Rotate take `render`, an object whose `mod
 Rendered), set with `effect.apply` or
 `effect.setParams` in one undo step. In wireframe mode the effect stays live and draws the edges of the faces it
 builds instead of its shaded surface: each edge once, in the paths [Expand as Wireframes](#expand-as-wireframes)
-gives for the 3D effect with `singleLineStrokes: false`, with a 0.5 pt black stroke, round joins and no fill (VectorCraft's own choice), and no shadow or graphics.
+gives for the 3D effect with `singleLineStrokes: false`, with a 0.5 pt black stroke, round joins and no fill (MOGA Vector's own choice), and no shadow or graphics.
 The edges are drawn whatever the opacity, blending mode or opacity mask of the fills, strokes and group members; the
 object's own opacity, blending mode and opacity mask apply to them as a whole.
 Geometry effects after the 3D effect reshape the drawn edges. Expand as Wireframes reshapes each face before it
@@ -13240,7 +13240,7 @@ draw the edges, and `effect.expandAppearance` keeps them as paths. Past 1,000,00
 it is for a solid past its limits. In rendered mode the effect draws its solid as one image with a depth buffer, lit
 by every light. With `shadow` and `shade` both on, every light with an intensity above 0 casts shadows on the solid and on the
 effect's shadow plane, drawn in the image; with either off, none does. `render` then also takes
-`quality` (`"low"`, `"medium"` or `"high"`: 1, 2 × 2 or 3 × 3 samples a pixel, default `"medium"`, VectorCraft's own
+`quality` (`"low"`, `"medium"` or `"high"`: 1, 2 × 2 or 3 × 3 samples a pixel, default `"medium"`, MOGA Vector's own
 values), `resolution` (`null` for Document Raster Effects Settings › Resolution, the default, or 1..2400 ppi),
 `background` (`"transparent"`, the default, or `"white"`) and `colorModel` (`"document"`, the default, for RGB
 pixels in every document; `"grayscale"` for the Rec. 709 luma of each pixel; or `"bitmap"` for an image with two
@@ -13258,14 +13258,14 @@ painted below 100% opacity or in a blending mode other than Normal draws its own
 mode. An object or group whose solids are all opaque in Normal blending draws one image with its shadows. When any
 solid is see-through or blended, each solid draws an image of its own, in the order of the fills and strokes, lit and
 shadowed as in the one image, and with `shadow` and `shade` on, a light above 0% intensity, and the bounds of the
-solids' shadows (widened by the shadow's blur plus 5% of the solids' largest size, VectorCraft's own value) falling on the plane, the shadow plane draws first, in an image for each run of solids in the same
+solids' shadows (widened by the shadow's blur plus 5% of the solids' largest size, MOGA Vector's own value) falling on the plane, the shadow plane draws first, in an image for each run of solids in the same
 opacity and blending mode. With `shade` off, every light at 0% intensity, or those bounds missing the plane, no shadow
 plane is drawn. A plane image counts toward the 16-image limit even when no shadow shows in it. An effect on one
 fill or stroke under the same conditions draws the shadow plane in images of its own, behind every fill and stroke of
 the object unless the background is white. A solid at 0% opacity draws nothing, casts no shadow, and is left out of
 the image's mesh budget and choice between one image and several. Its mesh points do not set the image's extent, but
 its shape still counts in the shared bounds the effect's projection uses, so it can change the image's size. The images share the
-16,777,216-pixel limit and the renderer's work limit, past 16 images (VectorCraft's own value) the shaded faces are
+16,777,216-pixel limit and the renderer's work limit, past 16 images (MOGA Vector's own value) the shaded faces are
 drawn, and with `background: "white"` one white rectangle goes behind them all. On one fill or stroke, the rectangle
 stays at that paint's position, followed by the plane images and solids' images. Extrude & Bevel and Inflate check the
 top fill and the strokes they build solids from; Rotate
@@ -13402,11 +13402,11 @@ The graphics are the `graphics` parameter of `threeD.extrude`, `threeD.rotate`, 
 edits: an array of up to 64 `{symbol, face, x, y, scale, rotation}` objects, drawn on the face turned,
 foreshortened and shaded with it and clipped to it ([Map artworks on 3D object](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/map-artwork-on-3d-objects.html)).
 Revolve takes graphics on its swept side and shades them with the object's light ([the archived reference, page 185](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=185));
-how a graphic wraps around the side, and how one follows Inflate's puff, are VectorCraft's own rules. Extrude &
+how a graphic wraps around the side, and how one follows Inflate's puff, are MOGA Vector's own rules. Extrude &
 Bevel takes graphics on its side, its walls and bevels unrolled as one surface; how they are unrolled is
-VectorCraft's own rule.
+MOGA Vector's own rule.
 A graphic naming a symbol the document does not have is refused, unless the effect already holds a graphic of it.
-The drawing rules are VectorCraft's own; see [three-d.md](three-d.md#graphics).
+The drawing rules are MOGA Vector's own; see [three-d.md](three-d.md#graphics).
 
 ```json
 {"name":"run_command","arguments":{"command":"threeD.mapGraphic","params":{"symbol":"Graphic","face":"front","x":10,"scale":80,"rotation":15}}}
@@ -13421,7 +13421,7 @@ the faces the effect draws for the object as it is turned and projected now
 ([three-d.md](three-d.md#3d-and-materials-panel)). Each edge appears once; edges that meet end to end form one
 path, closed where it comes back to its start, and curved edges stay curves. Geometry effects after a 3D effect,
 on the object or on a fill or stroke, reshape its edges as they reshape the drawn surface. The paths have a 0.5 pt
-black stroke with round joins and no fill (VectorCraft's own choice). The group keeps the object's place, id, name,
+black stroke with round joins and no fill (MOGA Vector's own choice). The group keeps the object's place, id, name,
 visibility, lock, opacity, blending mode, knockout, opacity mask, attributes, slice and text wrap, and the groups
 are selected.
 A layer in `ids` stays a layer: its members are replaced by the edges, which are selected, and its ruler guides and
@@ -13489,7 +13489,7 @@ gradient fills, pattern fills and strokes of a path that paints with more than o
 brushes of type and paths in a compound shape do not count, because the compound shape draws them in its own.
 `type.createOutlines` leaves the same type, and `object.path.outlineStroke` the same strokes: `leftLive` lists the IDs of
 the objects and `warning` gives the reason, which is the error when nothing else is outlined. Expand the
-object with the 3D effect instead (VectorCraft's own rule).
+object with the 3D effect instead (MOGA Vector's own rule).
 
 `threeD.extrude`: `depth` (points, 0..2000, default 50), `twist` (degrees, 0..360, 0), `taper` (1..100%, 100),
 `cap` (true solid, false hollow), `bevel` (`none`, `classic`, `rounded`, `cove`, `step`, `ogee`), `bevelWidth`
@@ -13501,7 +13501,7 @@ All three take `rotationX/Y/Z` (degrees, -180..180, default the Off-Axis Front p
 `perspectiveAngle` and the lighting parameters as Revolve. See [three-d.md](three-d.md) for the Position presets,
 the scope and what differs from the public documentation.
 `threeD.extrude` and `threeD.inflate` take up to 65,536 outline points and build up to 163,840 faces for each solid
-(VectorCraft's own limits); with more faces than that, each curve takes fewer pieces, down to 4. A shape past the
+(MOGA Vector's own limits); with more faces than that, each curve takes fewer pieces, down to 4. A shape past the
 points returns "The shape is too complex for a 3D effect", and one whose faces do not fit at 4 pieces a curve returns
 "The 3D surface is too complex; simplify the shape". `threeD.inflate` also returns the surface error when its outline
 has so many points across so many of its grid's cells that filling the grid would pass its work limit. `threeD.rotate`
@@ -13510,10 +13510,10 @@ takes up to 65,536 points.
 Custom bevels come from the bevels file, `Bevels.vectorcraft` next to the preferences (none on the web or in runs
 with `VECTORCRAFT_NO_PREFS`). `threeD.bevels.edit` (3D and Materials panel › Bevel Shape › Edit Bevels…) opens it,
 and first creates it with one example bevel when it is missing. Each symbol whose art is one open path is one bevel,
-named after the symbol and listed after the built-in shapes. These rules are VectorCraft's own: the path runs from its
+named after the symbol and listed after the built-in shapes. These rules are MOGA Vector's own: the path runs from its
 first anchor at the cap's edge to its last at the side wall, across the page across the bevel's width and down the
 page along its height, and curves are cut into straight lines of at most 64 points. The file is read when the app
-starts and again each time VectorCraft saves it; `threeD.bevels.reload` reads it again. A file larger than 64 MB is
+starts and again each time MOGA Vector saves it; `threeD.bevels.reload` reads it again. A file larger than 64 MB is
 not read, at most 256 symbols are read, and a symbol that is not one open path, has more than 4,096 anchors, is cut
 into more than 8,192 straight lines, needs more point-to-line distances to simplify than are left of the 40,000,000
 the file may take, has ends that are not apart both across and down, or repeats an earlier name is
@@ -13565,19 +13565,19 @@ is tall), `bevelInside` (false adds the bevel around the shape, true carves it i
   over the paint, Separations Preview shows it on the Black plate, and `document.exportPdf` writes it as overprinting
   fills
   ([Shading Color options](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=188)).
-  The highlight is not drawn with `blackOverprint`; that rule is VectorCraft's own. On a pattern face the black covers
+  The highlight is not drawn with `blackOverprint`; that rule is MOGA Vector's own. On a pattern face the black covers
   the whole face, transparent pattern cells included, as the shading of the other shading colors does.
   `drawHiddenFaces` also draws the faces turned away from the viewer, behind the others.
 - `preserveSpotColors` (default false) is the Lighting tab's Preserve Spot Colors checkbox. When it is on, a fill or
   stroke linked to a spot or global swatch stays linked on every face, so a spot color prints on its own plate in
   separations and PDF. The highlight lowers the swatch's tint, and a face that darkens gets black at the shade's
-  strength over the swatch, multiplied and overprinting. These rules for drawing the shading are VectorCraft's own. The
+  strength over the swatch, multiplied and overprinting. These rules for drawing the shading are MOGA Vector's own. The
   option does nothing while `shadingColor` is `custom`, since a custom shading color cannot keep a spot color
   ([Preserve Spot Color](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=260)).
   Unlinked colors, gradients, patterns and the Wireframe surface draw as they do with it off. With `blackOverprint`
   every face keeps its paint, swatch link included, whether the option is on or off.
 
-The defaults are VectorCraft's own. An unknown parameter, a number out of range, a flag that is not true or false, or
+The defaults are MOGA Vector's own. An unknown parameter, a number out of range, a flag that is not true or false, or
 an unknown surface or shading color is refused with an error and the document is not changed.
 
 ```json
@@ -13598,7 +13598,7 @@ or layer, whose members turn about one shared axis, or on a fill or stroke. The 
 dialog ([Create 3D objects](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/create-3d-objects.html))
 and its Angle (0 to 360), Cap, Offset (0 to 1000) and Left Edge or Right Edge settings
 ([Revolve options](https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf#page=283));
-the defaults are VectorCraft's own. An unknown parameter (`segments` included), a number out of range, a flag that
+the defaults are MOGA Vector's own. An unknown parameter (`segments` included), a number out of range, a flag that
 is not true or false, another `edge`, surface or shading color is refused with an error and the document is not
 changed.
 
@@ -13621,7 +13621,7 @@ the Position presets, rotations from -180 to 180 and Perspective from 0 to 160
 ([Set 3D rotation position options](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=270)),
 and No Shading and Diffuse Shading as the only surfaces for an object that uses only this effect
 ([Surface shading options](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=271)).
-The defaults and the shading are VectorCraft's own. An unknown parameter (`highlightSize` and `drawHiddenFaces`
+The defaults and the shading are MOGA Vector's own. An unknown parameter (`highlightSize` and `drawHiddenFaces`
 included), a number out of range, a flag that is not true or false, a surface other than `none` or `diffuse`, or
 another shading color is refused with an error and the document is not changed.
 In all three Classic dialogs, the track cube retains untouched rotation components at their original precision;
@@ -13648,7 +13648,7 @@ Rotate (Classic) and the other 3D effects take no map.
   first anchor along the path, contour by contour and shape by shape. A part on the axis is left out. With `angle` above
   0 and below 360 and `cap` true, the two cut faces of each shape follow its parts, unless the cut has no area. An object with more than 256 surfaces, and one
   whose maps were saved before the parts were numbered, has one surface: its side, on a group the side of the member with
-  the longest profile. The numbering is VectorCraft's own; see [three-d.md](three-d.md#map-art).
+  the longest profile. The numbering is MOGA Vector's own; see [three-d.md](three-d.md#map-art).
 - `symbol` names the symbol mapped onto the surface, and `null` removes the surface's map, also a map kept past the
   object's surface count; `null` with `x`, `y`,
   `scaleX`, `scaleY`, `rotation` or `fit: true` is refused. Omitted, the surface keeps its map's symbol, even one the
@@ -13682,7 +13682,7 @@ doesn't already have it set to true. With `effect.setParams`, an effect that alr
 the script omits `mapRuns`. A map past the object's surface count
 draws nothing, as the archived reference describes; the Wireframe surface draws no mapped art. The canvas, exports and
 `effect.expandAppearance` draw the mapped art the same way, and renaming a symbol renames it in the maps. The limits
-and the shading of the mapped art are VectorCraft's own; see [three-d.md](three-d.md#map-art).
+and the shading of the mapped art are MOGA Vector's own; see [three-d.md](three-d.md#map-art).
 In the dialog's flat view, a drag of the art's box ended with Escape while the button is held, or released with the box
 back where the press found it, leaves the maps as they were stored and the dialog open (see
 [three-d.md](three-d.md#map-art)).
@@ -13759,7 +13759,7 @@ with `` `mode` must be a string ``. They change nothing and record no undo step.
 `edit.colors.toCMY` (Edit › Edit Colors › Convert to CMY) stores each color as a CMYK color with no black (K = 0), so
 that only the cyan, magenta and yellow plates print it. It takes the params of `edit.colors.invert`. The new color is
 the mix of the three inks closest to how the old color prints in the document's CMYK working space. The fill and stroke
-of a type path are converted with its type. These rules are VectorCraft's own:
+of a type path are converted with its type. These rules are MOGA Vector's own:
 
 * Black and very dark colors become the closest mix, close to 100% of each ink. In the built-in press spaces that mix is
   lighter than black ink, and in Device CMYK (uncalibrated) it shows the same. The three inks total at most 300%, the
@@ -13933,7 +13933,7 @@ objects are read. Template layers are read unless `hideTemplates` is true (defau
 pattern tiles, symbols and mask art too; the dialog passes true while View > Hide Template hides them. A template
 layer that is itself the whole art of a symbol or of an opacity mask is still read, as the canvas draws it. Measuring
 blends, envelopes and repeats without them makes at most 4,000,000 objects in all; past that, such an object is
-measured with them. As VectorCraft's own rule, each object read weighs the same, shared among its colors (an image's
+measured with them. As MOGA Vector's own rule, each object read weighs the same, shared among its colors (an image's
 among its pixels; the vector art a symbol instance places counts as one object, and each image it places counts on
 its own), and similar colors merge (k-means in Lab) into at most `colors` (1 to 64, default 5), each shown by its
 most used color in its own model. Picks that touch no art return no colors. In the Recolor Artwork dialog the picks are the `themePicks` field: the rows that aren't
@@ -13950,7 +13950,7 @@ the row that `recolor.apply` recolors it with (rows with a new color first, an e
 the first row that lists it), and otherwise for the first other row that is not excluded and lists it. A current
 color that no art uses counts nothing. Without `weights` the
 rows come back unchanged. `weights` holds one number of 0 or more per row; an excluded row's weight is ignored, and
-at least one other row needs a weight above 0. As VectorCraft's own rule, current colors then move one at a time
+at least one other row needs a weight above 0. As MOGA Vector's own rule, current colors then move one at a time
 between the rows that are not excluded and have a new color (`to`), as long as a move brings each row's share of the uses nearer its share of the
 weights. Of those moves, it takes first the color nearest in Lab to the first color of the row it goes to, compared
 with the row it leaves. A row keeps its first color, and the tints of one global swatch in a row move together. A
@@ -14008,7 +14008,7 @@ The Assign tab's Find button (the dialog field `findColors`) finds the colors of
 While it is on and rows are selected, the art of those rows shows as the preview shows it (its current colors with
 Preview off), and the rest of the selected art shows dimmed; a second click shows the art as before
 ([archived help, Recolor Artwork](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=149)).
-As VectorCraft's own rules, a dimmed color is a 25% tint of its current color, or the nearest lighter tint (in steps
+As MOGA Vector's own rules, a dimmed color is a 25% tint of its current color, or the nearest lighter tint (in steps
 of 1%) when that tint is a color a selected row lists (`recolor.apply` gives each current color of the other rows
 and the preserved colors that tint, then recolors the selected rows), a color that a selected row also lists is not
 dimmed, so art that mixes colors dims only its other colors, and nothing is dimmed on the Edit tab or with no row
@@ -14020,7 +14020,7 @@ back and forward one color edit made in the open dialog; Undo Changes has nothin
 again ([Recolor options overview](https://helpx.adobe.com/illustrator/desktop/manage-colors/modify-colors/recolor-options-overview.html)).
 A step restores the rows, `colors`, `method`, the Preserve options, `limitTo`, `rule`, `globalAdjust`, `themePicks`
 and `weights`, and the art previews the result. Both commands return `{changed, canUndo, canRedo}` and are an error
-when Recolor Artwork is not open. VectorCraft's own rules: the dialog's history is separate from the document's undo
+when Recolor Artwork is not open. MOGA Vector's own rules: the dialog's history is separate from the document's undo
 history, which changes when OK records the recolor as one undo step and when a color group is saved (below); Cancel
 discards the history with the edits. A change is one step once the pointer is released, so a drag on the wheel, a
 slider or the Prominent Colors bar is one step, and an action that changes none of those fields is no step. Fields set
@@ -14110,14 +14110,14 @@ covers a pixel at least half opaque counts as at least half opaque, so opaque li
 the outline. The outline is traced the first time it is needed and kept for as long as the image's pixels are loaded.
 After the pixels are gone, it is dropped when another outline is traced or within the next 256 outline lookups. When
 the image's pixels change (`links.update` reading the linked file), the canvas draws the outline of the new pixels.
-These are VectorCraft's own rules. The image's Contents row stands for the image; `appearance.addFill` and
+These are MOGA Vector's own rules. The image's Contents row stands for the image; `appearance.addFill` and
 `appearance.addStroke` put a new item right below that row, so it paints under the image. SVG, PDF, EPS and the other
 vector exports write those items as paths, and `effect.expandAppearance` turns them into objects in a group with the
 image.
 Use Preview Bounds measures an image by its frame and the shapes its own fills and strokes paint.
 A Warp effect (`warp.arc` … `warp.twist`) on an image, or on a group that holds one, bends the image's pixels with its
 frame: after the last effect in the list, the image is cut into 10 × 10 cells of two triangles, each a clipped piece of
-the image under its own affine map. The cell count is VectorCraft's own. Effects after the Warp reshape only the frame,
+the image under its own affine map. The cell count is MOGA Vector's own. Effects after the Warp reshape only the frame,
 a second Warp bends the same pieces, and a Transform effect moves them. A placed gradient on a group that holds the
 image follows the group's bounds as the pieces draw them. The pieces keep the
 image's fill color when it colorizes a grayscale image, and so do the pieces an envelope cuts. Under any geometry
@@ -14144,12 +14144,12 @@ no names the whole library; swatches the document already has (same name and pai
 and not added again. `apply: "fill"|"stroke"` also applies the first one, in the same undo step (what clicking a
 swatch in the library panel does). The pattern libraries Geometric Patterns (`geometric-patterns`), Grit Textures
 (`grit-textures`: seamless black grain, grit, sand, speckle, stipple, scratch and fleck tiles) and Optical Effects
-(`optical-effects`: VectorCraft's own black wave, ring, warped-check, pinched-stripe, chevron and lens tiles),
+(`optical-effects`: MOGA Vector's own black wave, ring, warped-check, pinched-stripe, chevron and lens tiles),
 category `patterns`, hold pattern swatches drawn in code; adding one also adds its pattern, as pasting art painted with it does
 (the same pattern the document has is reused, and a name another pattern or swatch has gets a number).
 New art takes no pattern that the document in front lacks. After an `edit.undo` that removes the pattern, or a switch to
 a document without it, the fill or stroke for new art is the last one before it that the document can draw (no paint
-when there was none). VectorCraft looks back over up to 30 patterns, then takes the paint from before them. `edit.redo` of that step, or a switch back, restores the pattern unless another fill or stroke was
+when there was none). MOGA Vector looks back over up to 30 patterns, then takes the paint from before them. `edit.redo` of that step, or a switch back, restores the pattern unless another fill or stroke was
 chosen, or taken from a selected object, in the meantime. When the earlier paint is the default white fill or black
 stroke, it comes in the document's color mode ([New art](#new-art)). In a document changed from RGB to CMYK with
 `convert: false`, undoing a fill pattern gives CMYK white, and the stroke stays RGB black.
@@ -14185,7 +14185,7 @@ Perceptual and hue gradients keep their own mix. `.gpl` and CSS hold the colors
 the document shows and write a Lab spot color as its CMYK equivalent when `swatch.spotOptions` has
 `useLab: false`. Without `path`
 it returns `{data}`, or `{dataBase64}` for `.ase`, and `user: true` saves into the user library
-folder of the desktop app. VectorCraft lists `.vcswatches`, `.gpl` and `.ase` files there under User Defined (category
+folder of the desktop app. MOGA Vector lists `.vcswatches`, `.gpl` and `.ase` files there under User Defined (category
 `user`). CSS files are written to the folder and do not appear under User Defined. The reply's `count` is the number
 of swatches written. `.gpl` and `.ase` hold solid colors only, and CSS leaves freeform and contour gradients out. When CSS leaves
 out stops from gradients that need more than 16,384, the warning names the first 20 affected swatches and counts
@@ -14298,12 +14298,12 @@ Painted and Sketched (`painted-sketched`) holds Washed Blue, Bristle Ochre, Past
 Contour, Wet Ink and Fine Pen. Each is a solid fill (Charcoal Shade adds a 6 pt stroke, Ink Contour a 2 pt one and Wet Ink
 an 8 pt one) under one object effect that repaints fill and stroke together: `artistic.sponge`, `artistic.paintDaubs`, `artistic.roughPastels`,
 `sketch.charcoal`, `brushStrokes.inkOutlines`, `brushStrokes.sumiE` and `sketch.graphicPen`, in that order. The
-colors and effect settings are VectorCraft's own. These are raster effects, so the document's raster effects
+colors and effect settings are MOGA Vector's own. These are raster effects, so the document's raster effects
 resolution sets how fine they draw.
 
 Paper Cutouts (`paper-cutouts`) holds Coral Layers, Mint Layers, Midnight Layers, Sunflower Sheet,
 Rose Layers and Monochrome Stack. Each original style paints a solid paper face with two colored
-cut edges and a hard, unblurred cast shadow. The colors and shadow offsets are VectorCraft's own.
+cut edges and a hard, unblurred cast shadow. The colors and shadow offsets are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"graphicStyle.library","params":{"library":"hand-drawn"}}}
@@ -14329,7 +14329,7 @@ with the same extension and bytes as one there, loads as that User Defined libra
 library holds is unlinked from swatches and graphic styles and keeps its colors. A `.ai` or EPS style that paints a
 fill or stroke with one of the file's gradients by name loads with that gradient at the style's angle. The style stores
 only the gradient's name and angle, so the gradient is fitted to the bounds of each object the style is applied to; this
-placement is VectorCraft's own rule. A style that names a gradient the file doesn't define, or paints with a pattern, is
+placement is MOGA Vector's own rule. A style that names a gradient the file doesn't define, or paints with a pattern, is
 left out. A `.ai` or EPS whose style list names styles none of which can be read (for example when its art style section
 has an unbalanced `(`) is refused with an error that carries the file's import notes, and no library is listed; File ›
 Open still opens such a file with the default graphic styles and a note saying the listed ones couldn't be read.
@@ -14356,7 +14356,7 @@ what dragging a symbol out of the library panel onto the canvas does.
 `symbol.saveLibrary {path?, names?, name?, user?}` writes the document's symbols as a symbol library: a `.vectorcraft`
 document holding only them and what they use; without `path` it returns `{dataBase64}`, and `user: true` saves into
 the user library folder (category `user`, User Defined). `symbol.loadLibrary {path? | data? | dataBase64?, name?}`
-loads the symbols of any document VectorCraft opens as a library to add from (a `.ai` or EPS whose editing data holds
+loads the symbols of any document MOGA Vector opens as a library to add from (a `.ai` or EPS whose editing data holds
 symbols and no layers gives the symbols it defines, in the order of its symbol list); a file it can't read is an
 error.
 
@@ -14393,7 +14393,7 @@ path, does.
 `brush.saveLibrary {path?, names?, name?, user?}` writes the document's brushes as a brush library: a `.vectorcraft`
 document holding only them and what their art uses; without `path` it returns `{dataBase64}`, and `user: true`
 saves into the user library folder (category `user`, User Defined). `brush.loadLibrary {path? | data? |
-dataBase64?, name?}` loads the brushes of any document VectorCraft opens as a library to add from; a file it can't
+dataBase64?, name?}` loads the brushes of any document MOGA Vector opens as a library to add from; a file it can't
 read is an error.
 
 ## Library panels
@@ -14425,7 +14425,7 @@ way.
 import notes of the document they read as a library, those of what the import left out first. The list is empty when
 there are none, and for a swatch library or `.vcstyles` file. With `path`, the images an SVG links to and
 the external references of a DXF or DWG drawing are looked for from the file's folder, as `document.open` does. An
-image larger than 256 MB (VectorCraft's own limit) that an SVG links to is not read: a placeholder and a note take its
+image larger than 256 MB (MOGA Vector's own limit) that an SVG links to is not read: a placeholder and a note take its
 place. The status bar shows the notes as it does for an opened document when Other Library…, Locate Library… or Recolor
 Artwork's Other Library… loads the document. They are not shown again when a persistent panel reopens at startup.
 
@@ -14633,7 +14633,7 @@ same color (under its name, or under a numbered copy of it when something else h
 linked to it at 100% (`Ink 100%`, or the swatch's own name in the theme), so the document keeps one swatch for the ink.
 A tint links to the ink's swatch, which is added outside the group and listed in `inks` when neither the document
 nor the theme has it. `library.use` refuses a color theme. Except for the one to five colors and the two menu
-commands, these are VectorCraft's own rules. A version of VectorCraft without color themes opens a
+commands, these are MOGA Vector's own rules. A version of MOGA Vector without color themes opens a
 library that holds some and shows its other items; when it changes and saves that library, the file loses the themes.
 
 A text item keeps the characters of one type object with their formatting, their character and paragraph styles and the
@@ -14684,7 +14684,7 @@ Each is one undo step. Any other `place` is an error. In the panel these are Pla
 edits type) in the item's context menu. A drop on type the Type tool can edit puts the text
 into it at the character under the pointer, with `id` and `start`, and a drop elsewhere on the canvas places a copy. The canvas
 context menu of selected type has Add to Library, which runs `library.add {kind: "text"}`. The name, the point type
-made of selected characters, the threaded text and the default attributes are VectorCraft's own rules.
+made of selected characters, the threaded text and the default attributes are MOGA Vector's own rules.
 `library.editText {library?, item}` opens the item as `library.editGraphic` opens a graphic, with the same reply: as a
 document named after it, or the document it is open in already. `document.save` there without a path, format or option
 puts the text back with its character and paragraph attributes and styles; the item keeps its name, group and place, and
@@ -14703,10 +14703,10 @@ library keeps what it had, and the document can be saved to it again. When the w
 overwrite the library's file, the error names the copies that are kept: put the file back from the one of the file as
 it was before saving to the library again, or save the document to a file of its own. A library whose file was deleted is written again.
 When that write fails partway, there is no file as it was to put back, and the error names only the copy of the new content: remove the partial
-library file before saving to the library again, or save the document to a file of its own. Moving the item to another library, or deleting it or its library, in VectorCraft makes the
+library file before saving to the library again, or save the document to a file of its own. Moving the item to another library, or deleting it or its library, in MOGA Vector makes the
 document one that was never saved, as for a graphic. Copies placed before stay as they are. A double click on a text item in the panel,
 or Edit in its context menu, runs the command. Scripts and plug-ins can't run it. A version of
-VectorCraft without text items shows a library's other items, and the file loses the text items when that version saves it.
+MOGA Vector without text items shows a library's other items, and the file loses the text items when that version saves it.
 
 Items can be put in user-named groups, which the panel shows as collapsible sections after the ungrouped items (its
 search field filters every item by name; `library.get` lists them all to filter). `library.createGroup {library?,
@@ -14901,7 +14901,7 @@ describe: a region becomes a tint of the ink's swatch, and a gradient region get
 a region where one spot ink meets process inks is filled with a gradient of two equal stops, each with the tint and the
 process inks. PDF 1.3, PDF/X-1a, PDF/X-3 and EPS export and printing with a flattener preset also keep the spot inks of
 the image, on plates of their own, among them the spot plates of a placed DCS file that have a spot swatch of their
-ink's name. The rest is VectorCraft's own rule. Those files and jobs keep the spot inks when they
+ink's name. The rest is MOGA Vector's own rule. Those files and jobs keep the spot inks when they
 discard overprints too, and with `overprints: "simulate"` the colors are process inks. The colors are also process inks,
 with a warning, where a region holds two spot inks and there is no such image to draw it in, where an RGB document, or a
 PDF whose colors are converted to RGB, mixes a spot ink with other colors, where a spot ink takes part in a blend mode other than Normal, Multiply, Darken or Color Burn or in a
@@ -14963,7 +14963,7 @@ Flattener Preview counts a placed
 document in `outlinedText` or `outlinedStrokes`, and PDF 1.3, EPS and print output with these options write the
 outlines while the open document keeps its links. The options are described in
 [Transparency Flattener options](https://helpx.adobe.com/illustrator/desktop/manage-colors/apply-transparency-and-blending/transparency-flattener-options.html);
-that they also reach a linked file without transparency is VectorCraft's own rule.
+that they also reach a linked file without transparency is MOGA Vector's own rule.
 The image leaves out the part of such art that the clipping path of a clip group or clipping layer hides, so art under
 the hidden part of a cropped picture stays as it is. Transparent art that such a clipping path hides entirely is
 removed, unless that art or the path has a geometry effect that can't be applied in full (see below).
@@ -15134,7 +15134,7 @@ hidden one takes nothing when all the other art there is hidden too. Neither rul
 group or layer, or of one around it, paints its region. The symbol art in the opacity masks of a placed
 file counts too, and so do the art of the blends, envelopes and repeats there that hold symbols or geometry effects and
 the objects that effects such as Transform make in the masks, those that a later effect takes away again and the copies
-inside one path included. The mask of one object takes at most 262,144 of them, a limit of VectorCraft's own. The mask
+inside one path included. The mask of one object takes at most 262,144 of them, a limit of MOGA Vector's own. The mask
 of an object at 0% opacity does not count, unless that object is in a blend, envelope, repeat, compound path or compound
 shape, or in a group with effects or with a fill or stroke of its own (for the clipping path of a clip group, only an
 effect that changes shapes). Nor does the mask of an object that a clipping path around it hides by its bounding box, as for an
@@ -15347,7 +15347,7 @@ sampled over white using the document's color profiles. Release keeps the bounda
 The layout and the sample follow the plug-in effects the boundary draws: installing or removing a plug-in evaluates
 them again in every open document, with no undo step, and a saved document stays saved. Opening a file does the same.
 A Repeater draws at most 100,000 copies; the cells past that, in drawing order, are left out. A size within one part in a billion of a whole number of steps holds that many steps, so turning a Repeater does not change how many rings, stripes, tiles or spaced copies it counts. `object.repeater.make` rejects a boundary with no filled area, and a supplied
-`boundary: null` is invalid. These are VectorCraft's own rules and defaults.
+`boundary: null` is invalid. These are MOGA Vector's own rules and defaults.
 `object.repeater.options` sets the same options on the selected Repeaters (or `ids`) as one undo step and returns
 `{changed}`; duplicate IDs count once, and a call that changes nothing records no undo step. The panel edits only the displayed Repeater.
 Release is required to remove the whole boundary. Edits to compound boundaries must leave a path in place.
@@ -15403,7 +15403,7 @@ Release and Expand accept `ids` to target specific Repeats; without `ids`, they 
 Object › Repeat › Convert to Symbol Set (`object.repeater.toSymbolSet`, also a button and a menu row of the Repeater
 panel) replaces each selected Repeater, or each one in `ids`, by a symbol set that the symbolism tools can change: a group
 named Symbol Set with one symbol instance per copy of each shape, where Expand puts the copy. These rules are
-VectorCraft's own. Each shape becomes a new symbol of the document with the shape's name, or New Symbol for an unnamed
+MOGA Vector's own. Each shape becomes a new symbol of the document with the shape's name, or New Symbol for an unnamed
 shape, with a number after a name that a symbol has already (Tile 2); a shape that is a symbol instance keeps its symbol as it is, with any Repeat in it live, and one without bounds, such as an empty group, is left out. A
 Repeat in a shape, a Repeater included, becomes its copies in the symbol, a blend with a Repeat in a key becomes its steps,
 and an envelope with one in its content becomes the art it draws; these are no longer live. That envelope's placed
@@ -15440,7 +15440,7 @@ the center cell and its neighbor down and across, adds the same distance to `spa
 the pointer's move along the grid axis it moved further along (across in a tie), rounded to 0.01 pt, and each axis stops
 at its own shortest step. With Real-time Drawing on, pressing or releasing Shift updates the live preview while the
 pointer stays still. With Real-time Drawing off, the queued change applies when you release the button. These are
-VectorCraft's own rules.
+MOGA Vector's own rules.
 Scaling a Repeater scales its shapes, boundary, cells and spacing together, so its copies stretch and their count stays.
 With `repeaterExtent: true` on `object.transform`, `object.scale`, `object.setBounds`, `object.transformEach` or
 `object.transformAgain`, a stretch of a Repeater with Grid geometry and no template resizes only its boundary; with
@@ -15764,7 +15764,7 @@ With `pattern.options {moveTileWithArt: true}` (Move Tile with Art), a move of a
 mode moves the tile by the same offset: `object.move`, `object.nudge`, `object.transform` with a translation, and drags
 with the Selection tool. A move of only some of the art, a move of direct-selected anchors, a copy, a rotation and a
 scale leave the tile where it is. The option is off for a new pattern and works the same with `sizeTileToArt` on. These
-details are VectorCraft's own rules; the help page says only that the option moves the tile along with the art
+details are MOGA Vector's own rules; the help page says only that the option moves the tile along with the art
 (<https://helpx.adobe.com/illustrator/desktop/paint-and-fill/create-and-edit-patterns/edit-patterns.html>).
 `pattern.list` reports it as `moveTileWithArt`. A `pattern.options` call that changes nothing records no undo step.
 
@@ -15786,7 +15786,7 @@ pattern swatch runs it with that swatch's pattern; the swatch is outlined while 
 else in the list, or without Alt, the art becomes a new pattern swatch as before. The help page describes replacing a
 pattern by dragging its edited tile onto the old swatch with Alt or Option held, with the pattern updated in the file
 (<https://web.archive.org/web/20220911143322/https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf#page=226>,
-archived copy). Keeping the tile's size, moving it with the art, the options and the source art are VectorCraft's own
+archived copy). Keeping the tile's size, moving it with the art, the options and the source art are MOGA Vector's own
 rules. The help page describes a tile bounded by a rectangle that is the backmost object, with no fill and no stroke
 (<https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=204>, archived copy).
 
@@ -15801,7 +15801,7 @@ panel onto an empty part of the canvas runs it at the drop point; dropped on art
 help page describes changing a pattern by dragging its swatch onto the artboard, editing the tile there and Alt-dragging
 it back onto the swatch
 (<https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=208>, archived copy). The group,
-its rectangle, the centering and the default position are VectorCraft's own rules.
+its rectangle, the centering and the default position are MOGA Vector's own rules.
 
 `pattern.addFromDocument {sourceDocument, name?, swatch?}` (Add to Swatches) adds pattern `name` of the open document
 whose uid is `sourceDocument` to the active document, with its swatch and the resources its art uses, in one undo step,
@@ -15822,7 +15822,7 @@ from the Fill or Stroke box applies without the scale, rotation and offset of th
 the document's own swatches, a pattern or pattern swatch that has no scale, rotation or offset of its own takes those of
 the pattern it replaces on art or in the Fill and Stroke boxes. Alt-dropped on a pattern swatch, it gives that swatch the
 pattern without a scale, rotation or offset, as `swatch.edit` stores it. A drop does nothing when File › Revert replaced
-the document it came from during the drag. These are VectorCraft's own rules.
+the document it came from during the drag. These are MOGA Vector's own rules.
 
 ```json
 {"name":"run_command","arguments":{"command":"pattern.options","params":{"showSwatchBounds":true}}}
@@ -15949,7 +15949,7 @@ paint. The open lines that Outline leaves of a group take part as open paths: th
 straight line, as they do with a result of the panel's own Outline, and warn when one encloses no area. Trim, Merge and
 Crop remove their strokes, as they do for any object, which leaves shapes without paint. The result of a Shape Mode
 takes the name of the member whose shape the effect leaves. A Shaper group, with or without an effect, takes part as
-the faces and strokes it draws, without the original shapes it keeps. These are VectorCraft's own rules.
+the faces and strokes it draws, without the original shapes it keeps. These are MOGA Vector's own rules.
 
 `object.pathfinder.trap` puts its traps in one new group directly above the topmost selected object. Traps between
 shapes in the same clip group go inside that clip group, above the topmost selected art there, so its clipping path and
@@ -15994,7 +15994,7 @@ source shapes of a Shaper Group make no traps, also when they are selected thems
 selected object, the traps that would go above it go above the group around it. Traps that go inside another group stay
 there. A clipping path that a live Pathfinder effect of an object
 around it combines with other shapes is drawn, so the shapes in it do make traps, selected themselves or with the clip
-group they are in. These are VectorCraft's own rules.
+group they are in. These are MOGA Vector's own rules.
 
 ```json
 {"name":"run_command","arguments":{"command":"object.pathfinder.options","params":{"precision":0.1,"removeUnpainted":true}}}
@@ -16018,7 +16018,7 @@ with one gradient at one place make none either, because the trap would have the
 gradient whose start ray runs along the edge is read on that ray. Objects without a fill or filled with
 Registration, with a gradient that has a Registration stop or only transparent stops, or with a freeform or contour
 gradient make no traps, but the filled ones still hide the art below them. A gradient that has faded out at an edge
-makes none there. These are VectorCraft's own rules.
+makes none there. These are MOGA Vector's own rules.
 
 `pathfinder.trim`, `pathfinder.merge` and `pathfinder.crop` draw the shapes of a group's or layer's members without
 their strokes, as the panel's operations leave them, and Merge joins the shapes that then have the same fills, opacity
@@ -16083,7 +16083,7 @@ Type in the group, and in a compound shape, takes part with its inline graphics 
 Intersect, Exclude, Subtract and Minus Back take the letters and the graphics as one shape in the style of the type (in
 the style of the front graphic when the type has no letters), and the other operations take the art of each graphic as
 shapes with their own fills and strokes. The graphics count toward the 262,144 objects that the symbol instances in the
-group can hold together. In a clipping path type is its letters alone. These are VectorCraft's own rules.
+group can hold together. In a clipping path type is its letters alone. These are MOGA Vector's own rules.
 A clip group is the exception: its own Pathfinder effect does not run. How a clip group or clipping layer inside it takes
 part depends on the operation. Add, Intersect, Exclude, Subtract, Minus Back and Trap take the art it clips whole, with the
 clipping path as a shape below it. Divide, Trim, Merge, Crop, Outline, Hard Mix and Soft Mix take only what the clipping
@@ -16268,7 +16268,7 @@ and `append` adds rows. For a copy to focal rows, type whose own stack has a fil
 on its focal fill row and keeps its characters' fill, and the same holds for a stroke row. Without `append`, a graph
 label takes the paints on its characters, which the graph keeps for its kind of label, and leaves its own rows as
 they are; `append` adds rows and leaves its characters as they were. Outside the type to type copy above, type with rows
-of its own, as `source`, gives those rows, with its characters' painted fill or stroke for a kind it has no row of. Which row a copy writes is VectorCraft's own rule.
+of its own, as `source`, gives those rows, with its characters' painted fill or stroke for a kind it has no row of. Which row a copy writes is MOGA Vector's own rule.
 `paint.sampleColor {color}` puts a sampled color into the active proxy, the fill or the stroke
 ([copying a sampled color](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/apply-graphic-styles/copy-appearance-attributes-between-objects.html)
 goes to whichever of the two is active), and into the active Appearance row of that kind when there is one, so type
@@ -16334,7 +16334,7 @@ and `layerRows`, the rows highlighted in the panel.
   The eye cell shows the row's own visibility. The cell of a row that is hidden itself is blank, and a click on it
   shows the row again; inside a hidden layer or group the row's art stays hidden until that one is shown too. A row
   that only a layer or group around it hides keeps its eye. While the rows have the keys,
-  Cmd/Ctrl+Shift+2 locks or unlocks rows, VectorCraft's own shortcut, which is not in Edit › Keyboard Shortcuts (a command
+  Cmd/Ctrl+Shift+2 locks or unlocks rows, MOGA Vector's own shortcut, which is not in Edit › Keyboard Shortcuts (a command
   given that shortcut there runs instead, and the rows then have no lock key): every highlighted row the panel
   lists takes the new state of the row with the focus ring, in one undo step. When that row is not highlighted
   (Ctrl/Cmd with an arrow key moves the ring alone), it changes alone. Only a row's own lock changes: a row inside a
@@ -16455,7 +16455,7 @@ and `layerRows`, the rows highlighted in the panel.
   layer at a time until the top-level layer is left, as the
   [help page](https://helpx.adobe.com/illustrator/desktop/manage-objects/select-objects/isolate-objects.html)
   describes for Exit Isolation Mode; the Layers panel menu item, the isolation bar's back arrow, the Control bar
-  button, the canvas context menu and a double-click outside the art run it this way. As VectorCraft's own rules, a
+  button, the canvas context menu and a double-click outside the art run it this way. As MOGA Vector's own rules, a
   step up records no undo step, a hidden or locked parent layer is not isolated (the call leaves isolation mode), and
   `all: true` (Esc, the top-level layer's crumb on the isolation bar) leaves isolation mode from a sublayer at any
   depth; `all` must be true or false. While a symbol is edited, a group isolated in its art still goes back to the
@@ -16573,11 +16573,11 @@ a shadow or outer glow has one, each fill and stroke becomes an object or an ima
 art behind the object as on the canvas, where the pixels that a blur, feather or Rasterize effect makes of a fill or
 stroke have its blend mode. PDF export does the same. When one image has to hold effects with a blend mode, as for a
 fill with both a Multiply Drop Shadow and a Gaussian Blur, the image does not blend with the art behind it, and the
-result says so in `warning` and the export in its `warnings` list (VectorCraft's own rule). `file.print` and EMF, WMF and PICT export give it
+result says so in `warning` and the export in its `warnings` list (MOGA Vector's own rule). `file.print` and EMF, WMF and PICT export give it
 too, and each output gives it only for images it writes: not for a symbol or pattern that nothing uses, nor for art on
 artboards it leaves out. Where letters that run opposite ways overlap, the outlines of type give each run of its own
 fills or strokes a path of its own. When these paths pass 2,000,000 path elements, its fills and strokes share the
-outline that strokes follow, and the area where the letters overlap can fill differently (also VectorCraft's own rule).
+outline that strokes follow, and the area where the letters overlap can fill differently (also MOGA Vector's own rule).
 When a Transform effect moves the image
 of a fill's or stroke's Rasterize effect, Expand Appearance also makes one image of a path that has several fills and
 strokes, or a shadow or glow beside that image. When the copies of a live object carry raster effects, listed before the
@@ -16595,17 +16595,17 @@ that paints nothing, as after Make Clipping Mask, loses its raster effects, whic
 that is the clipping path itself keeps its effects; a path in a group or compound path that clips has its own geometry
 effects baked into the region. Effects on a compound path member's fills and strokes are dropped because they do not
 shape the region. A Pathfinder effect on the group or layer that is the clipping path, or on a group inside it, is baked into the region too, as the shapes the operation leaves (images, symbol instances and the painted frames of area type and type on a path take no part in it, and type takes part by its glyphs alone unless a geometry effect is on the type, on a group that holds it inside the one with the Pathfinder effect, on the clip group, or on a group around the clip group);
-Crop Marks, Vector Halftone, 3D effects and Trap leave the region as it is (VectorCraft's own rule). Expanding a clipping path on its own leaves the art it clips as it is. A symbol instance whose topmost
+Crop Marks, Vector Halftone, 3D effects and Trap leave the region as it is (MOGA Vector's own rule). Expanding a clipping path on its own leaves the art it clips as it is. A symbol instance whose topmost
 fill or topmost stroke is visible, has an opacity above 0 and has a geometry or raster effect becomes a group of its art: that fill's effects reshape the filled shapes of the
 art and that stroke's effects reshape its stroked shapes, which keep their colors, as the canvas draws them
-(VectorCraft's own rule); the instance's other fills and strokes are dropped. A raster effect on that fill or stroke
+(MOGA Vector's own rule); the instance's other fills and strokes are dropped. A raster effect on that fill or stroke
 draws on the filled or stroked shapes of the art, and expanding makes it an image as for other objects: a shadow or
 glow image goes under the art, and a blur, feather or inner glow replaces the instance with the image. A symbol
 instance in the art whose topmost fill or stroke has a geometry or raster effect, its own or one the outer instance
-passes on, becomes its art and image the same way, and so do the instances in that art (VectorCraft's own rule).
+passes on, becomes its art and image the same way, and so do the instances in that art (MOGA Vector's own rule).
 Before, an instance whose fill or stroke had only a shadow or glow stayed an instance over the image, and a raster
 effect on an instance in the art stayed live.
-One Expand Appearance makes at most 1,024 images of raster effects, holding 256 megapixels in all (VectorCraft's own
+One Expand Appearance makes at most 1,024 images of raster effects, holding 256 megapixels in all (MOGA Vector's own
 limits). In a CMYK document, the opacity mask of a see-through image counts as an image too. An object or symbol instance whose image would go past them stays as it is, with its effects and the objects
 in it. When some objects expand, the result includes a `warning` and `rasterLeft`, the number of objects left
 because of the raster limit. If stroke complexity also leaves objects unexpanded, the result includes both
@@ -16651,14 +16651,14 @@ keeps the source object. It warns if other objects expand and fails with
 no stroke was too complex to outline.
 Expand and legacy `.ai` export also report this reason when their appearance expansion step skips an object.
 Expand Appearance also keeps an object as it is, with its effects, when a geometry effect on it or in it can't be
-applied in full: the result passes VectorCraft's own limits (2 million anchors or 8 million lines drawn, fewer for
+applied in full: the result passes MOGA Vector's own limits (2 million anchors or 8 million lines drawn, fewer for
 Pathfinder, Trap, Dashes and Simplify), a path is too complex for Offset Path, a Transform effect can't make all the
 copies it asks for, a live-effect plug-in fails, is missing or is turned off,
 or a linked opacity mask can't take the effect. Effects that space their points
 further apart to stay within the limits, such as Roughen and Zig Zag, count as applied in full. A group with such an
 effect of its own stays whole. An object also stays as it is, for the same reported reason, when it has a blend or a repeat, or
 shows a symbol's or placed document's art, and the document has too few IDs left for the objects of its expanded art, or
-when expanding the art of a symbol or placed document that it shows would make more objects than are left of the number that all the objects of one command share (VectorCraft's own rule). If
+when expanding the art of a symbol or placed document that it shows would make more objects than are left of the number that all the objects of one command share (MOGA Vector's own rule). If
 other objects expand, the
 result includes "Expand Appearance left some objects as they were because a geometry effect could not be applied in
 full". If nothing expands and no other reason above applies except the raster limit, the command fails with
@@ -16684,7 +16684,7 @@ no step changes the art, Expand returns the Expand Appearance error:
 The fills and strokes of a group or layer can paint other shapes once Object expands a symbol instance, placed document
 or live object in it. Expand then makes paths of them among the members first. When it can't, because the group is not
 selected or its effects reshape its members, those objects stay live: `leftLive` lists their IDs and `warning` gives the
-reason, which is the error when nothing else changes (VectorCraft's own rule).
+reason, which is the error when nothing else changes (MOGA Vector's own rule).
 The commands that replace chosen objects do the same for each group or layer around one, selected or not:
 `symbol.breakLink`, `links.embed` for placed documents, `object.blend.expand`, `object.repeat.expand`,
 `object.envelope.expand` and Expand for envelopes whose group has other shapes than the envelope (the outlines of strokes, or
@@ -16950,12 +16950,12 @@ slender (2.4 weights across at its barbs), its sides bend in halfway back, and i
 Custom arrowheads come from the arrowheads file, `Arrowheads.vectorcraft` next to the preferences (none on the web or
 in runs with `VECTORCRAFT_NO_PREFS`). `stroke.arrowheads.edit` (Stroke panel menu › Edit Arrowheads…) opens it, and
 first creates it with one example head when it is missing. Each symbol in the file is one head, named after the
-symbol and listed after the built-in heads in both arrowhead menus. These rules are VectorCraft's own: a head points
+symbol and listed after the built-in heads in both arrowhead menus. These rules are MOGA Vector's own: a head points
 right, the symbol's registration point is its tip, and the art's height is drawn as wide as the built-in heads (four
 head weights). The visible fills and the outlined visible strokes of its paths, compound paths and groups, and its
 gradient meshes, make the head, with geometry effects applied and clip groups clipped, and the line stops halfway along its length. A head is
 one solid shape in the stroke's paint: art at 0 % opacity is left out, and other opacities, blend modes and opacity
-masks do not change the shape. The file is read when the app starts and again from disk each time VectorCraft saves it;
+masks do not change the shape. The file is read when the app starts and again from disk each time MOGA Vector saves it;
 `stroke.arrowheads.reload` reads it again. A file larger than 64 MB, or whose document or images unpack to more than 64 MB, is
 not read, at most 256 symbols are read, and a symbol that paints nothing, reaches more than 64 head weights from its
 tip, has more than 65,536 anchors in its art or in the shapes it paints, has shapes that cannot be combined into one,
@@ -17157,7 +17157,7 @@ the defaults before that; Cancel and an OK that fails leave the kept choices as 
 launches. Choosing Object → Expand… in the in-window menu bar with Alt (Option on macOS) held sends `immediate: true`, which expands the selection
 at once with those choices, or the defaults before any OK, in one undo step, as OK in the dialog would
 ([the help page](https://helpx.adobe.com/illustrator/desktop/manage-objects/arrange-objects/expand-objects.html)
-describes this shortcut for a gradient; VectorCraft applies it to whatever the choices expand). When the selection has
+describes this shortcut for a gradient; MOGA Vector applies it to whatever the choices expand). When the selection has
 something for one of Object, Fill and Stroke but none of the kept choices turns that option on, `immediate: true` opens
 the dialog on them instead and changes nothing. Both refuse, as the dimmed menu item does, a selection with appearance
 attributes, a selection with nothing for any of Object, Fill and Stroke (`Expand: nothing to expand`), and an object
@@ -17234,7 +17234,7 @@ and `ui.attributesPanelOptions {count}` sets the number without it, a whole numb
 count hides the older URLs without removing them from `recentUrls`. The count is kept with the UI state; a count out of
 range is an error and changes nothing. The help page
 [Create image maps for web graphics](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/create-image-maps-for-web-graphics.html)
-describes the same 1 to 30 range; the default of 10 is VectorCraft's own value.
+describes the same 1 to 30 range; the default of 10 is MOGA Vector's own value.
 
 An object's tags are name and value pairs that scripts keep on it (`PageItem.tags`). `object.tags {id}` lists them in
 order → `{tags: [{tag, name, value}]}`, where `tag` tells each one apart from the object's other tags.
@@ -17277,11 +17277,11 @@ An instance whose stroke needs this correction is written as its own art so SVG 
 
 After an SVG or SVGZ file opens with a warning about something the document left out or changed (an image, a color, a
 linked file that wasn't found, a script, a filter, editing or variable data…), a save or export to its own path needs
-`acknowledgeLoss: true`, and the desktop app asks first. The same holds for a VectorCraft document that opens without the
+`acknowledgeLoss: true`, and the desktop app asks first. The same holds for a MOGA Vector document that opens without the
 settings of a Mockup, the distortion of an image or matched points of a blend, and for an `.ai` or EPS file whose brushes
 are left out of the Brushes panel or come in without some of their settings, or that
 holds a copy of a placed file and opens with only a link to that file, as for a DCS file or an EPS file that can't be
-read. A warning that a text came in as several objects needs no `acknowledgeLoss`. These are VectorCraft's own rules. For every format, `document.save`, `file.saveAs` and `file.saveCopy`
+read. A warning that a text came in as several objects needs no `acknowledgeLoss`. These are MOGA Vector's own rules. For every format, `document.save`, `file.saveAs` and `file.saveCopy`
 stop needing it once they have replaced the file, and `file.revert` decides it again from what it reads. After Save As,
 the file the document was opened from and the file a revert reads each need it, until a save has replaced that one. A
 document keeps 100 such files besides the first. With more, every other file that is there needs it until a save replaces it.
@@ -17329,7 +17329,7 @@ it. The native format keeps the events and the files.
 Effect › SVG Filters lists the default SVG filters and then the document's other filters below Apply SVG Filter… and
 Import SVG Filter…; choosing one applies it to the selection
 ([apply SVG filter effects](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/apply-filter-effects/apply-svg-filter-effects.html)).
-The 14 defaults are VectorCraft's own set, written with [SVG 1.1 filter primitives](https://www.w3.org/TR/SVG11/filters.html):
+The 14 defaults are MOGA Vector's own set, written with [SVG 1.1 filter primitives](https://www.w3.org/TR/SVG11/filters.html):
 Soft Blur, Heavy Blur, Soft Shadow, Hard Shadow, Glow, Bevel, Emboss, Thicken, Thin, Rough Edges, Grain, Grayscale,
 Invert and Hue Shift. Every document lists them, and a document holds none of them until one is applied or edited
 there. `svgFilter.apply` with a default's name copies the default into the document in the same undo step (refused
@@ -17413,7 +17413,7 @@ filter is drawn and written rebuilt from its filter elements and their filter at
 text, descriptions or other attributes. An image in a filter is drawn only when its bytes are a PNG, JPEG, GIF or WebP
 within the pixel limit. A filter region in user space given in percentages is measured against the object's box (x
 and y from its top-left corner), and one in em or ex or left out takes the default region of that box (10% beyond
-each side); these are VectorCraft's own rules. SVG export measures that box with the art that brushed strokes draw
+each side); these are MOGA Vector's own rules. SVG export measures that box with the art that brushed strokes draw
 in place of their weights, and with the shadows, glows, blurs and other raster effects of the object's fills, strokes
 and members. Scale Strokes & Effects scales
 `scale`. SVG export writes the filter as a `<filter>` element when it is the object's last visible effect
@@ -17521,7 +17521,7 @@ Selection press on two anchors on top of each other takes the selected one. The 
 `path.split` make keep the source path's fill and stroke settings (weight, paint, caps, joins, dashes, width profile,
 effects), but every stroke's alignment becomes Center in the same undo step, so an Inside or Outside stroke is centered
 on the cut paths ([the help page](https://helpx.adobe.com/illustrator/desktop/draw-shapes-and-paths/modify-paths/split-paths.html)).
-VectorCraft's own rules: every stroke row is reset, hidden ones included; a path of several subpaths has one appearance,
+MOGA Vector's own rules: every stroke row is reset, hidden ones included; a path of several subpaths has one appearance,
 so a cut in one subpath centers the strokes of its other subpaths too, closed ones included; a cut member of a compound
 path centers the compound path's strokes; strokes already centered are left as they are. The Pen with Alt
 held over a selected path's handle, anchor or segment works as the Anchor Point tool, except that an Alt-drag on a
@@ -17672,7 +17672,7 @@ blend, with or without Align to Path, stays one key when a command cuts it into 
 the key, or a group in its place when they look different (the fill and the dashes from Expand Dashes into Paths, or the
 run that takes its own paint with `splitStroke` in `shapeBuilder.merge`), so the blend places no more keys and makes no
 steps between the pieces. `object.mesh.addLine` takes its point in stored coordinates, and it and
-`object.mesh.deletePoint` leave the rest of the mesh or outline where it is drawn. These are VectorCraft's own rules.
+`object.mesh.deletePoint` leave the rest of the mesh or outline where it is drawn. These are MOGA Vector's own rules.
 
 `object.transform`, `object.move`, `object.nudge`, `object.setBounds`, `object.scale`, `object.rotate`,
 `object.reflect`, `object.shear` and `object.distort` take `drawn` too, for whole objects. With it the matrix, the
@@ -17682,7 +17682,7 @@ coordinates. An object listed twice in the `ids` of `object.transform`, `object.
 once; with `copy`, `object.transform` copies it once for each time it is listed. An object listed with a group, compound
 path or other object that holds it changes, or is copied, only with that object. `object.puppetWarp` with `rest: true`
 warps both once too, but keeps both ids with its pins, and `object.puppetWarp.pins` needs both to read them. These are
-VectorCraft's own rules.
+MOGA Vector's own rules.
 The bounds of a whole blend, and of a group that holds one, are those of its drawn keys with and without
 `drawn`. A key moved off the line the spine ends with lands where it is sent, and the blend then aligns it to the
 spine again, which follows its keys. For a recorded matrix, `object.transformAgain` reuses the recorded `drawn`
@@ -17693,7 +17693,7 @@ bounding box and its handles, the fields of Transform, Properties and the Contro
 line up all go by the art where the canvas shows it. The tools, the panels, the transform dialogs and the arrow keys
 send `drawn` when a blend draws a selected object away from where it is stored. The `selectionBounds` of
 `inspect_document` and Transform Each take a key, or an object inside one, at its stored place.
-These are VectorCraft's own rules.
+These are MOGA Vector's own rules.
 
 `path.convertAnchor`, `path.reshapeSegment`, `path.setHandle`, `path.moveAnchor`, `path.insertAnchor` and
 `path.removeAnchor` also take the `id` of type on a path outside perspective and edit its path in document space, so
@@ -17746,7 +17746,7 @@ retracted at an end of an open path. A handle placed on its anchor gives no dire
 request that leaves the anchor as it is records no undo step, and `link: true` with `independent: true` is refused
 ("`link` and `independent` cannot both be true"), as is an x or y of 1e9 pt or more in size with `link: true`
 ("x and y must be finite"). `object.blend.spine.moveAnchor` takes `link` with `handle` in the
-same way for a blend's spine point; without `handle` it is refused. These rules are VectorCraft's own.
+same way for a blend's spine point; without `handle` it is refused. These rules are MOGA Vector's own.
 `path.setHandle` with `proportional: true` scales both of the anchor's handles by one factor, each along its own line
 (#13281): the factor that takes the chosen handle to the point of its line nearest (x, y). If left out, `which` is the
 outgoing handle. Handles 40 and 60 pt long, the first one moved to 50, become 50 and 75.
@@ -17758,7 +17758,7 @@ handle stays retracted, and at an open end both handles scale too. A chosen hand
 ("`which` must be one of in, out"), or with an x or y of 1e9 pt or more in size ("x and y must be finite"). A request that leaves both
 handles as they are records no undo step. `text.setPathHandle` takes `proportional` in the same way for type on a path,
 measured on the page, and `object.blend.spine.moveAnchor` with `handle` for a blend's spine point; without `handle` it
-is refused. These rules are VectorCraft's own.
+is refused. These rules are MOGA Vector's own.
 `path.moveHandles {handles: [{id, subpath?, anchor, which}], dx, dy, independent?}` moves several direction handles,
 on one path or several, by the same offset as one undo step. An anchor with one handle listed places it as
 `path.setHandle` does, so a smooth anchor turns its other handle in line at its own length; an anchor with both handles
@@ -17775,7 +17775,7 @@ once the pointer has moved 3 pixels, so a Shift-click leaves it where it is. Dra
 moves all of them by the offset of the dragged one (`path.moveHandles`), which snaps as a single handle's drag does,
 and Alt sends `independent`; the handles stay picked after the drag. Shared Points also sends `shared: true`: listed
 anchors at one place whose two handles were at the same places too stay alike, also when one is smooth and another a
-corner. These rules are VectorCraft's own.
+corner. These rules are MOGA Vector's own.
 `path.insertAnchor` keeps the direct-selected anchors and selected segments of the path on the same points: those
 after the new anchor on its subpath are numbered one higher, and a selected segment that the new anchor splits stays
 selected as its two halves, with the new anchor as an end of both that moves with them. Undo restores the path and
@@ -17796,7 +17796,7 @@ anchor there unless one lies within `tol` (3 by default), and moves that point b
 [Adjust path segments](https://helpx.adobe.com/illustrator/desktop/draw-shapes-and-paths/modify-paths/adjust-path-segments.html)
 has the Reshape tool stretch part of a path from the dragged point without losing the path's general form, with every
 highlighted focal point pulling the path. Which anchors stay, how far the stretch reaches and the share of the drag each
-point takes are VectorCraft's own rule. When `focal` is given (an empty list included), the grabbed point and the
+point takes are MOGA Vector's own rule. When `focal` is given (an empty list included), the grabbed point and the
 anchors that `focal` lists as `[subpath, anchor]` pairs are focal points and move by the whole drag; a pair that names no anchor of the path is refused ("`focal` names [0, 7], which is
 not an anchor of the path"). Anchors that are not direct-selected stay in place (on a path selected whole, or not
 selected, every anchor is selected), and so do the two ends of an open path unless they are focal points. A selected
@@ -17818,7 +17818,7 @@ bounding box follow with the smooth falloff. The Reshape tool always sends `foca
 
 With the Reshape tool, a click on an anchor of a selected path makes it the focal point, and a click on a segment adds
 an anchor there (one undo step) that becomes the focal point. Shift-click adds an anchor or a point on a segment to the
-focal points. The rest of the tool's behavior is VectorCraft's own rule: Shift-click on a focal point removes it, and
+focal points. The rest of the tool's behavior is MOGA Vector's own rule: Shift-click on a focal point removes it, and
 the focal points belong to one path, so a click on another selected path starts again there. Each focal point shows a
 filled anchor square in a larger hollow one. A drag from a focal point moves all of them; a drag from another point
 moves that point alone as the focal point, with or without Shift (Shift keeps the drag's angle). After a drag the
@@ -17858,7 +17858,7 @@ other selected art that it crosses. When the line splits nothing, the command ch
 document and the selection do not change and no undo step is recorded. An explicit null option is rejected; omit it to keep its default. A point given as `[x, y]`
 has no pen values. The pressure and tilt ranges are those of
 [Pointer Events](https://www.w3.org/TR/pointerevents3/); the rotation, wheel, size and size variation ranges are
-VectorCraft's own values.
+MOGA Vector's own values.
 
 `path.eraseRegion` (the Eraser) takes a variation mode for each of its tip's values, as the variation menus of
 Eraser Tool Options set them ([Erase paths using the Eraser
@@ -17872,7 +17872,7 @@ Bearing and Rotation go from less at −180° to more at 180° of the way the pe
 goes from less at 0 to more at 1 of an airbrush pen's finger wheel. The tip at each point of the drag takes what the
 pen read there (the points' pressure, tilt, rotation and wheel, as `path.freehand` takes them); a drag without that
 reading, such as a mouse drag, erases at the value itself. One Random value per drag, which way Tilt, Bearing,
-Rotation and Stylus Wheel run, and the value itself without a reading are VectorCraft's own rules.
+Rotation and Stylus Wheel run, and the value itself without a reading are MOGA Vector's own rules.
 The command refuses another mode, and a variation below 0 or past its range, and erases nothing. In the desktop app
 the Eraser's tip outline at the pointer takes the angle, roundness and size the pen gives while it erases, and the
 outline of the area a drag covers takes, at each step, the tip the pen's readings give halfway along it. A Random
@@ -17887,7 +17887,7 @@ cut erases it with the rest. The budget is 65,536 points checked along each smoo
 compared with the drag's steps, up to 1,023 steps. The straight-step fit gets a fresh budget if the curved fit fails.
 A path that needs more points checked is rejected. Artwork thinner than the fidelity next to the cut's edge can come
 out differently. Otherwise, or left out, the cut runs along the points as given. The Eraser requests one screen pixel
-as its fit tolerance. These are VectorCraft's own rules. `fidelity` with `rect` is an error unless it is null.
+as its fit tolerance. These are MOGA Vector's own rules. `fidelity` with `rect` is an error unless it is null.
 A narrow tip dragged along its long axis still cuts filled art and open paths.
 `tool.setOption {tool: "eraser"}` takes the same tip keys except `fidelity`, with `sizeVariation` from 0 to 1000.
 
@@ -17900,7 +17900,7 @@ reads the pen as `path.eraseRegion` does, and the tip changes evenly from each p
 a value on Bearing or Rotation jumps from one end of its range to the other where the pen passes 180°. Between two points a bearing or a rotation turns the shorter way round, and
 counter-clockwise when that is exactly half a turn. The roundness stays within 0 to 100%, and the size is at least 0.1 pt. A point without a wheel counts as 0.5, the value
 itself, and a stroke without the reading a mode follows, such as a mouse drag, paints at the value itself. Random draws
-one value for the stroke from its points, so the same points paint the same shape. These are VectorCraft's own rules.
+one value for the stroke from its points, so the same points paint the same shape. These are MOGA Vector's own rules.
 With a mode that follows the pen, a stroke whose points all lie at one place paints one dab with its first point's
 readings, as a single point does.
 The command refuses another mode with an error that names its key, and a variation outside its range, and the document
@@ -17922,7 +17922,7 @@ point (a mouse, or a pen whose driver sends no pressure), the status bar says th
 stroke did not follow the pen's pressure. For Windows it says to install the tablet maker's driver or to turn on
 Windows Ink in the tablet settings: the app reads the pen through Windows Ink, or, except in the Windows 7 build,
 through the driver's Wintab interface when Windows Ink is off. The next such stroke that reads pressure clears the message. In Tool Options and Brush Options, a value on a mode other than Fixed with a Variation
-of 0 shows "At a Variation of 0, the value does not change." under its Variation field. These are VectorCraft's own rules.
+of 0 shows "At a Variation of 0, the value does not change." under its Variation field. These are MOGA Vector's own rules.
 
 With the Paintbrush and a Bristle brush, the number keys (`press_key {key: "3"}`, without modifiers) set the brush's
 paint opacity: 1 to 9 set 10% to 90%, and 0 sets 100% ([painting keys](https://web.archive.org/web/20220911143322/https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf#page=498)).
@@ -17930,7 +17930,7 @@ The key runs `brush.options {name, params: {opacity}}` on the brush the tool pai
 the brush update too. That is one undo step, and none when the brush already has that opacity. While a stroke
 is being painted, no number key sets the opacity. While the perspective grid shows, 1 to 4 pick its planes, also during
 a stroke, and the other number keys do nothing. In Presentation Mode the number keys do nothing, also with the grid
-shown. The page does not cover those cases, so these are VectorCraft's own rules. With a modifier, a
+shown. The page does not cover those cases, so these are MOGA Vector's own rules. With a modifier, a
 number key keeps its shortcut, such as Cmd+3 (Hide Selection), also while the perspective grid shows. While the
 tool is busy with a gesture of its own (a stroke or a move being dragged, or a tool waiting for its next click),
 headless `press_key` gives a number key to the tool whatever modifiers are held, so with the grid shown Cmd+3 picks
@@ -17976,11 +17976,11 @@ with `` `in` must be [x, y] ``, naming the key.
 `roundness` outside 1% to 100% with `` `roundness` must be from 1 to 100% ``. `path.split` refuses a `t` outside 0 to 1
 with `` `t` must be from 0 to 1 ``, with `segment` or with `anchor`. The document does not change and no undo step is
 recorded. Left out, `angle` is 0°, `roundness` is 100% and `t` is 0.5; explicit null is rejected. The Eraser's ranges are
-VectorCraft's own values.
+MOGA Vector's own values.
 
 `path.eraseSegments` (the Path Eraser) refuses a `width` outside 0.001 to 1000 pt with
 `` `width` must be from 0.001 to 1000 ``. The document and the selection do not change and no undo step is recorded.
-Left out, `width` is 8 pt; explicit null is rejected. The range is VectorCraft's own value.
+Left out, `width` is 8 pt; explicit null is rejected. The range is MOGA Vector's own value.
 
 `path.smoothRegion` (the Smooth tool) refuses a `radius` outside 0.001 to 1000 pt with
 `` `radius` must be from 0.001 to 1000 `` and a `fidelity` outside 0.000078125 to about 3195 pt (the Smooth tool's
@@ -17988,7 +17988,7 @@ Left out, `width` is 8 pt; explicit null is rejected. The range is VectorCraft's
 `path.joinScrub` (the Join tool) refuses a `tolerance` outside 0.001 to 1000 pt with
 `` `tolerance` must be from 0.001 to 1000 ``. The document and the selection do not change and no undo step is
 recorded. Left out or null, `radius` is 12 pt, `fidelity` is 2.5 pt and `tolerance` is 12 pt. The tools send these in screen
-pixels divided by the zoom, kept within the ranges. The `radius` and `tolerance` ranges are VectorCraft's own values.
+pixels divided by the zoom, kept within the ranges. The `radius` and `tolerance` ranges are MOGA Vector's own values.
 
 These commands refuse a string, a number or another value that is not true or false with
 `` `closed` must be true or false ``, naming the key; the document does not change and no undo step is recorded:
@@ -18065,17 +18065,17 @@ Magic Wand, Lasso or any other tool leaves the remembered one as it was. Before 
 tool; with the remembered tool already active it keeps it, so running it again does not cycle. It returns `{tool}` and
 adds no undo step. On macOS it has no default shortcut, because the system uses Command+` to switch between an app's
 windows; Edit › Keyboard Shortcuts can assign one. The Selection tool as the first choice and the macOS default are
-VectorCraft's own rules. The headless backend and `vectorcraft-cli run` run it too.
+MOGA Vector's own rules. The headless backend and `vectorcraft-cli run` run it too.
 
-The Shared Points Tool (`sharedPoints`, VectorCraft's own, in the Direct Selection group) works as Direct Selection does
-and also picks what other shapes share. Its default shortcut is Shift+A, VectorCraft's own choice. A shortcut set that
+The Shared Points Tool (`sharedPoints`, MOGA Vector's own, in the Direct Selection group) works as Direct Selection does
+and also picks what other shapes share. Its default shortcut is Shift+A, MOGA Vector's own choice. A shortcut set that
 gives Shift+A to another command keeps it there, and the tool then has no shortcut unless the set gives it one.
 Choosing Keep Both in Keyboard Shortcuts leaves Shift+A with the tool too.
 A press on an anchor or a segment picks the anchors at the same place, or the segments with the same ends and handles, on other visible, unlocked paths too (in isolation mode, those in the isolated
 object), and a drag moves or bends them together in one undo step. Guides, connector lines, the source shapes of a repeat
 and the content of an envelope that is not being edited do not take part. Points count as shared within 0.002 pt, and an edge
 also when its handles differ a little (`follow` of `path.setHandle`); both are
-VectorCraft's own values. The pointer over an edge marks the edge that a press there acts on in every shape that has it, and selected
+MOGA Vector's own values. The pointer over an edge marks the edge that a press there acts on in every shape that has it, and selected
 edges show a thicker line in every shape; View › Hide Edges hides both. A shared edge that is straight in one of the shapes moves instead of bending. `mods.shift` at a click adds or removes the shared points together, and during a drag constrains it.
 A press on a point or an edge that a shape selected whole shares with one that isn't picks the point or the edge. A
 press on a fill, on type or on an image picks nothing. A drag from there moves the selected points, edges and shapes, wherever it
@@ -18202,7 +18202,7 @@ opacity masks, isolated blending and knockout of their paths, it has none of the
 a visible fill, no visible stroke and no effect, so thin that no circle `sliverWidth` across fits inside their fill
 (Unpainted Objects covers shapes with no paint). A compound path is measured as one fill, so a compound path with one
 sliver member and one real shape stays. `sliverWidth` is a distance from 0.001 to 3 pt; it defaults to 0.03 mm,
-VectorCraft's own value, and `hairlineSlivers` is off by default. In the desktop app the Clean Up dialog has a Hairline
+MOGA Vector's own value, and `hairlineSlivers` is off by default. In the desktop app the Clean Up dialog has a Hairline
 Slivers checkbox and a Sliver Width field, shown in the stroke unit, or in points when that unit's field would round
 0.001 pt to 0. `select.object.hairlineSlivers {width?}` (Select › Object › Hairline Slivers…) selects the objects Clean
 Up would remove, only inside the isolated group while one is isolated, and replies `{count, warning?}`. Neither command
@@ -18241,19 +18241,19 @@ keeps the segment's direction when the smoothed path there turns back by 90° or
 path, the curve keeps the direction of the part outside the drag. A segment leading out of the stretch that is within
 `radius` of the drag for no more than 1/64 of `radius` from the stretch's anchor is left as it is, and the stretch ends
 at that anchor, so a call that reaches an anchor an earlier call added at the edge of its reach does not split the
-segment beyond it again (the 1/64 share is VectorCraft's own value). Simplify (and selected runs of `object.path.smooth` that meet a smooth anchor) keep each end's direction.
+segment beyond it again (the 1/64 share is MOGA Vector's own value). Simplify (and selected runs of `object.path.smooth` that meet a smooth anchor) keep each end's direction.
 
 `path.smoothRegion` keeps an anchor as a corner where the path turns by more than 57.5° (an angle inside the corner
 under 122.5°) at the anchor and also over `radius` and over twice `radius` on either side of it (on a closed path that the drag reaches all the
 way round, no more than an eighth of its length), measured along the path however many segments it is cut into, so a jag or a bump smaller than `radius` is still smoothed. The stretches on either side of a kept corner are smoothed and refitted on their
 own, and the corner keeps its place and the directions the path arrives and leaves along, on every call and at any
 `fidelity`. A call that changes no anchor returns `{ids: [], before: 0, after: 0}` and adds no undo step. The 57.5°
-threshold is VectorCraft's own value.
+threshold is MOGA Vector's own value.
 
 `path.smoothRegion` measures each curved segment of the paths it searches once whole against `points`, and cuts all of
 them together into no more than 131,072 further pieces while it finds where `radius` reaches them, shared equally by
 the segments in reach. A segment searched after those pieces run out is still smoothed where its middle, or its point
-nearest `points`, is within `radius`. The limit is VectorCraft's own value.
+nearest `points`, is within `radius`. The limit is MOGA Vector's own value.
 
 `path.smoothRegion`'s `fidelity` and `smoothness` (0 to 100, 50 when left out) set how strongly the path is smoothed
 before it is refitted within `fidelity`: each point is averaged with the stretch of path around it. With a `fidelity` of
@@ -18264,7 +18264,7 @@ no more past it; the refit is then held only to `fidelity`. Since `fidelity` and
 zoom, a drag smooths as much on screen at any zoom. The stretch grows in proportion to `smoothness`, so a higher value
 leaves a smoother path. At 0 the path is only refitted within `fidelity`, and 100 averages over twice the stretch that
 50 does. A `smoothness` outside 0 to 100 is refused with "`smoothness` must be from 0 to 100" and changes nothing. The
-default, the 5/24 and 5/3 shares and the way the percentage scales the smoothing are VectorCraft's own. The Smooth tool
+default, the 5/24 and 5/3 shares and the way the percentage scales the smoothing are MOGA Vector's own. The Smooth tool
 sends its Smooth Tool Options' Smoothness (`tool.setOption {tool: "smooth", key: "smoothness"}`, 0 to 100, 50 by
 default) with each drag.
 
@@ -18280,7 +18280,7 @@ radians. With a `smoothness` of 0 only the refit within `fidelity` is tried. An 
 cuts a segment is taken out again when no refit used it, and the segment is as it was. A closed path whose first
 anchor the drag refits starts at the refitted path's point nearest that anchor's place, unless starting there would
 split a segment and leave the path with more anchors than it had before the drag; it then starts at its anchor nearest
-that place. The 10°, 4 times `radius`, 2 and 4 times `fidelity` and 0.05 radian values are VectorCraft's own.
+that place. The 10°, 4 times `radius`, 2 and 4 times `fidelity` and 0.05 radian values are MOGA Vector's own.
 
 `path.smoothRegion` keeps a subpath's result only when it is smoother. It measures the subpath and the result along
 lines between points on each curved segment, spaced about `step` apart along the segment's control polygon, where
@@ -18293,7 +18293,7 @@ With `t0` and `b0` measured on the subpath, `t1` and `b1` on the result, and `s`
 is kept when `t1 <= t0 + 0.001 * s` and at least one of these holds: it has fewer anchors, `t0 - t1 >= 0.000001 * s`,
 or `b0 - b1 > 0.0001 * b0`. Any other result is dropped and the subpath stays as it was. A path none of whose subpaths is kept stays a Live
 Shape if it was one, is left out of `ids` and is not counted in `before` or `after`. The measure and both thresholds
-are VectorCraft's own.
+are MOGA Vector's own.
 
 In the desktop app, Object › Path › Smooth, the canvas context menu's Smooth… (listed while the selection holds a
 path) and the Contextual Task Bar's Smooth (with a path selected whole with the Direct Selection tool) open the
@@ -18466,7 +18466,7 @@ of the selected paths, and of each path in a selected compound path, while edges
 teeth, evenly spaced in the curve's parameter, along the normal, on the outer side of the bend, each longer where the
 curvature is greater, and a line joins the teeth's tips, in the path's layer color. The line starts again where the
 path turns back on itself at a cusp, a straight segment included. A straight segment has teeth of no length, and a
-point of a curve where it has no direction (a handle on its anchor) has no tooth. The length is VectorCraft's own value: on a large path
+point of a curve where it has no direction (a handle on its anchor) has no tooth. The length is MOGA Vector's own value: on a large path
 a bend with a radius of 100 screen points draws 20-point teeth, and a bend with half that radius asks for teeth twice as
 long. No tooth is longer than 60 screen points or 15% of the longer side of the box round its subpath's anchors and
 handles at the current zoom, whichever is less: teeth up to a third of that limit keep their length, and longer ones
@@ -18495,7 +18495,7 @@ on blank canvas. In a preview, Deselect takes effect when the preview commits. S
 
 Curvature Circle Tool Options (`tool.options {tool: "curvatureCircle"}`, or a double-click on the tool, dialog
 `curvatureCircleOptions`) sets the tool's options, which `tool.setOption {tool: "curvatureCircle", values}` also sets
-and the preferences keep. The range, the default and the rule for Snap with Smart Guides Off are VectorCraft's own.
+and the preferences keep. The range, the default and the rule for Snap with Smart Guides Off are MOGA Vector's own.
 Every switch is on by default, and the tool draws as it did before the options existed until one is changed:
 
 - `snapTolerance` (Snap Tolerance, 1 to 40 screen points, 5 by default) is how near a path pulls the pointer. Smart
@@ -18612,7 +18612,7 @@ flips and size changes made during its drag, and each flip or size change made b
 arc size of 180°, its 15° steps, the side an arc bulges to, joining another open path, adding a piece with a drag from
 a path end, what C, `[` `]` and the wheel do during a drag, Enter
 ending the path, the mouse wheel changing the arc size, and the wheel's step per net wheel line and its direction are
-VectorCraft's own rules. The tool keeps `action` and `turn` with the preferences
+MOGA Vector's own rules. The tool keeps `action` and `turn` with the preferences
 (`tool.setOption {tool: "quickPen", key, value}`).
 
 While an arc is drawn, by a drag or as the piece the next click adds, the tool shows a protractor around the arc's
@@ -18628,8 +18628,8 @@ setting (Smart Guides, Snap to Point, Snap to Grid, Snap to Pixel or a snapping 
 pointer, the hover's preview, its protractor, its distance label and its Smart Guides are hidden until the pointer
 moves. When the view, the document or the selection changes, the canvas hovers the still pointer again. Shift does not constrain Quick Pen points, so it
 does not change the tick snapping. The
-protractor, its 15° step and the tick snapping are VectorCraft's own behavior. A small cross marks the arc's center
-wherever the protractor shows; the cross is VectorCraft's own behavior too.
+protractor, its 15° step and the tick snapping are MOGA Vector's own behavior. A small cross marks the arc's center
+wherever the protractor shows; the cross is MOGA Vector's own behavior too.
 
 Selecting the tool shows its toolbar on the canvas: Straight Line, Continuous Arc and Sharp Corner Arc set `action`,
 Flip Arc flips the same arc as C (`tool.quickPen.flipArc {}`, which first finishes any pending tool edit and returns
@@ -18641,7 +18641,7 @@ The handle at its left end drags it. While a path is being drawn, the toolbar si
 screen points off it diagonally whatever the zoom, on the side the path heads toward (to the right and below for a path
 drawn right and down), away from what was drawn, as the
 [design write-up](https://adobe.design/ideas/behind-the-design-adobe-illustrator-s-quick-pen-tool) describes. The
-following are VectorCraft's own rules. The toolbar switches sides when it would extend past the placement area and
+following are MOGA Vector's own rules. The toolbar switches sides when it would extend past the placement area and
 the other side fits better. That area leaves a gap at the canvas edges. In Normal Screen Mode and Full Screen Mode
 with Menu Bar, it also excludes the scroll bar strips. When no path is being drawn, the toolbar rests near the bottom
 center of the canvas, above the horizontal scroll bar in those modes. A drag's offset moves it from its place beside
@@ -18666,7 +18666,7 @@ it alone and Shift-click adds it to the selected anchors or takes it out (`selec
 `"toggle"`). A click on an end of an open path still goes on drawing from it, a drag there moves the end, and a click
 on a segment starts a new path. With the Quick Pen chosen, the canvas context menu (right-click) has Delete, which
 removes the selected anchors, or the selected objects (`edit.clear {}`). While a path is being drawn, a press on it
-adds a piece as before. Which presses select, which move, and the drag snapping only an anchor are VectorCraft's own
+adds a piece as before. Which presses select, which move, and the drag snapping only an anchor are MOGA Vector's own
 rules.
 
 `path.quickPen {start?: [x, y], id?, subpath?, keep?, pieces?, closed?, connect?, drawn?}` draws such a path and selects it, as one
@@ -18682,7 +18682,7 @@ last piece that ends there becomes one anchor with that end, which keeps the pie
 the other side; otherwise a straight segment joins the two. The path drawn on keeps its id and its look, and the other
 path is removed when nothing of it is left. With `id` and `drawn: true`, `x` and `y` are where the canvas shows the path, which differs from the stored
 place in a blend key that Align to Path turns. On such a key the tool draws from the end the canvas shows, and an edit
-that makes the blend show the path elsewhere ends the path being drawn. These are VectorCraft's own rules.
+that makes the blend show the path elsewhere ends the path being drawn. These are MOGA Vector's own rules.
 The command returns an error and changes nothing when both or neither of `start` and `id` are given
 (`` give either `start` for a new path or `id`, not both ``), when `subpath` or `keep` comes without `id`, when
 `pieces` is not a list of at most 10000 pieces, when a point's x or y is not a number or is 1e9 or more in size, for
@@ -18705,7 +18705,7 @@ drag does not change stay pieces: C and `[` `]` still change the last one. The l
 that piece, and as an arc it keeps an arc size of at least 1°. C and `[` `]` do nothing until the drag ends, and the
 end goes where the pointer is let go. A click on a handle that does not drag is an ordinary
 click: it adds a point, closes the path, joins it to another or starts a new one. The handle's place, the 359° limit, the 1° minimum,
-Escape during a drag, the handles on a selected path and the dragged end not snapping are VectorCraft's own rules.
+Escape during a drag, the handles on a selected path and the dragged end not snapping are MOGA Vector's own rules.
 
 `path.quickPenLength {id, subpath?, end?, length, drawn?}` does the same for scripts and agents: it makes the line or arc at
 `end` (`"end"`, the default, or `"start"`) of the open subpath `subpath` (0 when left out) `length` points long,
@@ -18772,7 +18772,7 @@ SVG and PDF export can keep type whose copies carry only Crop Marks as type when
 copies (none rotates, scales, reflects or moves them at random), the marks of the copies do not overlap, and nothing in
 the object could reach the marks of another copy: no member, fill, stroke or type path in it has a raster effect, a 3D
 effect, Vector Halftone, crop marks of its own, a brushed stroke or a symbol with effects or brushes. Otherwise the type
-is exported as outlines. These are VectorCraft's own rules.
+is exported as outlines. These are MOGA Vector's own rules.
 
 ```json
 {"name":"run_command","arguments":{"command":"prefs.set","params":{"key":"japaneseCropMarks","value":true}}}
@@ -18790,7 +18790,7 @@ the colour bars are process, spot and black-tint patches. Layers whose Print opt
 {printable: false}`) are left out unless `includeNonPrinting` (or `createLayers`) is on, and template layers always are.
 A layer's own fills, strokes and effects are drawn without the sublayers that the PDF leaves out.
 
-VectorCraft also checks the art against the bleed. When a page has a bleed, the export warns with a count of the
+MOGA Vector also checks the art against the bleed. When a page has a bleed, the export warns with a count of the
 objects that reach within 0.5 pt of the trim edge but end more than 0.5 pt before the bleed edge on a side whose bleed
 is more than 0.5 pt, for example `3 objects reach the trim edge but stop short of the bleed`. The check measures each object on the
 visible layers (a group counts as one) by its visual bounds, strokes included, after its geometry, Pathfinder and 3D
@@ -18846,7 +18846,7 @@ Where all CMYK images are converted (to an RGB destination, or with `destination
 read through the document's CMYK profile. An image that an RGB document shows through the profile it embeds is converted
 from that profile, so it has the colors the canvas shows.
 In both modes, any other image whose colors are converted (a CMYK image, an RGB image going to a CMYK destination, or
-with `destination` an RGB image going to an RGB one other than sRGB) but whose pixels are more than VectorCraft decodes
+with `destination` an RGB image going to an RGB one other than sRGB) but whose pixels are more than MOGA Vector decodes
 or can't be written that way is left out with the warning "an image couldn't be converted to the Output destination and
 is missing from the picture", rather than written in its own colors. One whose pixel data can't be read is left out with
 the warning "an image couldn't be decoded and is missing from the picture", as without a conversion. A tagged RGB image
@@ -18898,7 +18898,7 @@ copies would number more than 10,000 or take more than 20,000,000 bytes of docum
 effect is written as outlines.
 
 ```json
-{"name":"run_command","arguments":{"command":"document.exportPdf","params":{"path":"/tmp/press.pdf","output":{"conversion":"preserveNumbers","destination":"VectorCraft Generic CMYK (SWOP-like)","profiles":"destination","outputIntent":"VectorCraft Generic CMYK (SWOP-like)","trapped":true},"advanced":{"outlineText":false}}}}
+{"name":"run_command","arguments":{"command":"document.exportPdf","params":{"path":"/tmp/press.pdf","output":{"conversion":"preserveNumbers","destination":"MOGA Vector Generic CMYK (SWOP-like)","profiles":"destination","outputIntent":"MOGA Vector Generic CMYK (SWOP-like)","trapped":true},"advanced":{"outlineText":false}}}}
 ```
 
 ## Scale Strokes & Effects
@@ -19065,7 +19065,7 @@ error, and nothing changes. The shear `angle` runs from -359 to 359 along every 
 ±90 and ±270 are an error. The Shear dialog's Axis has Horizontal, Vertical and Angle; the Axis Angle field beside it
 starts at 0° and takes input while Angle is chosen. The [help page](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/shear-objects.html)
 describes the Angle axis as a custom slant direction between -359° and 359°, measured from the horizontal. The
-counter-clockwise direction on the page and the 0° starting value are VectorCraft's own.
+counter-clockwise direction on the page and the 0° starting value are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"object.shear","params":{"angle":30,"axis":45}}}
@@ -19090,13 +19090,13 @@ that mirrors the object keeps the angle nearer the old one, and an object whose 
 angle. `object.resetBoundingBox` squares the boxes the warp turned to the page again: those of the unlinked masks of a
 graph's design copies when the graph or an object around it is selected, not when a copy is selected on its own.
 Corners that equal the corners of the box being warped (`from`, or the selection's bounds) change nothing and add no undo step. This angle rule is
-VectorCraft's own.
+MOGA Vector's own.
 
 An envelope, a repeat and other live objects have no points of their own to warp, so each one moves as a whole, with
 the affine map that is closest to the warp at the center of the art it draws. An envelope can draw the art of a symbol
 instance past its own shape, and that art counts, also when the envelope is in a repeat. If the box of the
 art, with 1 pt added on each side, reaches past the warp's horizon, the object counts by the shapes of its envelopes.
-When the center is at or past the horizon, the distort is an error and nothing changes. This rule is VectorCraft's own.
+When the center is at or past the horizon, the distort is an error and nothing changes. This rule is MOGA Vector's own.
 
 A placed gradient follows the warp at its own center, and each point of a freeform gradient follows the warp at its
 own place. This applies to objects warped by their points, including paths, compound paths, groups, and layers. When
@@ -19104,7 +19104,7 @@ that place is at or past the warp's horizon, the gradient or point follows the w
 When the object's center is past the horizon too, the gradient or point follows the warp at the corner of the object's
 box farthest in front of the horizon. When the whole box is past the horizon, the gradient stays where it is. The
 gradient of an object that moves as a whole takes the same map as the object. Art on a perspective plane follows the
-same rule. This rule is VectorCraft's own.
+same rule. This rule is MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"object.distort","params":{"from":[-100,0,0,100],"angle":90,"corners":[[0,100],[0,0],[120,-20],[100,100]]}}}
@@ -19158,7 +19158,7 @@ the corners, each in one undo step. Unembed of a distorted image from a PSD or P
 TIFF for a CMYK file), keeps the clip group of that file's clipping path, and so do Relink and Update Links to the
 file it wrote; a path that converts the image writes no clipping path, and the clip group becomes a plain group. Mask
 (`object.maskImage`) draws its clipping path through the image's corners. Rasterize (`object.rasterize`) draws the
-image between its corners and makes a plain image of the result. These rules are VectorCraft's own.
+image between its corners and makes a plain image of the result. These rules are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"object.distort","params":{"corners":[[40,0],[60,0],[100,100],[0,100]]}}}
@@ -19177,7 +19177,7 @@ A type object or symbol instance already drawn in perspective takes the warp aft
 fold the box over, put three corners on one line, carry a corner of the box past the warp's horizon or lie too close
 together for a perspective map are an error that names the object, and nothing changes; so is a warp of type that Edit
 Text shows flat, until Edit Text ends. A warp whose corners make a
-parallelogram moves, scales, rotates or shears the object as before. These rules are VectorCraft's own.
+parallelogram moves, scales, rotates or shears the object as before. These rules are MOGA Vector's own.
 
 ## Transform Each: Relative and Absolute
 
@@ -19297,7 +19297,7 @@ It returns `{ids}`, the objects whose property changed. While the property is on
 - The object's horizontal and vertical straight segments sit on whole points, or on half points when a stroke centered
   on the path has an odd weight, so that the edges of a stroke of whole points fall on the pixel grid. A stroke that is
   hidden or has no paint does not count. Its stroke weights of 1 pt or more are whole points; a weight below 1 pt is
-  kept as it was set (VectorCraft's own rule), and its painted edges fall between grid lines. Its segments snap to
+  kept as it was set (MOGA Vector's own rule), and its painted edges fall between grid lines. Its segments snap to
   half points when another visible, painted, centered stroke on the object has an odd weight, and to whole points
   otherwise.
 - Every move, scale, rotation, reflection, shear, Transform Each, Align or Distribute move (of objects or of
@@ -19342,7 +19342,7 @@ It returns `{ids}`, the objects whose property changed. While the property is on
   Release Compound Path gives each released path the property of the compound path. A path pasted into a compound
   path, alone or from a pasted compound path, drops its own property and snaps with the compound path.
 
-Turning the property on snaps the objects at once; turning it off keeps their geometry. These rules are VectorCraft's
+Turning the property on snaps the objects at once; turning it off keeps their geometry. These rules are MOGA Vector's
 own: only paths and compound paths can be aligned, and type, images, groups, guides and other objects are an error
 that leaves the document as it was. The change is one undo step, and when every object already has the value nothing
 changes and no undo step is made. The property is saved in the native file (`pixel_aligned` in `document.node`), and
@@ -19362,7 +19362,7 @@ do (described on the help page,
 `document.setup` with no params reports it. While it is on, every path and compound path drawn in the document (the
 shape, line, arc, spiral, Pen, Curvature, Pencil, Paintbrush, Blob Brush and `addon.shapes.*` commands, and the paths
 in a new rectangular grid, polar grid or flare) takes the pixel-aligned property and is snapped in the undo step that
-makes it. These rules are VectorCraft's own: type, images, groups and guides do not take it; art already in the document stays as it is when the setting changes; objects that Paste, Duplicate, Place and
+makes it. These rules are MOGA Vector's own: type, images, groups and guides do not take it; art already in the document stays as it is when the setting changes; objects that Paste, Duplicate, Place and
 import bring in keep their own property; and `object.setPixelAligned` turns one object's property off without changing
 the document's setting. `file.new {alignNewObjectsToPixelGrid}` sets it for the new document. The Mobile and Web presets
 start with it on and the other built-in presets with it off; saved presets and Recent entries keep the value they were
@@ -19380,7 +19380,7 @@ and files saved without it open with it off.
 as the checkbox in Document Setup › General does; `document.setup` with no params reports it. It is off for new
 documents and for files saved without it, and the native file holds it only when it is on. While it is on, an open path
 shows, prints and exports without its fills, and a click inside it does not select it by them. The object keeps its
-fills: closing the path or turning the setting off shows them again. These rules are VectorCraft's own:
+fills: closing the path or turning the setting off shows them again. These rules are MOGA Vector's own:
 
 - A path is open when it has no closed subpath, also when its ends meet without being joined. Strokes, opacity and
   effects stay. A compound path fills only its closed subpaths, and so do the fills of a group or layer. A clipping path
@@ -19392,14 +19392,14 @@ fills: closing the path or turning the setting off shows them again. These rules
   shows its symbol's art without the fills.
 - An open path left with nothing to paint stays in the files that can hold it. SVG, PDF, EPS, `.ai` and CMX files have it
   as a path with no fill and no stroke. PDF and EPS have no unpainted objects, so those files hold the path as two clips
-  to it with nothing drawn in them: VectorCraft reads them back as the path, and other apps may not. DXF, DWG and HP-GL
+  to it with nothing drawn in them: MOGA Vector reads them back as the path, and other apps may not. DXF, DWG and HP-GL
   files draw it as thin black lines; an HP-GL plot does so only when the fill it lost showed a color, and also when its
   only strokes are gradients with every stop at 0% opacity. EMF, WMF and PICT files leave it out, with a warning. Pixel formats and paper show
   nothing for it. When `object.flattenTransparency` flattens the path, it takes the fill away for good, and the path is
   then one with no fill and no stroke of its own, which PDF and EPS files leave out.
 - An SVG file marks each of these paths with a `data-vc-unpainted` attribute. Paths with no fill and no stroke that lack
   it, and those in the shared art of a symbol, are left out when the file is opened again.
-- A native file, and the VectorCraft document that an SVG, PDF, EPS or `.ai` file can carry, keep the fills and the
+- A native file, and the MOGA Vector document that an SVG, PDF, EPS or `.ai` file can carry, keep the fills and the
   setting. The other files hold the art as drawn, without them.
 - The Shape Builder and the Eraser take an open path whose fill the setting hides as a line. The pieces the Eraser leaves
   of it stay open and keep the fill in the document, and so do those of the open subpaths of a path that also has closed
@@ -19489,7 +19489,7 @@ Direct Selection's corner widgets, which follow `view.cornerWidget` alone, stay 
 While the pointer is within 5 px of a corner widget that shows, with any tool that shows it, the desktop app draws the
 cut of that widget's corner (round, inverted round or chamfer) in a 2 px line of the layer color. A square corner has
 no cut and gets no line, and no line is drawn while a mouse button is down. The 5 px reach, the 2 px width and the
-color are VectorCraft's own values. No command runs and no undo step is added.
+color are MOGA Vector's own values. No command runs and no undo step is added.
 In the desktop app, the Corners link in the Control bar (beside the anchor controls) and in the Properties panel (with
 Direct Selection, while a corner is selected or one live rectangle or polygon is selected) opens the Corners pop-up for the picked corners of every selected path:
 the corners holding a Direct-Selected anchor, or every corner of a path selected whole; a path whose selected anchors
@@ -19552,7 +19552,7 @@ ones; a line whose ends met takes none. The bounding box keeps its angle. An obj
 A live rectangle's Rectangle Angle and a live ellipse's Ellipse Angle are `rectangleAngle` and `ellipseAngle`
 (degrees counterclockwise, 0 for a shape drawn level; any number is read modulo 360). The help page
 (https://helpx.adobe.com/illustrator/desktop/draw-shapes-and-paths/modify-live-shapes/live-shape-properties.html) lists
-both as the shape's rotation on the canvas from 0° to 360°. The rest are VectorCraft's own rules: each selected shape
+both as the shape's rotation on the canvas from 0° to 360°. The rest are MOGA Vector's own rules: each selected shape
 of that kind turns about its own center, keeping its size, corners and pie (an ellipse's pie turns with it), and other
 objects stay as they are. A pixel-aligned shape then goes back on the pixel grid, as after other edits, which can move
 its center or change its size. The Transform and Properties panels show the angle in each shape's Properties section,
@@ -19586,7 +19586,7 @@ below 3 or above 1000 counts as 3 or 1000, and a fractional or negative `sides` 
 
 `object.align {to: "auto"}` chooses the target each time it runs: the key object, key anchor or key guide when the
 selection has one, else the artboard when exactly one object is selected and no anchor points are, else the
-selection. It then aligns as that `to` value does, and it changes neither the selection nor the key. These are VectorCraft's own rules.
+selection. It then aligns as that `to` value does, and it changes neither the selection nor the key. These are MOGA Vector's own rules.
 
 `object.align {to: "artboard", artboard?}` aligns the selected objects to artboard `artboard` (a 0-based index).
 Without `artboard`, or with an index the document doesn't have, it aligns them to the artboard under the center of the
@@ -19755,7 +19755,7 @@ Home screen covers the document, a shortcut on a command that acts on the docume
 other command that these two lists name, such as `object.align` or `object.slice.select`, runs nothing, and the status
 bar says that the command needs values. A shortcut still runs `symbol.new`, `assets.export`, `assets.export3D`,
 `assets.settings.set`, `edit.undoGroup.begin`, `edit.undoGroup.end`, `paint.setGradientGeom` and
-`perspective.grid.set` with no params, as a Command Palette pick does. These are VectorCraft's own rules.
+`perspective.grid.set` with no params, as a Command Palette pick does. These are MOGA Vector's own rules.
 
 `ui.links.embed` embeds the images and placed documents of the rows selected in the Links panel. In the desktop app it
 returns `{background: true, status}` while Color Settings' policies convert an image, and embeds them once that is
@@ -19842,7 +19842,7 @@ Shortcuts" line and a "Set:" line with the set's name, followed by a Tools secti
 section lists the rows Edit › Keyboard Shortcuts lists, in its order and with names as it shows them: one line per
 row, with the name, a tab and the shortcuts as the dialog shows them on the current platform. A row with no shortcut
 ends after the tab. Without `path` a save dialog asks for the file. A `path` that is not a string, or a file that
-cannot be written, returns an error, and nothing is written. The layout is VectorCraft's own. The reference app's
+cannot be written, returns an error, and nothing is written. The layout is MOGA Vector's own. The reference app's
 [Export keyboard shortcuts list as a text document](https://helpx.adobe.com/illustrator/desktop/get-started/preferences-and-settings/export-keyboard-shortcuts-list.html)
 page describes saving the list from the Keyboard Shortcuts dialog as a text file, and does not describe its layout.
 
@@ -19867,8 +19867,8 @@ groups flow down four columns of landscape pages and onto more pages when they d
 with "Keyboard Shortcuts" and the set's name. A group that continues in the next column repeats its band there. A row
 with several shortcuts has a line for each, kept in one column unless the row is taller than a column. A shortcut is
 never shortened: one too wide for its column is set smaller. A name too long for its column ends in "…". The type is
-Source Sans 3, which VectorCraft bundles and which has the macOS modifier symbols (⌃ ⌥ ⇧ ⌘). Characters it does not
-have are drawn in another font the app has loaded, when one has them. The layout is VectorCraft's own.
+Source Sans 3, which MOGA Vector bundles and which has the macOS modifier symbols (⌃ ⌥ ⇧ ⌘). Characters it does not
+have are drawn in another font the app has loaded, when one has them. The layout is MOGA Vector's own.
 
 The CSV file is UTF-8 with a byte order mark, with CRLF line ends and fields quoted as
 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.txt) describes. Its header row is `Group,Command,Shortcut` in every
@@ -19886,7 +19886,7 @@ key), alone or with Alt, Shift or both. Space and the backtick key cannot be hol
 Cmd or Ctrl. Hold shortcuts act only while the preference `holdShortcuts` is on; it is off by default, and Edit › Keyboard
 Shortcuts shows it as the Hold Shortcuts checkbox, with a ? button that explains it. While it is off, the dialog shows
 no Hold column and every key runs on its press. While it is on, the dialog shows a Hold column and the Hold Shortcut
-Delay (`keyHoldDelay`, 0.2 to 1.0 s, 0.35 s by default; VectorCraft's own values). Preferences › General › Mouse, Trackpad and Keyboard
+Delay (`keyHoldDelay`, 0.2 to 1.0 s, 0.35 s by default; MOGA Vector's own values). Preferences › General › Mouse, Trackpad and Keyboard
 lists both settings too, with Hold Shortcut Delay dimmed while Hold Shortcuts is off. A key with a hold shortcut then
 waits when it goes down: held for the delay, it runs its hold shortcut once and its repeats are ignored until it is let
 go; let go sooner, it runs what the key runs without a hold shortcut, at the release. Another key pressed while one
@@ -19918,7 +19918,7 @@ Edit › Keyboard Shortcuts › Preferences has a row for each on/off preference
 current platform, grouped by its page and section in Preferences. The row's id is
 `ui.preferences.toggle {"key":"usePreciseCursors"}`, and its key turns the preference on or off for good, as
 `ui.preferences.toggle {key}` does; the command returns whether the preference is on, and rejects a key that has no
-row on the tab. On Linux and the BSDs, `systemTitleBar` and `appTitleBar` select the System or VectorCraft choice of
+row on the tab. On Linux and the BSDs, `systemTitleBar` and `appTitleBar` select the System or MOGA Vector choice of
 Title Bar, respectively, set both preferences, and return to Automatic when that choice is already selected.
 
 Edit › Keyboard Shortcuts › While Held has a row for each setting that a key can invert while it is down: Smart Guides,
@@ -20009,11 +20009,11 @@ would write a name already written in the batch to the next free `-2`, `-3` suff
 set name under Data Set Name falls back to the document stem plus its three-digit ordinal. Batch writes `/`, `\`,
 `:`, `<`, `>`, `"`, `|`, `?`, `*` and control characters in the data set's name as `-`, and adds the next free `-2`,
 `-3` suffix to a stem already used in the batch (compared without case). An output already in a destination folder
-gets the next free suffix only when the batch may write that folder before it starts. A save in VectorCraft,
+gets the next free suffix only when the batch may write that folder before it starts. A save in MOGA Vector,
 template, AI or AIT format counts artboard file names when the document has any artboard; a per-artboard export
 counts them when the document has several artboards.
-Under Data Set Name, VectorCraft makes Windows device names safe (`CON` becomes `CON-`). This is
-VectorCraft's naming behavior. Caps: 500
+Under Data Set Name, MOGA Vector makes Windows device names safe (`CON` becomes `CON-`). This is
+MOGA Vector's naming behavior. Caps: 500
 files or data sets, 8 folder levels, 256 steps. The resolved values captured for journal replay, together
 with the values a replayed entry already holds, have a 32 MiB estimated memory limit across all sources in
 one batch, checked after each step. Exceeding it stops the entire batch with an
@@ -20029,7 +20029,7 @@ When a step fails on a file or data set, that row's `error` names the step by it
 place in the `commands` sent, from 1, counting the Open steps the batch skips: with `commands` of an Open, an Unlock
 All and an Align, a failed Align gives `` action step 3 (`object.align`) failed: `` and the reason. The batch's own
 opening of a source file, choosing of a data set and destination save, export or close give their errors without a
-step number. This numbering is VectorCraft's own rule. When a file or data set fails in a batch run from the Batch
+step number. This numbering is MOGA Vector's own rule. When a file or data set fails in a batch run from the Batch
 dialog, the status bar gives the counts and a message lists each failed path or data set name with its `error`: the
 first 10, each error cut to 300 characters, then how many more failed, and a line when Stop on Errors ended the
 batch. `errorLogPath` names a text file that gets every failure: the batch's `label`, a line with the path or data set
@@ -20068,7 +20068,7 @@ written; one canceled before that leaves a file there as it is. The reply gives 
 batch first wrote, as when a step wrote it (it is kept), the reply gives the reason as `errorLogError`, and the dialog's
 message shows it. The contents are compared right before the log is written. The error of a batch that ended early
 includes the reason. In the dialog, Log Errors to File shows an Error
-Log row with Browse… to name the file. The log's layout is VectorCraft's own. Before any file is opened, `action.batch`
+Log row with Browse… to name the file. The log's layout is MOGA Vector's own. Before any file is opened, `action.batch`
 refuses a step without a command, with a command the engine does not have, with params its command refuses, or with
 `command.batch`, `action.batch` (batches cannot nest) or `prefs.import`, and names it the same way, from 1: with
 `commands` of an Unlock All and a `prefs.import`, the error is
@@ -20153,7 +20153,7 @@ the active artboard.
 document ([Batch options](https://helpx.adobe.com/illustrator/desktop/automate-visualize-data/automate-actions/batch-options.html)).
 In the Batch dialog this is Place Object in Same Document, which shows with a Folder source. While it is on, the
 dialog hides Destination and keeps its choice for later. The page does not cover the rules below, which are
-VectorCraft's own:
+MOGA Vector's own:
 
 - The files go into the document that is active when the batch starts, and it is active again afterwards. The batch
   is refused before it opens a file when no document is open, or when the layer that takes new art is locked or
@@ -20252,7 +20252,7 @@ selected ruler guides that `object.align` moves with the other values. The Gener
 (Show Outside Edge Align Buttons, off by default) adds the four buttons to the Align panel, the Control bar and the
 Properties panel. The UI command `ui.align.outsideEdgeButtons {on?}`, in the Align panel's menu, sets it too: without
 `on` it toggles, and it returns the new state. It only shows or hides the buttons: the commands and their UI commands work either way. This
-alignment is VectorCraft's own.
+alignment is MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"prefs.set","params":{"key":"alignOutsideEdges","value":true}}}
@@ -20292,7 +20292,7 @@ in the panel's menu, sets it too: without `on` it toggles, it returns the new st
 panel's Hide Options. The buttons send the Distribute Spacing value. The field
 accepts only nonnegative values for objects, but a negative value entered for artboards is retained and sent. They
 are also the UI commands `align.pushTogetherVertical` and `align.pushTogetherHorizontal`, which work whether or not
-the buttons are shown and are an error with the Artboard tool chosen. Push Together is VectorCraft's own.
+the buttons are shown and are an error with the Artboard tool chosen. Push Together is MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"prefs.set","params":{"key":"alignPushTogether","value":true}}}
@@ -20412,7 +20412,7 @@ moves the object by the box measured without those effects.
 Type measured by its glyphs (Measure Type by Glyph Bounds or Align to Glyph Bounds) keeps
 the ink of its glyphs without the reach of its raster effects. Each effect is measured around what the effects listed
 before it paint: a shadow after a blur falls from the blurred art. A 100 pt square with
-a Drop Shadow at X and Y Offset 7 pt and Blur 5 pt measures 112 pt. The Blur distance is VectorCraft's measure of how far the blur reaches; the
+a Drop Shadow at X and Y Offset 7 pt and Blur 5 pt measures 112 pt. The Blur distance is MOGA Vector's measure of how far the blur reaches; the
 [Drop Shadow options](https://helpx.adobe.com/illustrator/using/drop-shadows-glows-feathering.html) describe it as
 the distance from the shadow's edge where blurring occurs. The members of a clipping group with effects of its own
 are cut to the filled area of the clipping path, or to its box when comparing them takes more than 1,048,576 edges
@@ -20435,7 +20435,7 @@ an error that lists the choices of a `horizontal`, `vertical`, `to`, `axis` or `
 [Shear dialog](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/shear-objects.html),
 and shears by its tangent, so 120 slants as -60. An angle of 0 or ±180 (within 1e-9 degrees) has no slant: without
 `copy`, nothing moves and no undo step is recorded, and with `copy` the copies keep the art's place. It returns an error for an angle outside that range, and, as
-VectorCraft's own rule, for ±90 and ±270 (within 1e-9 degrees), which have no finite shear; nothing moves and no undo
+MOGA Vector's own rule, for ±90 and ±270 (within 1e-9 degrees), which have no finite shear; nothing moves and no undo
 step is recorded.
 
 ## Path length
@@ -20466,7 +20466,7 @@ points. A press that adds to the selection or takes from it (a Shift-click,
 a Shift-marquee, Magic Wand with Shift or Alt) first picks the points and segments again on the paths that lost them,
 and so does a click that sets or cancels the key object or key anchor. After any other press, those paths are selected
 as whole objects or as the press selects them. A refused value is reported in the status bar. The field is disabled,
-with the reason under it, while the selection has no length to set. The panel and the command are VectorCraft's own.
+with the reason under it, while the selection has no length to set. The panel and the command are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"object.setLength","params":{"length":500,"origin":[100,100]}}}
@@ -20482,7 +20482,7 @@ bounding box and its handles, the Transform panel's, Control bar's and Propertie
 `object.setBounds`, the Scale, Rotate and Reflect tools' reference point, and Swap Objects, Replace with Top Object,
 Set Size of Each and Sort Objects measure point type, horizontal or vertical, by the ink of its glyphs: its glyph
 outlines and its underline and strikethrough bars. This applies to each point type object that is selected as an object
-(not inside a selected group), in a selection with other objects too. The option is VectorCraft's own and is off by
+(not inside a selected group), in a selection with other objects too. The option is MOGA Vector's own and is off by
 default.
 
 A width or height typed with the option on scales the type until its ink has that size. The type stays live type: its
@@ -20655,7 +20655,7 @@ The Selection & Anchor Display and General preferences apply to `pointer_gesture
   with Artboard are both off, and the preference keeps its value. A command that takes an artboard's art along, such as
   `artboard.move {moveArt: true}`, still follows it then.
 - `artboardsPanelSelectsTool` (General › Artboards › Artboards Panel Click Selects the Artboard Tool, off by default,
-  VectorCraft's own setting): on, a plain click on an unlocked artboard's row in the Artboards panel makes that artboard
+  MOGA Vector's own setting): on, a plain click on an unlocked artboard's row in the Artboards panel makes that artboard
   active and chooses the Artboard tool on it. Off, the click makes the artboard active and keeps the tool in use. A
   plain click on a locked artboard's row, a click on a row's lock or options icon, a right-click, a drag of a row (each
   without Shift or Cmd/Ctrl), the arrow keys and a screen reader's click keep the tool either way. A Shift-click that
@@ -21002,7 +21002,7 @@ receives moves the repeat rather than the circle's center.
 substituted — ligatures, contextual forms — on screen; Document Setup's Highlight Substituted Glyphs stays
 separate). `highlightSubstitutedFonts` (on by default: the canvas paints pink behind text drawn in a substitute for a
 missing font, in every document). `trimInnerStrokeLobes` (General › Trim Inner Stroke Lobes on Tight Curves,
-VectorCraft's own, off by default): where half a stroke's width is more than the radius a curve turns with, the
+MOGA Vector's own, off by default): where half a stroke's width is more than the radius a curve turns with, the
 inner side of the stroke stops at the center of the turn, so the lobe the stroke would paint past that center is
 left out. The canvas, Outline Stroke and the PDF, EPS, SVG and metafile exports draw the same outline: a plain
 stroke with such a curve is written as its filled outline, and a stroke with a width profile leaves out the same
@@ -21092,10 +21092,10 @@ processor). A value that is not a boolean is an error.
 `explorerAppIcon` (Preferences › File Handling › Show App Icon Instead of Artwork in File Explorer, off by default;
 Windows desktop app) makes File Explorer and the file dialogs show the app icon for `.vectorcraft`, `.drawcraft` and
 `.vctemplate` files instead of a picture of the artwork. The icon is the one of the app Windows opens these files with,
-VectorCraft or another, and a blank file icon when no app is set to open them. The running desktop app writes a change
-of it to the `REG_DWORD` value `ExplorerAppIcon` in `HKEY_CURRENT_USER\Software\VectorCraft` (1 while on, removed when
+MOGA Vector or another, and a blank file icon when no app is set to open them. The running desktop app writes a change
+of it to the `REG_DWORD` value `ExplorerAppIcon` in `HKEY_CURRENT_USER\Software\MOGA Vector` (1 while on, removed when
 turned off), which the Explorer thumbnail handler reads, and tells Explorer to drop its saved thumbnails. The value is
-per user: it applies to every VectorCraft installation of that user, a settings folder of its own
+per user: it applies to every MOGA Vector installation of that user, a settings folder of its own
 (`VECTORCRAFT_CONFIG_DIR`) does not separate it, and the app that wrote it last decides. An app that starts with
 the preference on writes the value again when it is missing, and one that starts with it off leaves the value as it is.
 When Windows refuses the change, the status bar says so and the app tries again while it runs. A headless session and
@@ -21131,7 +21131,7 @@ Tiling tool. It returns `{tool}` and adds no undo step. When the tool cannot be 
 and the drawing tool stay as they were, and it adds no undo step; `tool.select`, `ui.cropImage`,
 `addon.pathtools.cornerTool` and `addon.pathtools.sharedEdgeTool` also return the error when their tool cannot be
 chosen. Pencil as the first drawing tool and the list of selection tools
-are VectorCraft's own rules. A tap in Presentation Mode runs nothing. Under VectorCraft's own rule, a tap on the canvas
+are MOGA Vector's own rules. A tap in Presentation Mode runs nothing. Under MOGA Vector's own rule, a tap on the canvas
 while a modal dialog is open runs nothing, and fingers already down when it opens make no tap when they lift, during
 the dialog or after it closes.
 
@@ -21143,7 +21143,7 @@ the context menu. The bar leaves out an action that does not fit the selection: 
 (for several objects) nor Ungroup (for a group). A hold on a locked object, which can't be selected, opens the context
 menu, and so does a hold on a canvas too small for the bar. The tool drops the press, so a hold draws and moves nothing
 and adds no undo step. The actions in the bar, the length of the hold, and the context menu for the Artboard and
-Intertwine tools and while type is edited are VectorCraft's own rules. A tool at work keeps the press, and nothing opens: Twirl, Pucker and Bloat, the Zoom tool with
+Intertwine tools and while type is edited are MOGA Vector's own rules. A tool at work keeps the press, and nothing opens: Twirl, Pucker and Bloat, the Zoom tool with
 Animated Zoom on, a tool that goes on from an earlier press, such as the Pen with a path it draws, and one whose press
 has already made an edit, such as Delete Anchor Point. Nothing opens for a finger once a pen has been seen, in
 Presentation Mode or under a dialog either.
@@ -21152,7 +21152,7 @@ Presentation Mode or under a dialog either.
 draws, and View › Snap to Grid snaps to its subdivisions. `prefs.set` with either, also to the value it has,
 gives every open document the grid of both. The Preferences window, `prefs.reset` and `prefs.import` do so only when
 they change one of the values, so a reset of everything or of Guides & Grid leaves the documents' grids alone only when
-both values were already at their defaults. Until then a VectorCraft document keeps the grid it was saved with.
+both values were already at their defaults. Until then a MOGA Vector document keeps the grid it was saved with.
 **Snap Keyboard Nudges to Grid** (`snapKeyboardNudgesToGrid`, off by default) makes plain arrow keys step to
 the next gridline when Snap to Grid is on. Whole artwork uses the Transform panel's reference point,
 and selected anchors use the center of their bounds. An arrow moves only along its indicated axis.
@@ -21197,7 +21197,7 @@ the selected objects share, and 0 when their angles differ. An object inside ano
 blend selected with one of its keys gives the blend's angle. With anchors selected it is 0, as their box is square to
 the page. `selectionRotation` in `document.inspect` is the same angle, except that a key that a blend turns, or an
 object inside one, counts there at the angle it is stored at. It returns `{angle}`, and with nothing selected it
-returns "nothing selected". These are VectorCraft's own rules.
+returns "nothing selected". These are MOGA Vector's own rules.
 
 `view.printSize` and `view.resetConstrainAngle` change two preferences from the app's window. Both take no parameters
 (`{}`) and return an error when one is given. `view.printSize`, the Print Size at 100% row of the Zoom Presets menu,
@@ -21421,7 +21421,7 @@ params opens the dialog that asks for the step, and while `rotationAngleTicks` i
   the artboards only to that one, with Smart Guides and with View › Snap to Point alike. Ruler guides, the grid and pixels still snap, the path
   being drawn or reshaped still snaps to its own anchors, an artboard dragged with the Artboard tool still lines up
   with the others, and pattern, opacity mask and symbol editing modes are not limited. Which art counts and that guides and the
-  grid are not limited are VectorCraft's own choices. It takes `true` or `false`, also as the strings `"true"`
+  grid are not limited are MOGA Vector's own choices. It takes `true` or `false`, also as the strings `"true"`
   and `"false"`; any other value is refused.
 - `snapIsolatedGroupOnly` (Snap Only Inside the Isolated Group, off by default): in isolation mode (`object.isolate`),
   points snap only to the art inside the isolated group, layer or object; ruler guides, the grid and pixels still
@@ -21447,7 +21447,7 @@ status bar, and Preferences › Smart Guides. See the
 [pixel snapping help page](https://helpx.adobe.com/illustrator/desktop/measure-and-align/grids-and-guides/draw-pixel-perfect-art.html).
 `view.snapToPixel.options {drawing?, moving?,
 scaling?}` (or `prefs.get`/`prefs.set` with key `pixelSnap`, a partial object) reads and sets which edits View › Snap to
-Pixel lands on whole pixels. All three are on by default, which is VectorCraft's own default. `drawing` covers the
+Pixel lands on whole pixels. All three are on by default, which is MOGA Vector's own default. `drawing` covers the
 points the drawing tools place, the rulers' origin and measured points; `moving` covers the selection, its anchors and
 segments, artboards and ruler guides moved by dragging, and the Rotate, Reflect and Shear tools' drags; `scaling`
 covers the edges a bounding-box, Free Transform, artboard or slice handle drags, and the Scale tool's drag. An edit
@@ -21506,7 +21506,7 @@ With `backquote` true on a `drag` event, the `rectangle`, `roundedRectangle`, `e
 last copy, or since the first event with the key down; a key change with no pointer travel leaves none. Each copy is
 the shape as that event showed it, with its modifiers and Up/Down counts, and is its own object. The `up` keeps the
 copies and the last shape as one undo step, and Escape takes them all back. One drag leaves at most 128 copies, and a
-shape with no width, height or length leaves none. The spacing and the limit are VectorCraft's own values; the
+shape with no width, height or length leaves none. The spacing and the limit are MOGA Vector's own values; the
 continuous duplicate itself is in the Keys for drawing table of
 [the help page](https://help.adobe.com/archive/en_US/illustrator/cs3/illustrator_cs3_help.pdf#page=469). With Smart
 Guides off, this drag leaves a 70 × 50 and a 90 × 50 copy and the 110 × 70 rectangle:
@@ -21566,7 +21566,7 @@ Guides off, this drag leaves a 70 × 50 and a 90 × 50 copy and the 110 × 70 re
   the alignment buttons of the Paragraph panel, the Control bar and the Properties panel, the alignment shortcuts
   (`type.alignLeft`, `type.alignCenter`, `type.alignRight`, `type.justifyLeft` and `type.justifyAll`) and Reset Panel
   send `text.setStyle {justify, keepPosition: true}`, with a Type tool editing the text too, so the longest line of
-  point type stays where it is. Off, the lines move about the point the type was placed at. It is VectorCraft's own
+  point type stays where it is. Off, the lines move about the point the type was placed at. It is MOGA Vector's own
   option. `text.setStyle` does not read it: give `keepPosition` yourself. A paragraph style that sets an alignment
   leaves the object on its anchor. Reset Panel keeps the text in place when it sets the alignment; the other
   formatting it takes off, such as the direction, indents, a list marker or tab stops, moves the text as it does with
@@ -21574,7 +21574,7 @@ Guides off, this drag leaves a 70 × 50 and a 90 × 50 copy and the 110 × 70 re
 - `warichuPreview` (off by default): Preferences › Type › Preview Warichu Settings as Values Change. On, Warichu
   Settings (`ui.warichuSettings`) opens with its Preview box on. The dialog writes its Preview box back to this
   preference when it closes, by OK or Cancel. The row is dimmed while `showEastAsianOptions` is off. It is
-  VectorCraft's own option.
+  MOGA Vector's own option.
 - `showEastAsianOptions` and `showIndicOptions` (off by default): Show East Asian Options and Show Indic Options, which
   show those type options in the Character and Paragraph panels and elsewhere. The UI commands
   `type.eastAsianOptions {on?}` and `type.indicOptions {on?}`, in both panels' menus, set them too: without `on` they
@@ -21597,12 +21597,12 @@ Guides off, this drag leaves a 70 × 50 and a 90 × 50 copy and the 110 × 70 re
   a menu row the white area leaves 2 pt above and below it, where a highlighted row's color shows; the names and the
   rest of the menu keep the interface's colors. A sample appears once its face is ready, while the menu remains usable.
   It has an effect only while `fontPreview` is on, and Preferences dims
-  its checkbox while previews are off. It is VectorCraft's own option. `prefs.set` refuses a value that is not a
+  its checkbox while previews are off. It is MOGA Vector's own option. `prefs.set` refuses a value that is not a
   boolean.
 - `loadDocumentFonts` (off by default): Preferences › Type › Load fonts from the document's Fonts folder. On, a document
   that opens without some of its fonts uses the exact matches in the `Fonts` folder next to it while it is open, as with
   `document.open`'s `loadDocumentFonts` (see `text.useDocumentFonts`). New from Template uses the template's folder,
-  and recovery uses the recovered document's original folder. It is VectorCraft's own option. The web version does not
+  and recovery uses the recovered document's original folder. It is MOGA Vector's own option. The web version does not
   show it, because a document there has no folder next to it.
 - `hyphenationExceptions` (empty by default): Preferences › Hyphenation › Exceptions. A comma-separated list of words,
   matched without regard to case and in either Unicode spelling (`é` as one character, or as `e` and a combining
@@ -21613,14 +21613,14 @@ Guides off, this drag leaves a 70 × 50 and a 90 × 50 copy and the 110 × 70 re
   stays separate. Agents set it with `prefs.set`; the desktop canvas reads it on the next paint.
 - `showCharacterAlternates` (on by default): Preferences › Type › Show Character Alternates. On, the desktop canvas
   shows the alternate glyphs of the one character selected with a Type tool beside it (see
-  [Alternate glyphs](#alternate-glyphs)). Off, it shows none. It is VectorCraft's own option. `prefs.set` refuses a
+  [Alternate glyphs](#alternate-glyphs)). Off, it shows none. It is MOGA Vector's own option. `prefs.set` refuses a
   value that is not a boolean.
 - `highlightSubstitutedFonts` (on by default): Preferences › Type › Highlight Substituted Fonts. On, the canvas paints
   pink behind text drawn in a substitute for a missing font, in every open document. Off, no document shows that
   highlight. `document.setup` ignores this key and adds a `warnings` entry that names `prefs.set` to its reply. A file
   saved with the key in its Document Setup still opens and keeps the value it was saved with, and the preference
   decides whether that file shows the highlight.
-- `invertTextSelection` (off by default, VectorCraft's own): Preferences › Type › Invert Colors Under Selected Text. On,
+- `invertTextSelection` (off by default, MOGA Vector's own): Preferences › Type › Invert Colors Under Selected Text. On,
   text selected with a Type tool is highlighted by inverting the colors under it, with a light line and dark halo in
   the theme's overlay colors around it. Off, a blue tint marks the selection. The desktop app inverts in windows
   drawn with wgpu, and the browser app on WebGPU and WebGL2. A window with an sRGB surface or drawn with the OpenGL
@@ -21765,7 +21765,7 @@ symbol instance counts by its symbol's art. A symbol edit restarts the pins only
 the pinned objects draw in their rest or warped shape. A fill-only symbol edit keeps the pins on their rest shape.
 Editing the pinned objects also restarts the pins. When the pins restart, they start from the objects as they are,
 and pins outside the mesh are left out.
-This rule is VectorCraft's own.
+This rule is MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"object.puppetWarp.pins","params":{}}}
@@ -21897,7 +21897,7 @@ a string with a unit. Unit names: `Points`, `Picas`, `Inches`, `Millimeters`, `C
 When another control or a gesture replaced a preference's row in the Preferences window, `prefs.list` names it in
 `control`, in English. When a gesture that always works replaced the preference, the app no longer reads it:
 `prefs.set` still stores the value and adds a message to `warnings`, and `prefs.import` stores it without one.
-`renderThreads` is -1 for automatic (one worker thread for each processor thread VectorCraft may use, at most 64 and
+`renderThreads` is -1 for automatic (one worker thread for each processor thread MOGA Vector may use, at most 64 and
 none when it may use only one, or the count `VECTORCRAFT_RENDER_THREADS` gives when it is set), 0 for no worker threads, or 1 to 64 worker threads; the dialog
 shows -1 as Performance › Automatic Render Threads, a box over the field. Preferences reads the automatic count when
 the dialog opens and again when you clear the box to set a manual count. Clearing the box and checking it again before
@@ -21969,7 +21969,7 @@ value and the choices `Startup` and `None` are read. A preference an earlier ver
 document's units as they are, records no undo step, and is saved with the other preferences. An open Preferences
 dialog shows the imported values. `prefs.import` is refused as a `command.batch` step and as a dialog's preview. The dialog's Export Preferences… and Import Preferences… buttons run the two
 commands with a save or open dialog; the web build downloads the exported file and has no Import Preferences… button.
-Exporting and importing preferences is an optional VectorCraft feature.
+Exporting and importing preferences is an optional MOGA Vector feature.
 
 ```json
 {"name":"run_command","arguments":{"command":"prefs.import","params":{"data":"{\"format\":\"vectorcraft-preferences\",\"version\":1,\"prefs\":{\"uiAccent\":\"green\"}}"}}}
@@ -22047,8 +22047,8 @@ A saved or Recent preset whose size (up to 3,999,856 pt), `artboards` (1 to
 each range, and a size of 0 or less is read as 1 pt.
 The desktop app's `file.newDialog` (Cmd/Ctrl+N) opens the New Document dialog on the first Recent entry, or on the
 Print category's Letter while Recent is empty. With the `newDocumentClipboardPreset` preference on (Preferences ›
-General › New Document › Offer a Clipboard Preset Sized to Copied Art, VectorCraft's own preference, off by default),
-Recent starts with a Clipboard card as wide and tall as the visual bounds of the objects on VectorCraft's clipboard,
+General › New Document › Offer a Clipboard Preset Sized to Copied Art, MOGA Vector's own preference, off by default),
+Recent starts with a Clipboard card as wide and tall as the visual bounds of the objects on MOGA Vector's clipboard,
 in Preferences › Units › General, and the dialog opens on it. Every built-in, Recent and Saved card narrower or
 shorter than that art (as turned by the orientation) shows "Too small" before its title; the built-in and Recent cards
 also show the art's size in their hover text. The clipboard is read once, when the dialog opens; there is
@@ -22063,7 +22063,7 @@ does not choose them. Without such a choice, a built-in preset shows and opens i
 presets sized in pixels (Mobile, Web, Film & Video, Social and Branding's Logo), with Align New Objects to Pixel Grid
 on for Mobile and Web, and Preferences › Units › General for the others. A Recent card whose size line is longer than 14 characters shows it with fewer decimals; Preset
 Details shows the exact size. A built-in preset's card leaves the pixel size out of its name when no other preset of its
-category starts with the same name. These are VectorCraft's own rules. `file.newWithoutDialog` (Cmd/Ctrl+Alt+N) runs `file.new`
+category starts with the same name. These are MOGA Vector's own rules. `file.newWithoutDialog` (Cmd/Ctrl+Alt+N) runs `file.new`
 with those settings and the next untitled name, without opening the dialog, and returns what `file.new` returns.
 `window.nextDocument` (Cmd/Ctrl+F6) and `window.previousDocument` (Cmd/Ctrl+Shift+F6) make the next and the previous
 open document in tab order the current one, as a click on its tab does, and return `{index}`. After the last document
@@ -22089,7 +22089,7 @@ Vertically: side by side in one row), `horizontal` (Tile All Horizontally: stack
 two) and leave the others under their tabs. Those layouts show the first windows in tab order, and the current
 window takes the last pane when it is not among them, so a click on another tab brings that window into the last
 pane. Any other `layout` is an error, and the view stays as it is. The set of layouts and how each one places the panes
-are VectorCraft's own. The current document's pane is the canvas, and a press in another pane makes its document the
+are MOGA Vector's own. The current document's pane is the canvas, and a press in another pane makes its document the
 current one. `window.arrange.consolidateAllWindows` (Window › Arrange › Consolidate All Windows, also first in Arrange
 Documents) shows one document under its tab again and returns `{tiled: false}`. The arrangement is not saved.
 `ui.inspect` reports `tiled`, `tileLayout` and `panes` (each pane's `document` index, `rect` and whether it is
@@ -22178,7 +22178,7 @@ that is on shows only while the selection or the tool calls for it. With an imag
 is kept with the preferences and with the workspace; a workspace or preferences saved without them show every group,
 and a group id the bar does not have is dropped when they are read. Another `group`, or none, fails with "`group` must
 be one of …", and a `visible` that is not true or false fails with "`visible` must be true or false"; either leaves
-every group as it is. The groups and their contents are VectorCraft's own.
+every group as it is. The groups and their contents are MOGA Vector's own.
 `window.taskBar.actions {action, visible?}` (desktop app) turns one of the Contextual Task Bar's actions or chips on
 (`visible: true`), off (`false`) or toggles it (omitted or null), and returns `{action, visible}`. The actions are `imageTrace`,
 `cropImage`, `removeBackground`, `conceptToVector` (Concept to Vector), `embed` and `editOriginal` (Embed and Edit
@@ -22205,7 +22205,7 @@ is dropped when they are read. A `visible` of null toggles, as an omitted one do
 with "`action` must be one of …", and a `visible` that is not true, false or null fails with "`visible` must be true
 or false"; either leaves every action as it is.
 `window.taskBar.resetActions {}` (More Options › Reset Bar Actions) turns every action and chip on again and returns
-the ids it turned on. Choosing the bar's actions is VectorCraft's own.
+the ids it turned on. Choosing the bar's actions is MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"file.new","params":{"preset":"A4","orientation":"landscape","artboards":4,"artboardLayout":{"columns":2},"bleed":9}}}
@@ -22224,7 +22224,7 @@ and Align New Objects to Pixel Grid still apply. The profile's art, layers and a
 starts with one empty layer. The grid comes from Preferences › Guides & Grid, as it does for every document. When the
 preset's color mode differs from the profile's, the profile's colors are converted as `file.documentColorMode`
 converts them, through the new document's own color settings whatever document is in front: the profile's assigned
-color profiles, or the working spaces where it has none. That is VectorCraft's own rule.
+color profiles, or the working spaces where it has none. That is MOGA Vector's own rule.
 
 The shipped Film & Video profile starts its documents with View › Show Transparency Grid on
 (`view.transparencyGrid`), as the profile that has transparency grid options
@@ -22253,7 +22253,7 @@ and fill. A `font`, `style`, `size` or `color` given to `text.create` still wins
 ([Change the default font](https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/change-the-default-font-in-illustrator.html)).
 
 The profiles are `.vectorcraft` files named after their category in the `New Document Profiles` folder next to the
-preferences (VectorCraft's own place and form). A category without a file has the shipped profile, which holds the
+preferences (MOGA Vector's own place and form). A category without a file has the shipped profile, which holds the
 defaults. Runs without preferences (`VECTORCRAFT_NO_PREFS`) and the web build have no folder, so every document starts
 with the defaults.
 
@@ -22268,7 +22268,7 @@ with the defaults.
 - `file.newProfiles.reset {name}` deletes the category's file, so the shipped profile applies again, and returns
   `{name, reset}`. `reset` is false when there was no file. A link is removed and the file it leads to is kept; a
   folder is not deleted, and the command gives an error. A copy of the profile that is open stays open.
-- `file.newProfiles.applyDefaults {name}` (Use Profile Defaults, VectorCraft's own command) gives the active document
+- `file.newProfiles.applyDefaults {name}` (Use Profile Defaults, MOGA Vector's own command) gives the active document
   the default fill and stroke and the default font of another profile. The document's Default Graphic Style takes the
   fills, strokes, effects and transparency of the profile's, and its [Normal Character Style] takes the profile's
   attributes, with the profile's colors converted to the document's color mode and the swatches, patterns, symbols and
@@ -22298,7 +22298,7 @@ with the defaults.
   otherwise by its file name.
 
 The profile is read on every `file.new`, so a replayed journal or a recorded action uses the profile as it is when it
-runs, as `document.open` reads its file when it runs. A file larger than 64 MiB (VectorCraft's own limit) is not read.
+runs, as `document.open` reads its file when it runs. A file larger than 64 MiB (MOGA Vector's own limit) is not read.
 When the file is a link or a folder, cannot be read, is too large or is not a native document, or the request's read
 roots leave out the folder (whether or not the file exists), the document starts with the defaults and
 `file.new`'s result carries `profileError: {profile, reason}`; the desktop app shows the reason in the status bar, and
@@ -22316,7 +22316,7 @@ lists the names.
 `file.place` puts another file's art into the active document as one undo step without touching the clipboard:
 a raster image at 100% of its physical size (the resolution its file declares, else 72 ppi; linked to its `path`
 unless `link: false`; a Photoshop document as its merged image), an SVG as one group (fitted by its art's bounds; with `crop: "crop"` given, framed and clipped by its viewBox, #788), a PDF/.ai page as one clipped group, with the images, symbols, patterns
-and swatches it uses. A VectorCraft document read from `path` is a placed document: one locked object showing its
+and swatches it uses. A MOGA Vector document read from `path` is a placed document: one locked object showing its
 artboard `page` (or, with `crop: "bounding"`, its art's bounds), linked to the file and read again when it changes
 (see Linked images), and vectors in every output; with `link: false` (or from `dataBase64`) it is an editable copy
 of its art, as one clipped group. A PDF, `.ai` or `.ait` page read from `path` (with neither a non-empty `password` nor
@@ -22324,7 +22324,7 @@ of its art, as one clipped group. A PDF, `.ai` or `.ait` page read from `path` (
 art's bounds); with `link: false` it is placed as one clipped group. An EPS file, a PostScript file or a PostScript `.ai` read from `path` is a placed document
 too, showing the art `link: false` places (clipped to its bounding box, or its art's bounds with `crop: "bounding"`);
 with `link: false` or from `dataBase64` it is one group. `file.place`, `file.place.info` and `file.place.queue` leave a
-file at `path` of more than 64 MB on disk when `document.open` leaves it there. They leave a VectorCraft document
+file at `path` of more than 64 MB on disk when `document.open` leaves it there. They leave a MOGA Vector document
 placed with `link: false` on disk at any size. Some readers still read the whole file, including those for PNG and
 JPEG images, which keep the file's own bytes unless they reorient the image. A placed document that stays linked holds its whole file.
 A top-level layer of the file with an opacity, blend mode,
@@ -22412,7 +22412,7 @@ even-odd fill rule stays as it is). The link shows as modified when a plate file
 or is gone, as it does when the DCS file changes, and the app's link watch acts on a changed plate file as on a
 changed DCS file. `links.relink {copy: true}` fails for a DCS file that reads plate files of its own, and copies
 nothing. Opening a document reads a DCS file and its plates again even with the `lowResProxyEps` preference, which
-keeps the saved preview of other linked EPS files. These rules are VectorCraft's own: the screen, composite print and exports show the image as its plates
+keeps the saved preview of other linked EPS files. These rules are MOGA Vector's own: the screen, composite print and exports show the image as its plates
 mixed into CMYK (each ink amount times the ink's CMYK values, plates combined as `1 − (1 − a)(1 − b)`); Separations
 Preview and `file.print` separations show each plate on its own ink, and a spot plate prints as the document's swatch
 of its ink (else its CMYK values) with `spotsToProcess` or that ink's own `convertToProcess`. Separations Preview shows a reduced image's plates as the
@@ -22473,7 +22473,7 @@ It stays with that file when other files are placed or discarded; `current` inde
 In the app, same-named files also keep their own queued size and password requirement. Choosing another PDF
 page after a cursor click places that page at its own size; a drag keeps the chosen box.
 The cursor keeps an encrypted PDF, `.ai`
-or `.ait` file that it cannot read without the password, at 612 × 792 pt (VectorCraft's own size) with
+or `.ait` file that it cannot read without the password, at 612 × 792 pt (MOGA Vector's own size) with
 `needsPassword: true` and no thumbnail; in the app a click or drag on it asks for the password, and headless it places
 nothing. When a `thumbnail` lacks an image that could not be decoded, the `warnings` of the file say so. `file.place`, `file.place.queue` and
 `file.place.info` refuse, of the keys each one takes, a `link`, `replace` or `template` that is not true or false and a `thumbnail` that is not a
@@ -22497,16 +22497,16 @@ its own size, a DXF drawing at its scale, or on the artboard there when fitted o
 size fits it into the dragged box (a drag to exactly the file's queued size gives the place tool the same box as a click and
 is placed as one). Off, each
 file is placed with the options last confirmed for its format. The default, and the options a file is placed with
-when the checkbox is off, are VectorCraft's own choices.
+when the checkbox is off, are MOGA Vector's own choices.
 
 A Shift-click with the loaded place cursor opens the current file's import options before it is placed, however the
 cursor was loaded (the Place dialog with Show Import Options on or off, or `file.place.queue`); OK places the file at
 the click, and the cursor goes on to the next file. The help page
 ([Place multiple files](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf))
 describes a Shift-click on the file shown in the cursor as the way to change its import options. The rest are
-VectorCraft's own rules: with Show Import Options on, the Shift-click opens one dialog, not two; the dialog opens even
+MOGA Vector's own rules: with Show Import Options on, the Shift-click opens one dialog, not two; the dialog opens even
 when the cursor was loaded with `text`, `dxf`, `page`, `crop`, `layers`, `hiddenLayers` or `importSlices`, and a file
-whose format has no import options dialog in VectorCraft (a PNG image, a one-page PDF, a PSD file that is linked or
+whose format has no import options dialog in MOGA Vector (a PNG image, a one-page PDF, a PSD file that is linked or
 has one layer and no slices) is placed as a click places it, with the options the cursor was loaded with; Cancel
 leaves the file unplaced, as for a click with Show Import Options on; a Shift-drag places at the dragged size, as a
 drag does. Over MCP the Shift-click is a `pointer_gesture` with `mods: {shift: true}`; the place tool's `file.place`
@@ -22572,7 +22572,7 @@ the pieces of a cut path. The limit also applies to `object.transform`, `layer.m
 `copy: true`, and to the copies that `addon.contour.set` and `addon.pathtools.shape.duplicateReverseSlice` make.
 Artboard copies count the artwork from all artboards in the command together. A mask that only one of
 the objects has does not count.
-Copy keeps objects over the limit on VectorCraft's own clipboard, but offers other apps only the text of type, and the
+Copy keeps objects over the limit on MOGA Vector's own clipboard, but offers other apps only the text of type, and the
 status bar says so: `clipboard.flavours` lists no other format, and `clipboard.exportSvg`, `clipboard.exportPng` and
 `clipboard.exportPdf` are errors. A library graphic has a mask for each object, so `library.add` and the `document.save`
 of a graphic that `library.editGraphic` opened have the same limit.
@@ -22654,12 +22654,12 @@ history as they were. With the Artboard tool and one artboard selected, a button
 middle of each edge where an artboard of the same size fits on that side (within the canvas and overlapping no other
 artboard): a click runs `artboard.new {beside, side}`, an Alt-click `artboard.duplicate {index, side, art: true}`, and
 the new artboard becomes the active one. An Alt-click on a locked artboard's button does nothing.
-VectorCraft measures each object in a layer or sublayer separately. It treats groups as single objects and measures
+MOGA Vector measures each object in a layer or sublayer separately. It treats groups as single objects and measures
 clip groups by their clipping paths. An artboard takes objects wholly inside it. If an object lies wholly inside two
 overlapping unlocked artboards, either artboard can take it when you edit that artboard on its own. An artboard
 also takes an object within its bleed if no other artboard owns it. For other overlaps, the owning artboard takes
 the object.
-VectorCraft picks the owner by the object's center, or by greatest overlap if the center is outside all artboards.
+MOGA Vector picks the owner by the object's center, or by greatest overlap if the center is outside all artboards.
 An overhanging background or a group crossing an edge can go with its artboard.
 `artboard.copy`, `artboard.cut`, `artboard.duplicate`, `artboard.move` (with and without `copy`), and
 `artboard.setProps` with `moveArt` or `scaleArt` use these rules. Artboard tool drags use the same rules. Smart Guides
@@ -22720,7 +22720,7 @@ Artboard) makes its handle drags proportional and passes `scaleArt`, as do Prope
 artboard size fields while the tool is in use.
 
 `artboard.setProps {artboards: [{index, name?, color?, guideLabel?, locked?, showCenterMark?, showCrossHairs?, showVideoSafeAreas?, videoRulerPixelAspectRatio?, x?, y?, width?, height?}…], scaleArt?, moveArt?, …}` sets several
-artboards in one undo step, each with its own fields; the other params apply to all of them. VectorCraft determines
+artboards in one undo step, each with its own fields; the other params apply to all of them. MOGA Vector determines
 which art moves or scales with each artboard before it changes any artboard. An object eligible for several
 artboards goes with the first listed artboard that moves or scales it. An artboard whose new `x` or `y` at the same size moves its art (`moveArt`) takes its own
 screen print marks group wherever it lies, and leaves another artboard's group lying on it to that artboard
@@ -22761,7 +22761,7 @@ records no undo step → `{renamed: [index…]}`. With no params, a menu click o
 
 Switch Orientation: `artboard.switchOrientation {index? | indices?, scaleArt?, patterns?, lockedAndHidden?}` swaps the width and height of each
 artboard in one undo step, by default those the Artboard tool has selected, else its active one. Each top-left corner
-stays put, as with the Properties panel's Portrait and Landscape buttons. This rule for several artboards is VectorCraft's
+stays put, as with the Properties panel's Portrait and Landscape buttons. This rule for several artboards is MOGA Vector's
 own. A square artboard and a locked one stay as they are, and the call fails with `the artboard is locked` when every
 artboard it names is locked. When no artboard changes, the command records no undo step → `{switched: [index…]}`.
 `scaleArt` scales the art with each artboard and defaults to the Artboard tool's Scale Artwork with Artboard option.
@@ -22789,7 +22789,7 @@ them, stays where it is. With `to: "artboard"` and `spacing`, `artboard.distribu
 `spacing` points apart, outward from that artboard in their order, and `artboard.distributeSpacing` leaves a gap of
 `spacing` points between neighbors; two artboards are enough, a negative `spacing` overlaps them, and an `artboard`
 that is not one of the artboards distributed fails with `no such artboard`. Without `to: "artboard"`, `spacing` is not
-used. These rules for `to`, `artboard` and `spacing` are VectorCraft's own.
+used. These rules for `to`, `artboard` and `spacing` are MOGA Vector's own.
 
 When a call with `to: "artboard"` names no `artboard`, its journal entry records the active artboard it used as
 `activeArtboard`. A replay of the journal aligns to that artboard, and a recorded action leaves the value out and
@@ -22798,7 +22798,7 @@ aligns to the artboard that is active when it plays. An `artboard` the call name
 `moveArt` moves the art on each artboard (as `artboard.move` takes it) with it and defaults to the Artboard tool's Move Artwork with
 Artboard option. `patterns` and `lockedAndHidden` work as they do on `artboard.move`. An artboard's own guides move
 with it. A locked artboard stays where it is: it still counts in the bounds and keeps its place in the order, and a
-call fails with `the artboard is locked` when every artboard it names is locked. That rule is VectorCraft's own. Each
+call fails with `the artboard is locked` when every artboard it names is locked. That rule is MOGA Vector's own. Each
 command is one undo step, and records none when no artboard moves (fewer artboards than it needs included). A direction,
 `to`, `axis`, `artboard`, `spacing` or switch with a value outside the ones listed is an error, and nothing changes.
 A `spacing` that would move an artboard past the edge of the canvas fails with
@@ -22871,7 +22871,7 @@ no other control has the keyboard focus, runs it with `at` at the pointer over t
 A press with Space held pans or zooms as usual and places nothing. Esc, another tool or another document cancels it
 without an edit. The status bar reads "Click on the canvas to place the
 artboards (Esc cancels)" meanwhile. The top-left reference point, the outline, the first artboard staying
-where it is without `at` and the rules for locked artboards and art on other artboards are VectorCraft's own. Object › Artboards ›
+where it is without `at` and the rules for locked artboards and art on other artboards are MOGA Vector's own. Object › Artboards ›
 Rearrange All Artboards…, the Artboards panel's Rearrange All Artboards… and the Properties panel's Rearrange All still
 lay out every artboard at once.
 
@@ -22889,7 +22889,7 @@ second one 100 pt above the first. `at` is the top-left of the same cell at any 
 `topToBottom`, the last one's with `bottomToTop`), and with a reversed step other cells can be above it.
 Both values are refused with any other layout. In the dialog, Layout Order offers Top to Bottom and Bottom to Top while
 Layout is Arrange by Column (field `order`), and the other layouts keep their own Left-to-Right or Right-to-Left choice.
-The vertical order is VectorCraft's own.
+The vertical order is MOGA Vector's own.
 
 The Rearrange All Artboards dialog (key `artboard.rearrange` without `indices`) has a Preview checkbox, field `preview`,
 off when the dialog opens. While it is on, the artboards, and their art with `moveArtwork`, follow the fields on the
@@ -22897,7 +22897,7 @@ canvas. Cancel or turning it off puts them back without a history step, and OK k
 none when nothing moved. While it is off, the fields apply on OK only. Another document in front or File › Revert ends
 the preview. It starts again when the document the dialog opened on is in front; after a revert it does not, and OK asks
 for the dialog to be reopened. Rearrange for the selected artboards has no Preview checkbox. The checkbox is
-VectorCraft's own.
+MOGA Vector's own.
 
 Locked artboards: `artboard.setProps {index, locked: true}` locks an artboard and `{index, locked: false}` unlocks it,
 each in one undo step. The Artboards panel's lock column, left of a row's options icon, shows a lock on a locked
@@ -22960,7 +22960,7 @@ guides (`guide.add {artboard}`) in the label's color instead of the guide color 
 canvas guides, guides of an artboard without a label and guides whose artboard is gone keep the preference's color, and
 selected guides are still drawn in the selection color. The value is a layer color's name, spelled exactly as Layer
 Options lists it (`"Light Blue"`, `"Red"`, …), or `#rrggbb`; null clears it, and new artboards and older files have none.
-The label is VectorCraft's own (no public documentation describes one): it is screen-only, so exports and print leave
+The label is MOGA Vector's own (no public documentation describes one): it is screen-only, so exports and print leave
 it out, the paper and the artboard's background color stay as they are, and a locked artboard's label can change.
 Anything else (a preset's index, another letter case, `#rrggbbaa`) is refused with "`guideLabel` is null, a layer
 color's name or #rrggbb", and a list with a bad value anywhere changes nothing. Duplicates and copies keep it, the
@@ -22972,7 +22972,7 @@ Artboard Options' Global checkboxes are application preferences, not artboard pr
 (Fade Region Outside Artboard) and `artboardUpdateWhileDragging` (Update While Dragging), both on by default
 (`prefs.set {values: {fadeRegionOutsideArtboard: false}}`; also Edit › Preferences › General › Artboards). With
 the first on, the canvas draws everything outside the artboards darker while the Artboard tool is active, the pasteboard
-and the art on it: each color channel at 60% of its value, VectorCraft's own amount. With the second off, that area
+and the art on it: each color channel at 60% of its value, MOGA Vector's own amount. With the second off, that area
 draws as usual while the Artboard tool moves or resizes an artboard and darker again when the drag ends. When crossing
 artboards would leave more than 4,096 separate rectangles in view, only the area outside the box around all the
 artboards draws darker. Presentation Mode, exports and print do not change. The user guide describes both checkboxes under Artboard options
@@ -22980,7 +22980,7 @@ artboards draws darker. Presentation Mode, exports and print do not change. The 
 
 Convert to Artboards Offset, below those checkboxes and in Edit › Preferences › General › Artboards, is the preference
 `convertToArtboardsOffset`: 0 by default, from -1296 to 1296 pt, shown in the General unit. The setting and its range are
-VectorCraft's own. `artboard.convertToArtboards {offset?}` (Object › Artboards › Convert to Artboards) makes an artboard of
+MOGA Vector's own. `artboard.convertToArtboards {offset?}` (Object › Artboards › Convert to Artboards) makes an artboard of
 each selected object's bounds, with every edge moved out by `offset` points, or in when it is negative, and removes the
 objects, in one undo step. Left out, `offset` is the preference; the journal records the value used, and a step saved
 without one plays back with 0. A step that `ui.action.insertMenuItem` inserts holds the preference at insertion. An
@@ -23076,10 +23076,10 @@ are left out. `fields` takes `file.info`'s editable keys in place of the documen
 metadata templates folder as `<name>.xmp` (the folder is made when it is missing; a name with characters file systems reject, a dot at either end, or a
 device name such as `CON` is refused, and a template of the same name is replaced), `path` writes that file, and with
 neither the reply's `data` is the packet; `name` and `path` together are refused. In the app the folder is
-`Metadata Templates` in VectorCraft's settings folder; the web build has none.
+`Metadata Templates` in MOGA Vector's settings folder; the web build has none.
 `file.info.applyTemplate {path?|name?|data?, mode, apply?, base?}` reads one template (a file, a template in the
 folder, or the packet as text; at most 8 MB, more than any saved template holds) and merges it in one undo step, recording nothing when no field changes.
-`mode` is VectorCraft's own name for the three ways: `replace` clears the fields a template can hold (not the title)
+`mode` is MOGA Vector's own name for the three ways: `replace` clears the fields a template can hold (not the title)
 and takes the template's, `keep` keeps the fields and takes each one the template gives, and `append` keeps the fields,
 adds the template's keywords and takes its other fields only where the field is empty. A value `file.info` would
 refuse is left out. With `apply: false` nothing changes and the reply is the merged File Info, merged into `base` (the
@@ -23117,7 +23117,7 @@ inks of objects that shadows, glows, Feather, nonlinear Gaussian Blur, Radial Bl
 ([Spot colors and transparency](https://helpx.adobe.com/illustrator/using/effects.html)). Each ink becomes an image
 colorized with its swatch, multiplied over an image of the process colors, in one group, with an opacity mask where the
 object is see-through. An object in one solid spot ink
-is that ink's image alone in the group. VectorCraft makes one process-color image instead when the object has another
+is that ink's image alone in the group. MOGA Vector makes one process-color image instead when the object has another
 raster effect (including linear Gaussian Blur), a 3D effect, a color adjustment, a brush stroke, a color mask or a placed
 document, or a blending mode other than Normal, Multiply, Darken or Color Burn inside it. Print separations make
 no exception for the blending mode when every spot ink of the object prints on a plate of its own; the other
@@ -23476,7 +23476,7 @@ The result lists `missingLinks`
 (their images show the preview), `modifiedLinks` (left as they were; read again only with the preference
 `updateLinks: "automatically"`, then they are in `updatedLinks`), each as `{name, path, ids}`, with `refused` (why the
 path isn't followed) when it isn't. The linked files that `document.open`, or `file.place` of a file whose art has links,
-reads may take 4 GB of memory together, or 1 GB in a web browser (VectorCraft's own limit). A file past that is read only when the free memory is
+reads may take 4 GB of memory together, or 1 GB in a web browser (MOGA Vector's own limit). A file past that is read only when the free memory is
 known and has room for it. For a file that is not read for that reason, the document keeps what it shows of it (a preview, a placeholder or, for a changed placed document, its earlier content), and one of the
 `warnings` names the first 10 such files and counts the rest; it is not in `missingLinks`, and it is in `modifiedLinks` when its size changed. `links.update` reads
 it. When the file is linked in a placed document, pass the id of that placed document in `ids`: without `ids`, a placed document whose own file has not changed is not read again while the document has its content. The desktop app also checks the active document's links when its window
@@ -23551,7 +23551,7 @@ a side), and a save writes the preview (Include Linked Files: the file); output 
 preview with a warning when it is gone or changed. The warnings count the previews that the output draws, not those of
 hidden objects or of art outside the artboards it writes. A PSD layer holds its object's pixels at full opacity, so with
 `maxEditability` an image at 0% opacity counts too.
-`links.list` and `links.info` give them `document: true`, the file's `format` (`VectorCraft`, `PDF`,
+`links.list` and `links.info` give them `document: true`, the file's `format` (`MOGA Vector`, `PDF`,
 `PDF-compatible .ai`, `EPS`, `PostScript`) and the artboard's or page's `pageWidth` and `pageHeight` (pt). A relinked
 PDF shows the same page and box of the new file. File › Package copies a placed PDF, `.ai` or EPS file as it is. For a `.ai` file read from
 its editing data, or an EPS file read from the native document it carries, Package also copies the files its art
@@ -23576,7 +23576,7 @@ different amounts in width and height can bring several definitions of a symbol 
 symbols that show it, for instances turned or sized differently. It is refused with an error when it needs over 1024 definitions besides one for each symbol of the
 file, when those extra definitions hold more objects or path anchors than a file may, with type, meshes, appearances
 and other object data counted as the anchors they take the memory of, or when the symbols are drawn in over 65,536
-turns and sizes, or in fewer when their art holds many instances (VectorCraft's own limits).
+turns and sizes, or in fewer when their art holds many instances (MOGA Vector's own limits).
 The designs that the copy's graphs name for their columns, bars and markers join the document too, with what their art
 uses. A design that differs from the document's of that name gets a free name (`Coin 2`), and the graphs name it so. So
 does one whose name a graph of the document gives for a design that the document does not hold. A graph that names a
@@ -23686,7 +23686,7 @@ of the merged cells, the next one in its row gives its own text, as in a Word do
 holds is left out without a warning, its notes included, and neither its paragraphs count in lists nor its notes in the
 numbers of the others. Some cells keep their text although the file marks them as merged: one that follows no merged
 cell, those of a row that has more or fewer cells than definitions (`\cellx`) or that the file doesn't end, a row's
-cells past the first 1,024, and those of tables nested more than 64 deep. The two limits are VectorCraft's own.
+cells past the first 1,024, and those of tables nested more than 64 deep. The two limits are MOGA Vector's own.
 The file's 8-bit text (its bytes and `\'hh` escapes) is read in the code page of the font it is set in, which
 the font table names with `\cpg` or `\fcharset`, or else in the document's (`\ansicpg`, or the page of `\ansi`, `\mac`,
 `\pc` or `\pca`). The code pages read are 874 and 1250 to 1258 (Windows), 437, 737, 850, 852, 857 and 866 (DOS), 10000
@@ -23791,7 +23791,7 @@ available). The number of a list paragraph whose line starts with a character at
 one of those symbol fonts, is text unless the number is in the same font. A symbol without a font, or whose code isn't
 one to four hexadecimal digits or is a control character or half of a surrogate pair, is left out, and `warnings` says so;
 it also says when a symbol or the number of a list that needs the font table was placed without it, because it can't be
-read. These rules are VectorCraft's own. An extended symbol (`w16se:symEx`), which an emoji can be held as, places in the same way, and its
+read. These rules are MOGA Vector's own. An extended symbol (`w16se:symEx`), which an emoji can be held as, places in the same way, and its
 code can have eight digits.
 
 Of content that a Word document holds in several forms (`mc:AlternateContent`), among its paragraphs, table rows and
@@ -23803,12 +23803,12 @@ to the next form, and a Choice of other namespaces that holds only drawings is t
 Run properties in a form (`w:rPr`) format what that form holds. Those of the first form whose namespaces are read also
 format what the run holds outside its forms.
 Alternate content inside such a Choice counts by the forms that would be taken there: text in a later one, which stands
-for its pictures, neither rules the Choice out nor is placed from it. These rules are VectorCraft's own. A Choice is
+for its pictures, neither rules the Choice out nor is placed from it. These rules are MOGA Vector's own. A Choice is
 never taken when its `Requires` names no prefix, more than 16 or one that isn't declared.
 
 The text of a Word document's text boxes, those in groups and drawing canvases included, is placed after the main text
 with its formatting, in the order of their anchors: each text box starts a new paragraph, a text box inside another
-comes right after it, and blank paragraphs at its end are left out. Where the text goes is VectorCraft's own rule, and
+comes right after it, and blank paragraphs at its end are left out. Where the text goes is MOGA Vector's own rule, and
 `warnings` says that text boxes were placed after the text. A list starts again in each text box, instead of counting on
 from the main text or the text box before. A text box anchored in hidden or deleted text or in a
 field's instructions is left out with that text, and so is a hidden one. Of a text box or picture that the file holds in
@@ -23820,7 +23820,7 @@ The text of a shape in a locked canvas (`lc:lockedCanvas`), which is DrawingML, 
 same order and within the same limits. Its size, font, bold, italic, underline, strikethrough, caps, superscript and
 subscript, RGB color, alignment, indents, direction and the paragraph spacing given in points are read, from its runs,
 its paragraphs and their levels of the shape's list styles; a size that none of these gives is 18 pt. Bullets, line
-spacing and theme colors are not, and the document's styles don't format it: these are VectorCraft's own rules.
+spacing and theme colors are not, and the document's styles don't format it: these are MOGA Vector's own rules.
 
 The text of a DrawingML table (`a:tbl`), in a locked canvas or another drawing, is one such text box: each row is a
 paragraph with its cells separated by tabs, as in a table of the main text, in the paragraph formatting of its last cell
@@ -23838,7 +23838,7 @@ the document. A starting number is that of the document's first note and of the 
 are digits (01, 02, 03 and 001, 002, 003 included), letters and roman numerals, both of which are digits past 3,999.
 Numbers in the formats `bullet`, `bahtText`, `dollarText` and `decimalHalfWidth` are 1, 2, 3 for footnotes and endnotes
 alike, without a warning. Three changes are named in `warnings`: numbers in any other format have the one the file gives for programs without it
-(`mc:Fallback`, of the innermost block that has a format VectorCraft has), or else are 1, 2, 3 or i, ii, iii, and the
+(`mc:Fallback`, of the innermost block that has a format MOGA Vector has), or else are 1, 2, 3 or i, ii, iii, and the
 warning names each kind of number written in this way once; numbers that restart on each page restart at each section that starts
 on a new page (not at one of the type `continuous` or `nextColumn`), and are named when an earlier note could be on the
 same page; and when the document's settings are there but can't be read, the numbers are those of a document without
@@ -23846,8 +23846,8 @@ them. A starting number of 0 is 1, and one that isn't a whole number from 0 to 6
 section gives way to the document's, and that of the document to 1. A number format that isn't one of those the file
 format lists counts as left out in the same way, without a warning, unless its compatibility block
 (`mc:AlternateContent`) has a listed one after it, as in `mc:Fallback`, which then counts. A note referred to in a text box counts after the main text's, in the last
-section. These are VectorCraft's own rules. A reference with a custom mark (`w:customMarkFollows`) keeps that mark
-and is not counted. The place of the notes is VectorCraft's own rule. A note is placed once, and another reference to it
+section. These are MOGA Vector's own rules. A reference with a custom mark (`w:customMarkFollows`) keeps that mark
+and is not counted. The place of the notes is MOGA Vector's own rule. A note is placed once, and another reference to it
 repeats its number. A note that is only referred to in hidden or deleted text or in a field's instructions is left out and not counted. `warnings`
 says that notes were placed after the text. It also says when a reference to a note the document doesn't hold, or one in
 the text of a note, a header or a footer, was left out, and when the footnotes or the endnotes were left out because
@@ -23874,7 +23874,7 @@ before, has a different first page (`w:titlePg`), and one for even pages only wh
 their own (`w:evenAndOddHeaders`); the others are left out, with a warning when one has text or a picture. A page number
 places as the result its field holds. Of two references of a section for the same pages, the first is read. A section
 break deleted with Track Changes ends no section: the next section takes its headers and footers where it has none of
-its own, and the others are left out with a warning. Where the headers and footers go is VectorCraft's own rule, and
+its own, and the others are left out with a warning. Where the headers and footers go is MOGA Vector's own rule, and
 `warnings` says that they were placed after the text. It also says when some or all of them were left out, and why the
 first one was: its part is missing, damaged, holds something else or doesn't fit, with its relationships, in what the
 parts before it (the main text's, the notes', the document's settings and the other headers and footers) leave of the
@@ -24033,7 +24033,7 @@ ones that are left are one blank cell, or none if all are deleted.
 
 ## PDF presets
 
-`pdf.preset.list` lists the built-in presets (`VectorCraft Default`, which preserves editing, then High Quality Print,
+`pdf.preset.list` lists the built-in presets (`MOGA Vector Default`, which preserves editing, then High Quality Print,
 Press Quality, Smallest File Size and the PDF/X presets, `builtIn: true`; `supported` says the writer produces the
 preset's standard) and the saved ones, each with its `description` and `settings`. `pdf.preset.save {name?,
 newName?, description?, preset?, …document.exportPdf options}` creates or changes a saved preset (a change starts from
@@ -24067,15 +24067,15 @@ encodable name can keep its identity as a spot. With inner stroke lobe trimming 
 a stroke that would lose a lobe also rules out this format. A later preference change does not affect
 the pending copy. The stored `copyAicb` and `aicbMode` choices remain unused.
 On Windows, Copy and Cut put SVG, PDF, eligible legacy paths, EMF and PNG on the clipboard in that order and the text last, after
-VectorCraft's own copy and the Craft apps' objects. A program that pastes the first format it knows finds the EMF
+MOGA Vector's own copy and the Craft apps' objects. A program that pastes the first format it knows finds the EMF
 before the bitmap. The EMF writes partly transparent solid fills and strokes opaque and leaves out blending modes and
 opacity masks, which the PNG keeps; fills and strokes at 0% opacity are left out of both. When the EMF can't show the
 copied art as it looks for one of these reasons or another the status bar notes, such as inline graphics left out of
 type, the PNG goes before it. Type written as outlines and patterns written as their tiles are noted too, but look the
-same, so the EMF stays first. Art wider or taller than 409,600 pt, VectorCraft's own limit, gets no PNG, and the status
+same, so the EMF stays first. Art wider or taller than 409,600 pt, MOGA Vector's own limit, gets no PNG, and the status
 bar says so; its EMF is then offered whether or not it shows the art as it looks.
 The Craft apps' objects have no symbols, so an instance is copied as the art it shows. One copy holds at most 262,144
-objects of such art, VectorCraft's own limit. A path counts as one more object for each 32 anchor points, an image for
+objects of such art, MOGA Vector's own limit. A path counts as one more object for each 32 anchor points, an image for
 each 65,536 bytes, and type for each byte of its text. Past the limit an object is copied as a PNG, unless it is too large for one or
 the PNGs of the copy already draw as much symbol art as they may. When an object without a PNG would lose part of its
 look, such as its effects, a blending mode or a group's own fill or stroke, Copy leaves out the Craft apps' objects and
@@ -24089,7 +24089,7 @@ looks), `image/png` (whatever the preferences, up to the size above; PDF, EMF an
 effects drawn as pixels too, total at most 1 MiB, so a paste never reads a photo back as text, #2213). The SVG, PDF, EMF
 and PNG are made with the color settings and the Document Raster Effects Settings of the document the objects came from.
 They show colors through the profiles that document had at the copy, or through the working spaces of that moment. The PDF
-of a CMYK document's art is exported in CMYK, and the PNG is always RGB. A copy that another VectorCraft window reads
+of a CMYK document's art is exported in CMYK, and the PNG is always RGB. A copy that another MOGA Vector window reads
 brings the profiles that the document's own file carried, unless they would take it past the clipboard's size limit.
 A copy that is too large for a paste to read even without them has no `application/x-vectorcraft-clip-v1` data.
 Linked files that the clipboard holds only as previews
@@ -24144,7 +24144,7 @@ drawing left out or changed is listed in the import's `warnings` and again in th
 which the desktop app shows in the status bar (the first of several and how many there are, with all of them in the
 message's hover; a batch that also asks to select characters again after the type was laid out again shows them all
 with that request). A later paste without warnings, also in a batch, clears that message. In the desktop app it stays what Paste takes
-until something is copied, in VectorCraft or in another app; on Windows and Linux a copy in another app is noticed when
+until something is copied, in MOGA Vector or in another app; on Windows and Linux a copy in another app is noticed when
 it changes the clipboard's text or, with no text on it, which files were copied or else the first format Paste reads,
 and an import made while another app keeps the clipboard from being read counts what the next Paste finds there as
 older. An import in a script counts from when the script ends. `edit.paste` while type is edited
@@ -24180,7 +24180,7 @@ nothing and reports why. FreeHand clipboard data is asked for by the Windows for
 `FreeHand 10.0`, `FreeHand 11.0` and `FreeHand MX`. A background thread makes the
 formats and they are published when they are ready. While that thread has a save, an export, a print or a recovery
 copy to finish, Copy and Cut make and publish them at once. When another Copy or Cut, or a copy of text in
-VectorCraft, comes first, they are dropped. Pasting what VectorCraft copied keeps the lossless internal clipboard,
+MOGA Vector, comes first, they are dropped. Pasting what MOGA Vector copied keeps the lossless internal clipboard,
 also before its formats are published. When the formats could not be written (another app held the clipboard open
 or refused the write), Paste uses the internal clipboard while the saved clipboard text still matches. A paste
 into a text field or type takes the copy's text, or nothing when the formats have no text. On macOS a later copy of the
@@ -24210,25 +24210,25 @@ centered where the view was and goes where new art went (the current layer, the 
 Inside drew into), and Paste in Front and Paste in Back paste next
 to the objects selected when it was given (a second paste given before the first is pasted goes next to the first).
 A Copy or Cut made meanwhile keeps the internal clipboard it made. On Windows, for a paste from the menus or keys
-outside text editing, VectorCraft uses its internal copy without opening the system clipboard when the clipboard's
-sequence number matches the copy it published. Canvas Paste also uses the internal copy while VectorCraft is
+outside text editing, MOGA Vector uses its internal copy without opening the system clipboard when the clipboard's
+sequence number matches the copy it published. Canvas Paste also uses the internal copy while MOGA Vector is
 preparing its own Copy, even if another app copies in the meantime. Otherwise, the paste worker reads pictures,
 text, and vector formats from other clipboard offers. If a recoverable error occurs while the paste worker checks
 the clipboard text saved after a failed Copy or Cut, the worker tries the available formats. It clears the
 failed write record when a later read returns different text, including when no text was saved. A text read
 error or a bitmap alone leaves the record in place. The worker uses the internal copy if a later read confirms
 the saved text and the search finishes without another usable format, or if that text is beside a PDF, EPS or EMF. It reports the first recoverable error if
-the search finishes without reading a usable format or confirming the saved text. VectorCraft records the
+the search finishes without reading a usable format or confirming the saved text. MOGA Vector records the
 clipboard sequence and owner at each native paste key press. A paste key without a native receipt checks the
-clipboard when VectorCraft routes the event.
+clipboard when MOGA Vector routes the event.
 If a click comes before a canvas paste shortcut in the same batch, the click settles focus before Paste.
 If the shortcut comes first, Paste uses the existing focus and the click waits for a later frame.
 When an editor successfully writes text or a picture for Cut or Copy, a deferred plain text paste in the same
 window checks the clipboard identity recorded during that write. If another app replaces that offer before
-the paste reads it, VectorCraft asks you to paste again. A failed or empty write keeps the paste's original offer.
+the paste reads it, MOGA Vector asks you to paste again. A failed or empty write keeps the paste's original offer.
 Starting or queuing a canvas worker paste sets
 the status bar to "Pasting…". Finishing an earlier paste can clear that message while a later paste remains queued
-or running. If an offer queued for a system read changes outside VectorCraft's reads, the status bar asks you to paste again. This
+or running. If an offer queued for a system read changes outside MOGA Vector's reads, the status bar asks you to paste again. This
 includes changes caused by another app requesting a delayed format.
 A decoded bitmap waits while a dialog is open or a
 drag is held, and the status bar shows "Pasting when the dialog closes or the drag ends…". A press the canvas
@@ -24285,12 +24285,12 @@ their lineweight and a linetype per dash pattern, and placed images image entiti
 to PNG or JPEG files (`rasterFormat`) written next to the drawing (`linked` in the result). `includeImages: false`
 leaves placed images out, with no image entity, no linked file and no decoding of their pixels, and `includeHatches:
 false` writes each filled area as its outlines alone, without its solid hatch (both default to `true`; these two
-options are VectorCraft's own). Either one, when it leaves something out, adds one note to `warnings`. Coordinates are y up
+options are MOGA Vector's own). Either one, when it leaves something out, adds one note to `warnings`. Coordinates are y up
 from the bottom-left corner of the first artboard (or `artboard`), in drawing units: `scale` units per `unit` (default
 1 mm = 1 unit, which sets `$INSUNITS` in 2000 and later; R12 to R14 have no unit setting, so a 1:1 export in a unit
-`$INSUNITS` names (any unit but points, picas, pixels and Q) adds a note to `warnings`; VectorCraft imports such a file
+`$INSUNITS` names (any unit but points, picas, pixels and Q) adds a note to `warnings`; MOGA Vector imports such a file
 in millimeters unless a unit is set on import, and other apps may assume another unit. Points, picas and pixels
-have no `$INSUNITS` code in any version: a 1:1 export in one is unitless and adds a note to `warnings`, and VectorCraft
+have no `$INSUNITS` code in any version: a 1:1 export in one is unitless and adds a note to `warnings`, and MOGA Vector
 opens it in inches (2000 and later) or millimeters (R12 to R14)); `scaleLineweights` scales the lineweights with them. `colors` is `8`, `16` or
 `256` indexed colours, or `true` (default; true colour with the nearest index, DXF 2004 and later). `preserve:
 "appearance"` (default) writes type as glyph outlines and the strokes a CAD line can't draw (inside or outside,
@@ -24399,7 +24399,7 @@ their lines and arrowheads, multileaders with their text or block; multilines th
 their style's fill, joints and caps; a helix the path of its spline. An entity that comes in as several objects is a
 group. Once the drawing has 2,000,000 objects, the rest are left out and the objects of an entity stay separate, each
 with a warning. Points, leaders and multilines past 4,000,000 path points in all are left out, with a warning, and so is
-any path that would take all the art past 4,000,000 path points. These limits are VectorCraft's own. Those on a drawing's
+any path that would take all the art past 4,000,000 path points. These limits are MOGA Vector's own. Those on a drawing's
 dashes, clipping steps, measured text, objects and path points in all hold for each 64 MB of its DXF, that of the
 drawings it references included, so a larger drawing gets them once for each 64 MB; in the web app they hold for the
 whole drawing. A drawing of more than 64 MB that can't be read in the free memory is refused with an error. When only
@@ -24410,7 +24410,7 @@ limit returns an error, and so does a save as EPS, PDF or SVG that carries the n
 its constant attributes, and an insert's attribute that repeats one shown there adds nothing. The drawing's `$ATTMODE` says which
 attributes show, in the drawings it references too: 0 none, 1 the ones that are not invisible, 2 all. An attribute of
 an insert or multileader is left out when its layer is off or frozen, unless the insert or multileader is on that layer
-too; one on layer 0 takes the layer of its insert or multileader. Names longer than 1,024 bytes (VectorCraft's own
+too; one on layer 0 takes the layer of its insert or multileader. Names longer than 1,024 bytes (MOGA Vector's own
 limit) are not looked up: a leader whose arrowhead block is missing or has such a name comes in with a filled arrow, a
 multileader with such a block comes in without it, and a multiline whose style is missing or has such a linetype name
 comes in as plain lines, each with a warning. Indexed colours
@@ -24529,7 +24529,7 @@ With automation read roots, a file outside them has no `path` or `found` in `lin
 An image placed from a DCS file has the `format` `DCS`. `links.list {dcsTransparency: true}` (the panel menu's Show
 DCS Transparency Interactions, off by default) adds `dcsTransparency: true` to the rows of such images that
 [are transparent or overlap transparent objects](https://helpx.adobe.com/illustrator/desktop/add-and-import-files/import-other-file-types/eps-and-dcs-file-import-in-illustrator.html),
-and the panel shows a warning mark on them. VectorCraft's rule for it: the image, or a group or layer holding it, has
+and the panel shows a warning mark on them. MOGA Vector's rule for it: the image, or a group or layer holding it, has
 an opacity below 100%, a blend mode other than Normal, an opacity mask or an effect, or its bounds overlap the
 bounds of another visible object that has one of those or a gradient with a transparent stop (in a fill, a stroke or
 a character's fill or stroke); a DCS image with transparency of its own counts as such an object. Bounds are cut to the
@@ -24549,7 +24549,7 @@ image is written in. An image that has an EXIF or TIFF orientation is written wi
 draws it, and without that orientation. For a TIFF with several pages, this is the orientation of the page the canvas shows.
 `ids` of one image works as `id` does. `links.unembed {ids?, folder}` writes each embedded image of `ids` (or of
 `id`; default: the selected embedded images) to a new
-file in `folder`, in the format it is stored in (as PNG when that format is not one of VectorCraft's raster file formats), and links each image to its file, keeping its bounds, in one undo
+file in `folder`, in the format it is stored in (as PNG when that format is not one of MOGA Vector's raster file formats), and links each image to its file, keeping its bounds, in one undo
 step; undo does not remove the files. A file is named after its image, with each character a file name can't hold
 (`/ \ : * ? " < > |` and control characters) as `_` and `Image` when nothing is left; when the name is taken it is
 `Name 2.png` … `Name 99.png`, and a file already in the folder is never replaced. Linked images among `ids` are left
@@ -24717,7 +24717,7 @@ An object slice can belong to a layer too, and targeting the layer in the Layers
 listed layer or object is left out: with a layer and its sublayer listed, only the layer is sliced, and neither is when
 the layer is sliced already. Slice the sublayer with a call of its own. While a sliced layer is the target, the
 Object → Slice commands that act on the selected slices act on the layer's slice, not on slices of the objects in it;
-`object.slice.deleteAll` still deletes every slice. These are VectorCraft's own rules: the slice covers the art that the
+`object.slice.deleteAll` still deletes every slice. These are MOGA Vector's own rules: the slice covers the art that the
 layer and its sublayers show, so hidden objects and sublayers, guides and template sublayers, in groups too, do not
 widen it. A clipping layer is measured by its clipping path. A layer that is hidden, is a template, is in
 such a layer or shows no art has no slice area and is not in `slice.list`; it keeps its slice options. `object.slice.duplicate` and `object.slice.divide` are errors when none of the selected
@@ -24729,7 +24729,7 @@ inside the isolated layer ends up selected, and nothing does when a group is iso
 locked or outside the isolated object is not selected, and neither is the isolated group itself. The slice of a symbol
 instance, or of a layer that holds one, covers the symbol's art.
 
-The slice of an object inside another object covers the object as that one draws it, which is VectorCraft's own rule. A
+The slice of an object inside another object covers the object as that one draws it, which is MOGA Vector's own rule. A
 path in a compound path or compound shape is measured with the stroke of the compound. An object in an envelope is
 measured where the envelope draws it, and an object in a Repeat by the box around all of its copies. A clipped Repeater
 uses the box of its clip outline, and copies that only touch that box contribute no slice area. When the boundary's
@@ -24746,7 +24746,7 @@ that slice: selecting the group selects the slice, and `slices` takes the id of 
 second slice to the group, `object.slice.move` moves the marks too, and `object.slice.release` selects the group,
 or in isolation mode the outermost such group inside the isolated object, or else the object. This holds while the group
 has just the object and, above it, its marks, the marks are unfilled lines in a group with the name `Trim Marks`, and
-neither group is a clipping group (VectorCraft's own rule).
+neither group is a clipping group (MOGA Vector's own rule).
 `object.slice.release` (an object slice leaves its object, a user slice becomes an unpainted rectangle),
 `object.slice.fromGuides` (the grid the ruler guides cut the artboards into), `object.slice.fromSelection`,
 `object.slice.duplicate {dx?, dy?}`, `object.slice.combine`, `object.slice.divide {rows? | rowHeight?, columns? |
@@ -24841,7 +24841,7 @@ Batch exports (#1935):
   An object of a blend, envelope, repeat or intertwine is drawn on its own. Those layers are drawn even when they are
   hidden, template or non-printing layers, and a PSD of the file names its layers after them.
   Hidden and template sublayers of a layer export are kept as editing data and excluded from the crop and the picture.
-  With `artboardSize`, a VectorCraft file of a layer that is on an artboard omits their objects off that artboard, except those
+  With `artboardSize`, a MOGA Vector file of a layer that is on an artboard omits their objects off that artboard, except those
   that an effect of the layer needs, the clipping path of objects that stay and objects whose bounds cannot be measured.
   `document.exportSelection` and the pictures of `css.export {rasterize: true}` draw the selected objects the same way.
 - **Names:** `name` is a pattern for every file: `<filename>` (the document's file name without its extension, or
@@ -24894,7 +24894,7 @@ Batch exports (#1935):
   of the artboard the art is on, with the art at its place and nothing drawn behind it. Art on several artboards
   goes on the one that shows most of the visible art, or on the first of those that show as much. Pictures are cut
   at the artboard's edge. `includeBleed` does not grow these files; a PDF row's own `bleed` still applies. DXF, DWG, WMF,
-  PICT, CMX and VectorCraft files, and AI, EPS, PDF and SVG files with editing data, can keep whole objects or groups past
+  PICT, CMX and MOGA Vector files, and AI, EPS, PDF and SVG files with editing data, can keep whole objects or groups past
   the edge, and `warnings` says so. Art on no artboard keeps its own size, and `warnings` says so. The files of
   artboards and of `fullDocument` are the same with it on. The checkbox is in the Export Settings of the Asset Export
   panel, in that panel's menu, and on the Assets and Layers tabs of the Export for Screens dialog. The document
@@ -25070,7 +25070,7 @@ over them (`null` keeps a value). `list_commands` with filter `print.setup` docu
   then down).
 - `scale.linked` keeps the custom scale's width and height equal, as the link by Custom's width and height does on
   [the help page](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/print-documents-in-illustrator.html),
-  where turning it off scales the two apart. The rest is VectorCraft's own rule. New settings have it on, and a saved
+  where turning it off scales the two apart. The rest is MOGA Vector's own rule. New settings have it on, and a saved
   `scale` without `linked` reads it as false, so settings and presets saved before it print as they did. While it is
   on, a request that gives one percentage sets the other, turning it on sets the height to the width, and a width and
   height that differ are an error. A request that gives a different width and height without `linked` turns it off;
@@ -25121,7 +25121,7 @@ over them (`null` keeps a value). `list_commands` with filter `print.setup` docu
   ink down, or knocks out with Document Setup's Discard White Overprint, while a tint above 0% of a spot swatch whose
   color is white prints in its spot ink and still overprints. When `spotsToProcess` or that ink's
   `convertToProcess` converts it, it is a process color, so the rule for paper white applies to it. The rest is
-  VectorCraft's own rule. The
+  MOGA Vector's own rule. The
   request's entries other than `Separations` are from LanguageLevel 3 and a Level 2 device can lack them, so at Level 2 a
   note says that the device might separate the inks set not to print too. PDF output has no such request: it prints the
   composite page, with a note, and converts brush art as it does the other art. The images of an opacity mask keep their
@@ -25138,7 +25138,7 @@ over them (`null` keeps a value). `list_commands` with filter `print.setup` docu
   file follow the same rule in CMYK and write every spot plate in process colors in RGB. In both color modes, composite
   PostScript and EPS warn only about plates that have a spot swatch. `print.preview` and `file.print` count one page a
   sheet.
-  The art of placed VectorCraft files prints as the document's own art does, also that of files placed in them: on the
+  The art of placed MOGA Vector files prints as the document's own art does, also that of files placed in them: on the
   plates of its own inks in separations, and with `overprintBlack` and `settings.advanced.overprints` applied. On an
   In-RIP page its process colors print in CMYK, and its spot colors keep their spot inks unless `spotsToProcess` or the
   ink's `convertToProcess` converts them. Where the document and a placed file have different swatches of the same
@@ -25154,14 +25154,14 @@ over them (`null` keeps a value). `list_commands` with filter `print.setup` docu
   Print dialog's Document Ink Options list shows an icon before each spot ink's name, and a click on it switches that
   ink between spot and process output, as
   [the help page](https://helpx.adobe.com/illustrator/using/printing-color-separations.html) describes for single
-  spot colors. The rest is VectorCraft's own rule. `spotsToProcess` converts every spot ink whatever each one's
+  spot colors. The rest is MOGA Vector's own rule. `spotsToProcess` converts every spot ink whatever each one's
   own setting says, and the dialog then dims the icons; turning it off again applies each ink's own setting. A
   converted ink's `print`, `frequency` and `angle` are kept for when it prints as a spot ink again, and its Print
   checkbox and fields are dimmed: `print: false` does not leave its color out of the process plates. Process inks and
   Registration have no icon, and `convertToProcess` on a process ink is ignored with a setting note.
 - `output.overprintBlack` (default false) makes black ink overprint in separations, as the Output step of
   [Print color separations](https://helpx.adobe.com/illustrator/using/printing-color-separations.html) describes:
-  black art leaves the inks under it on the other plates. Which paints count as black is VectorCraft's own rule: a
+  black art leaves the inks under it on the other plates. Which paints count as black is MOGA Vector's own rule: a
   fill, stroke or character paint of solid 100% process K or 100% gray, or a gradient whose every stop is (every
   color point of a freeform gradient), each to within half a percent (99.5% K counts, and so does 0.4% cyan beside
   it). Rich black, RGB and Lab black, tints below 99.5% and colors linked to a spot swatch or to Registration are not
@@ -25283,7 +25283,7 @@ applies it first, and when it fails or changes nothing, nothing is written and t
 other changes the save applies it as File › Save does. A draft whose apply failed does not start another round. A round waits
 while a drag, an undo group, a dialog or file
 picker, a Close or Quit, an action recording, a script, a plug-in run or another save of the document is under way; text being typed is
-saved, as by File › Save. As with File › Save, a file another app changed since VectorCraft read or wrote it is asked
+saved, as by File › Save. As with File › Save, a file another app changed since MOGA Vector read or wrote it is asked
 about before it is replaced. Once that question is canceled, for an automatic save or for File › Save, the document is
 not saved automatically while the file stays the version it was asked about; a newer change to the file is asked about
 again. A location that refuses the write is reported once, without File › Save's Save As offer, and that document
@@ -25308,7 +25308,7 @@ again. Several apps running at once (agents' instances included) never see each 
 and an area being restored or discarded is held, so two apps launched together never both take it.
 
 `file.recovery.list` → `{copies: [{file, title, path, format, saved, open, running}], location}` (`open`: the copy of a
-document open here; `running`: kept by another VectorCraft that is running). `file.recovery.restore {file?}` opens
+document open here; `running`: kept by another MOGA Vector that is running). `file.recovery.restore {file?}` opens
 copies left behind (default: all) as `"<name> [Recovered]"`: modified, and Save asks where to save them (suggesting
 their original file); the copy moves into this app's area. When cancellation stops a batch after at
 least one copy opens, the engine result lists those copies with `"cancelled": true`. An MCP request
@@ -25410,7 +25410,7 @@ or in `options` (`file.formatOptions {format}` lists them with their values):
   give the same warning once when the art they show has such an effect. Hidden objects count where the file holds them.
   A legacy `.ai` file (`aiVersion: "7"`) can give the Expand Appearance warning as well or instead.
 
-File → Save As asks for these in the save options dialog (VectorCraft Options) after the save panel, and Save a Copy
+File → Save As asks for these in the save options dialog (MOGA Vector Options) after the save panel, and Save a Copy
 does too for a `.ai` file; Save, Save a Copy to a native file and Save as Template reuse the options as last saved (or Use Compression).
 
 ```json
@@ -25445,7 +25445,7 @@ opacity in a format that leaves such art out, has only gradients whose every sto
 is a stroke on a path too short for the first copy of its brush. A stroke with such a gradient counts when its brush
 draws art of its own, so its blur is warned about. The steps of a blend
 count, also between hidden objects. Art off the page counts too, as its shadow can reach the page.
-One export looks at up to 100,000 objects for this, with the objects and anchor points of the brush copies it makes to see whether a stroke draws and of the art they are copies of (VectorCraft's own limit), and art
+One export looks at up to 100,000 objects for this, with the objects and anchor points of the brush copies it makes to see whether a stroke draws and of the art they are copies of (MOGA Vector's own limit), and art
 past them counts as drawing. PICT, CMX and DXF export follow the same rule. EPS and HP-GL export follow it for the
 effects of a fill or stroke, and give the warning for the effects of any visible object, group or layer above 0%
 opacity on the page.
@@ -25461,7 +25461,7 @@ readers of these formats also have limits on what they read of one file, such as
 says when a file reached one. These limits hold for each 4 MB too, and for the whole file in the web app and where the
 free memory can't be read. The limits on one record or one image are the same for a file of any size. A file that passes the limits of one 4 MB part and needs more memory than is free is refused with an error. `file.place` holds
 a file of up to 64 MB in memory and reads a larger one from disk in parts. It reads a PICT file whole if its first
-bytes look like a FreeHand drawing. These limits are VectorCraft's own.
+bytes look like a FreeHand drawing. These limits are MOGA Vector's own.
 
 `document.open` and `file.place` read `.emf` and `.wmf` (placeable or not) into one artboard, the picture's frame, and
 one layer: paths with their fills and strokes (pens become strokes with caps, joins and dashes), clipping groups,
@@ -25479,7 +25479,7 @@ draws with EMF+ records is read from them. Hatched, pattern, texture and gradien
 brushes with the same tile at the same size share a pattern. A tile of one color is a solid fill. One file makes at most
 1,000 patterns from at most 16,777,216 pixels of tiles for each 4 MB of it; a brush past that, or whose tile is too small or too far away for
 a pattern, fills with its average color, with one warning. So does a shape that takes more than 250,000 tiles.
-Clip regions and clip paths combine in every mode the formats have. Records VectorCraft doesn't read are skipped with one warning.
+Clip regions and clip paths combine in every mode the formats have. Records MOGA Vector doesn't read are skipped with one warning.
 A file, or a metafile image inside it, cut short by one of the reader's limits adds one warning without a count.
 Each of these adds one warning, with a count: images and pattern brushes whose bitmap can't be read, which are left
 out (a TIFF image with fax or JPEG compression in an EMF+ record is one); clips that can't be applied as the file sets
@@ -25499,7 +25499,7 @@ The type size comes from the font's height. A negative height is the em. A posit
 the em is the cell times the face's units per em divided by its OS/2 `usWinAscent` plus `usWinDescent`, with a
 variable font's `MVAR` changes at the face's instance (its ascent plus descent when it has no OS/2 table). When the face gives an average width (OS/2 `xAvgCharWidth`), a font's average
 character width, negative or positive, becomes Horizontal Scale: the face's average width at the type size is
-stretched or narrowed to the font's width. VectorCraft's own rules are that a negative width is read as its absolute
+stretched or narrowed to the font's width. MOGA Vector's own rules are that a negative width is read as its absolute
 value and that the width is ignored when the height is 0. For a font the system doesn't have, both values are measured
 in the face that replaces it. Characters that face has no glyph for are drawn from other faces at the same size and
 Horizontal Scale.
@@ -25513,7 +25513,7 @@ Horizontal Scale.
 ## PICT import
 
 `document.open` and `file.place` read QuickDraw pictures, versions 1 and 2 (`.pct`, `.pic`, and `.pict`, which is
-VectorCraft's own name for them), into one artboard, the picture's frame in points, and one layer. A file holds 512 bytes
+MOGA Vector's own name for them), into one artboard, the picture's frame in points, and one layer. A file holds 512 bytes
 of application data before the picture; a picture without them reads too. A version 2 picture also opens by its content
 under any name except one ending in `.txt`, which goes to the text importer. When the application data starts with
 another format's signature, such as a PDF header, that format's reader reads the file instead of the picture reader, and
@@ -25553,7 +25553,7 @@ The highlight check reads only that color setting, so a highlight over colored a
 warning counts the images left out, among them QuickTime images in other formats and TIFF images with fax or JPEG
 compression, and doesn't name the format. Regions and images past the reader's limits are reported too. The images of
 one picture hold at most 40,000,000 pixels together. A picture cut short keeps what came before it with a warning, and one that draws nothing
-VectorCraft reads opens empty with a warning. A file that holds no picture is refused with "not a PICT file". The limits
+MOGA Vector reads opens empty with a warning. A file that holds no picture is refused with "not a PICT file". The limits
 on objects and pattern pixels under [EMF and WMF](#emf-and-wmf) apply.
 
 ```json
@@ -25644,7 +25644,7 @@ and width (`PW`, `WU`; 0.35 mm by default), with the line type (`LT`, `UL`) as a
 paths, and edged ones (`EA`, `ER`, `EW`, `EP`) become stroked paths. Encoded polylines (`PE`) are read, and printer
 escape sequences and PJL lines around the instructions are skipped.
 
-These rules are VectorCraft's own: before the first `SP` the pen is pen 1, and the hard-clip limits are 11 × 8.5 in
+These rules are MOGA Vector's own: before the first `SP` the pen is pen 1, and the hard-clip limits are 11 × 8.5 in
 from the origin, so P2 lies there when the file sets no scaling points. A page advance with no art since the last one
 starts no page. A row ends where the next artboard would pass 4,000,000 pt and the next row starts 20 pt below it.
 The first page that would still pass 4,000,000 pt is left out, with the pages after it and a warning. If the plot has more
@@ -25658,7 +25658,7 @@ given above.
 instructions is refused with "not an HP-GL file".
 
 An import makes up to 1,048,576 objects and 4,000,000 path points for each 4 MB of the plot, and leaves out the rest
-with a warning. These limits are VectorCraft's own. In the web app they hold for the whole plot. A plot that passes the
+with a warning. These limits are MOGA Vector's own. In the web app they hold for the whole plot. A plot that passes the
 limits of one 4 MB part and needs more memory than is free is refused with an error. `file.place` holds a plot of up to
 64 MB in memory and reads a larger one from disk in parts.
 
@@ -25724,15 +25724,15 @@ crossing it or leaving it through a corner is not, and copies of one outline are
 `sortPaths` the paths otherwise keep paint order; with it, the next path is the nearest of those free to draw.
 Curves become straight moves no further than `curveTolerance` points from the curve (default 0.1, from 0.01 to 10).
 These defaults, the 255-pen limit and the rules for pen numbers, colors and the order of paths above are
-VectorCraft's own.
+MOGA Vector's own.
 
 `hpglVersion: "hpgl"` (the default) writes `IN;`, then for each pen `PU;SP<n>;` and each path `PUx,y;PDx,y,…;`, and
 ends with `PU;SP0;`. A path with more moves than fit in 255 bytes takes several `PD` instructions in a row, each at most
 255 bytes long, and draws the same unbroken line. The language sets no limit on the length of a `PD` instruction, but some
-readers cut long ones short; the 255 bytes are VectorCraft's own. `"hpgl2"` also writes the palette (`NP` and a `PC` color for each pen) and draws each pen's
+readers cut long ones short; the 255 bytes are MOGA Vector's own. `"hpgl2"` also writes the palette (`NP` and a `PC` color for each pen) and draws each pen's
 paths as one encoded polyline (`PE`, base 64), which takes fewer bytes than the same moves as text. An `"hpgl"` plot
 with a coordinate outside −32,768 to 32,767 units (about 82 cm from the origin, the range of 16-bit numbers) is written
-as it is, with a warning that older devices may not read it; this check is VectorCraft's own. `warnings` names
+as it is, with a warning that older devices may not read it; this check is MOGA Vector's own. `warnings` names
 type drawn as outlines, inline graphics in type (left out), placed images, opacity masks, raster effects, stroke
 looks that are not drawn, art past the plotter's range, HP-GL coordinates past 16-bit numbers, colors past 255 pens,
 and the limits on points, clipping work, group and layer outline comparisons, symbols, live art, nesting depth and sorting.
@@ -25907,13 +25907,13 @@ registration marks, `x` is measured from the media's left edge and `y` up from t
 so the cut starts at the origin set on the machine and `position`'s `y` does not move it; only an unmarked
 `"cammGxPro"` program starts with 64 semicolons. With registration marks, both languages use PJL framing and
 measure coordinates right and up from the lower-left corner of the box around the bottom-left circle. The CAMM-GL III
-framing is VectorCraft's own, and it has not been tried on a machine. An HP-GL job with a coordinate outside -32,768 to 32,767
+framing is MOGA Vector's own, and it has not been tried on a machine. An HP-GL job with a coordinate outside -32,768 to 32,767
 units (about 819 mm from the origin) is written as it is, with a warning that older devices may not read it. A job
 with a coordinate that, rounded to the language's units, falls outside the media's width or length is refused. A
 `path` naming the file the document was opened from, when opening it left things out, is refused unless
 `acknowledgeLoss` is true. Without
 `path` the bytes come back as `dataBase64`. The reply also gives `language`, `bytes`, `pathCount`, `cutLength`, `seconds` and `warnings`. The defaults,
-ranges, layout and order rules above are VectorCraft's own.
+ranges, layout and order rules above are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"cut.preview","params":{"position":[10,10],"copies":4,"columns":2,"mediaWidth":300}}}
@@ -26105,7 +26105,7 @@ search
 (`TB123` for three marks, `TB124` for four, with the marks' span and the first mark's position, as the
 [inkscape-silhouette driver](https://github.com/fablabnbg/inkscape-silhouette/blob/898057aa52e5c032f76c3fdfdbc26997138cc12a/silhouette/Graphtec.py)
 sends them), and the reply adds `waitAtByte`: a sender writes that many bytes, waits until the machine reports the
-marks found, then writes the rest. The mark systems, defaults and ranges above are VectorCraft's own.
+marks found, then writes the rest. The mark systems, defaults and ranges above are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"cut.marks","params":{"system":"silhouette","margin":10}}}
@@ -26137,7 +26137,7 @@ to 4,294 megapixels and the 4 GB a TIFF file holds: an A4 page at 4000 ppi, 1547
 8 GB. The other artboards of the same export count against that memory at a byte a pixel. On the web, and where the
 computer's memory can't be read, the limit is 268 megapixels for each artboard, whatever the others take. Canceling the
 export stops it between tiles. A raster effect that reaches further than about 400 pixels is drawn at a lower resolution,
-on the same grid in every tile. These limits are VectorCraft's own. A
+on the same grid in every tile. These limits are MOGA Vector's own. A
 larger image is refused with an error that names its size: `document.export` checks every artboard before it draws the
 first, and `document.exportForScreens` checks each file before it draws that file, so the files before it may already be
 written. Give a large raster export a `path`: without one its files come back as base64, and files of more than 268 MB
@@ -26217,7 +26217,7 @@ relative path unless it leads out of the page's folder, and an export checks the
 settings, for `document.exportForWeb {preset}`; picking a preset in the dialog keeps the ones Output Settings
 remembers. The help page describes the dialog
 (https://help.adobe.com/archive/en_US/illustrator/cs3/illustrator_cs3_help.pdf#page=383); the names of the keys, their
-defaults and the limits are VectorCraft's own.
+defaults and the limits are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"document.exportForWeb","params":{"path":"/tmp/page.html","output":"html","outputSettings":{"xhtml":true,"indent":"spaces2","fileName":"<document>-##","imagesFolder":"art","backgroundColor":"#f4f4f4"}}}}
@@ -26451,7 +26451,7 @@ A solid painted with a gradient or a pattern gets a PNG texture of that paint as
 effect, flat and unlit. Every face shows the point of the art it is made from: a wall or bevel the point in front of it,
 with the twist and taper undone, a Revolve's surface the point of the profile that sweeps through it, and a Revolve's
 end cap the paint of its rim. Transparent stops and a pattern's gaps are clear in the texture. This placement is
-VectorCraft's own rule. A gradient fitted to type fits its layout, and art inside a clipping path keeps the part of the
+MOGA Vector's own rule. A gradient fitted to type fits its layout, and art inside a clipping path keeps the part of the
 gradient that the clipping path shows. The points of a freeform gradient spread by the size of that layout, or of the
 whole art; on a type path with a fill or stroke of its own, they spread by the size of the path. After an effect before
 the 3D effect, and on type in perspective in a group with the 3D effect, they spread by the size of the outlines drawn.
@@ -26470,7 +26470,7 @@ shows the gradient as it is drawn on that flat art. On art that a clipping path 
 whole art. They are exported in one color when an effect other than a move, a turn or an even scale reshapes art after a
 clipping path cuts it, for a contour gradient on the characters of stretched or sheared type, and when the outline of a
 contour gradient is too complex to draw. The outlines that these gradients follow take at most 262,144 straight lines in
-one export (VectorCraft's own value), curves counted as the lines they are drawn with. Each texture of such a gradient
+one export (MOGA Vector's own value), curves counted as the lines they are drawn with. Each texture of such a gradient
 counts as 64 more lines, and each subpath of its outline as another 64 and one for each point of the stroke's width
 profile, so an export with many simple outlines can pass the limit with fewer lines. Past the limit, the gradient is
 exported in one color and `warnings` says that its picture passes the limits. The outline of the art whose gradient or
@@ -26499,7 +26499,7 @@ whose face is not opaque also gets `<name>-texture-1-opacity.png`, the alpha as 
 Faces of one asset with the same paint, opacity, graphics and bounds share one texture. A side, wall or bevel with a
 gradient or pattern under its graphics or mapped art has a texture of its own. Different assets share none: each
 asset's textures count toward the limits below. `textureSize` (128 to
-4096, default 1024, VectorCraft's own values) is the number of pixels along the longer side of each texture. The
+4096, default 1024, MOGA Vector's own values) is the number of pixels along the longer side of each texture. The
 textures of the gradients, patterns and graphics of one export hold at most 67,108,864 pixels and 128 MiB of encoded PNG
 files. The maps of library surfaces do not count toward these limits: each asset with a library surface has limits of
 its own, given below. A texture's opacity picture
@@ -26511,7 +26511,7 @@ mark coverage. The flat paint, its outline picture and the laid-out paint all co
 of the pixel limit. For a gradient with transparent stops or freeform points, both the original and opaque versions of
 the flat and laid-out paint count. The outline picture counts once. The encoded picture of such a side, its graphics
 included, counts toward the gradient and pattern half of the byte limit. Laying out takes at most 67,108,864 steps in one
-export, about one for each pixel that a triangle covers (VectorCraft's own value). Past either limit, or
+export, about one for each pixel that a triangle covers (MOGA Vector's own value). Past either limit, or
 when that keeps the graphics or library materials from being refused, the graphics lie over the side's one color, and
 `warnings` says so. A gradient or pattern under the graphics of a flat face is part of that face's picture: its pixels
 and bytes count as those of graphics do, and these limits do not turn it into one color. The limit on outlines given
@@ -26533,7 +26533,7 @@ The [Map Art](#map-art) of Extrude & Bevel (Classic) and Revolve (Classic) is ex
 part of Revolve's profile, cut face of Revolve or whole side of Revolve with a map is a mesh of its own (in glTF, a primitive of its own in the object's one mesh), and its
 texture is that surface laid out flat, the face's paint under the symbol, at the place the canvas gives it.
 In glTF, USDA and USDZ the material shows the texture from both sides. As on
-the canvas, the opacity of the fill or stroke and the transparent stops of a gradient apply to the face and its mapped art together. These rules are VectorCraft's own:
+the canvas, the opacity of the fill or stroke and the transparent stops of a gradient apply to the face and its mapped art together. These rules are MOGA Vector's own:
 
 - The files hold no lights, so Shade Artwork is left out: the mapped art keeps the symbol's own colors.
 - With Invisible Geometry only the surfaces that a map's art overlaps are written, clear around the art. An object is
@@ -26582,7 +26582,7 @@ With `zip`, the files go into one ZIP named after the document with `-3D` added 
 `3D Assets.zip` when the document's title gives no file name.
 An object whose face has a hole that crosses the face's outline or another hole is refused, by `assets.add3D` and
 `assets.export3D` alike, rather than exported with the hole filled. So is an object whose meshes would hold more than
-2,000,000 triangles together, VectorCraft's own limit.
+2,000,000 triangles together, MOGA Vector's own limit.
 `assets.export` leaves 3D assets out and refuses one named in its `assets`. On the 3D export page
 (<https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/export-3d-vector-artwork.html>)
 the 3D asset's Format is picked in Asset Export, with USDA first; the file layouts follow the glTF 2.0 specification
@@ -26664,7 +26664,7 @@ pixel layer; when the whole layers pass it too, the export is an error. When tha
 `warnings` names the layer: a reader that shows the layers no longer blends the art with them, while the merged image is
 right. The art doesn't blend with the `background` color, so layers with blend modes over a `Background` layer are in one
 group in normal blending, `Artwork`. In `gray`, a reader blends the layers as grays, so overlapping colors can differ from the merged image, which is blended in color. These are
-VectorCraft's own rules, for keeping the look described at
+MOGA Vector's own rules, for keeping the look described at
 <https://helpx.adobe.com/illustrator/using/exporting-artwork.html>.
 
 `maxEditability: true` turns layers and sublayers into groups and every object into a layer
@@ -26679,7 +26679,7 @@ drawn. Files are at most 30000 pixels a side.
 layers that a reader can edit: each holds the text, its fonts (by PostScript name), sizes, leading, tracking, scaling,
 baseline shift, caps, underline, strikethrough, fill color, Fractional Widths, paragraph alignment, orientation and
 anti-aliasing method (None with `antiAlias: none`), at the export's resolution, and keeps its pixels for readers that
-show them. The font is the installed version the character style names, if any. VectorCraft writes only point type in
+show them. The font is the installed version the character style names, if any. MOGA Vector writes only point type in
 solid colors with whole-number tracking whose characters are all in their own font (none drawn with a fallback font),
 that sets no other character attribute (no stroke, kerning, rotation, OpenType feature, small caps, position, East
 Asian setting or language other than the default English: USA), whose paragraphs set nothing but their alignment
@@ -26704,7 +26704,7 @@ dialog has the option as Preserve Text Editability
 With or without layers, the file keeps the document's slices in image resource 1050, in version 6 of the slices
 resource format of the [Photoshop File Formats Specification](https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/).
 `importSlices` reads that form, so the slices of an opened PSD file come back when the export is opened. The rest are
-VectorCraft's own rules:
+MOGA Vector's own rules:
 
 - The user and object slices that reach into the exported artboard are written, each clipped to it, in its pixels,
   at least one pixel each way. Auto slices aren't written; the document that opens the file lays them out again.
@@ -26730,7 +26730,7 @@ A Multichannel file, at 8 or 16 bits per channel, opens and places as an opaque 
 over white in channel order, each in its color, over the ones before it as its
 [solidity](https://helpx.adobe.com/photoshop/desktop/adjust-color/color-effects-techniques/work-with-spot-color-channels.html)
 says (0% multiplies, 100% covers). The inks do not keep plates of their own: `warnings` says so, and exporting over
-the opened file needs `acknowledgeLoss: true`. The rest are VectorCraft's own rules: an
+the opened file needs `acknowledgeLoss: true`. The rest are MOGA Vector's own rules: an
 ink from a color book shows in the plain color the file stores as its alternate, or in black when it stores none; a
 channel the file does not describe is a black ink; saved selections stay out, and a file that holds only those shows
 its first channel in gray.
@@ -26741,7 +26741,7 @@ profile the file embeds (image resource 1039 in the
 merged image of an Indexed file. The images of a Grayscale or Duotone file of 8 or 16 bits carry the gray profile it
 embeds, for example one of a dot gain or a gamma. The color numbers stay in the profile's space, those of a 16-bit file
 rounded to 8 bits per channel, and the image shows, exports and samples its colors through the profile, as a tagged PNG
-does. These are VectorCraft's own rules:
+does. These are MOGA Vector's own rules:
 
 - A profile that is damaged, not of the file's kind of colors (gray or RGB) or of 10 MiB or more is left out, and the
   file opens as one without a profile. So is one that can't convert to sRGB; for a 32-bit RGB file, this is asked of the
@@ -26768,7 +26768,7 @@ does. These are VectorCraft's own rules:
 brings the hidden layers in, hidden. The
 [PSD import options](https://helpx.adobe.com/illustrator/desktop/add-and-import-files/import-from-other-apps/photoshop-import-options.html)
 offer the conversion and the hidden layers only for a file that is opened or embedded, and a linked file shows its
-flat image. The rest are VectorCraft's own rules:
+flat image. The rest are MOGA Vector's own rules:
 
 - The layers are read as `document.open` reads them (below) and placed as one group named after the file. A layer
   becomes an image, or a path when it is a solid color fill that `document.open` brings in as one, and a layer group
@@ -26788,7 +26788,7 @@ offer as Layer Comp. Give the comp's id (a whole number) or its name; the first 
 comps are read from image resource 1065 as the
 [Photoshop File Formats Specification](https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/) lists it,
 and each layer's settings for them from the `cmls` item of its `shmd` block, as the MIT-licensed
-[ag-psd](https://github.com/Agamnentzar/ag-psd) reads them. The rest are VectorCraft's own rules:
+[ag-psd](https://github.com/Agamnentzar/ag-psd) reads them. The rest are MOGA Vector's own rules:
 
 - `document.open` takes `layerComp` with its layers (`layers`, default true); `file.place` takes it with
   `layers: true`, and `file.place.info` takes it too. Without `layerComp`, the layers come in as the file stores
@@ -26805,7 +26805,7 @@ and each layer's settings for them from the `cmls` item of its `shmd` block, as 
 - The importer reads only the visibility, position and appearance settings the selected comp records. If it
   can't read those settings, the layer comes in as the file stores it, with a warning. This also happens when
   no valid entry lists the comp and a list of comp IDs in the layer's settings can't be read, or when a move
-  would put a layer or mask edge outside VectorCraft's coordinate range after converting pixels to points
+  would put a layer or mask edge outside MOGA Vector's coordinate range after converting pixels to points
   at the file's resolution. Layer effects a comp switches on aren't drawn, and the warnings count them with
   the layer's own effects.
 - When a comp picks an internal layer comp for a placed layer, the importer keeps the layer's stored pixels
@@ -26821,7 +26821,7 @@ resource with a missing or invalid list, a list item that isn't an object, or a 
 A file that is not a PSD or PSB file is an error.
 
 `document.open` and `document.psdInfo` read a PSD or PSB file given by `path` in parts: its header, image
-resources and layer records, then the image data in use. With layers requested and no `layerComp`, VectorCraft
+resources and layer records, then the image data in use. With layers requested and no `layerComp`, MOGA Vector
 tries to decode the merged image only if named spot channels open as plates, the spot channels are damaged,
 the file has no layers, or its layers can't be read. `document.psdInfo` and PSD Import Options decode no pixels.
 A file that changes while it is read in parts opens nothing. If it changes before its inks are read again for
@@ -26839,7 +26839,7 @@ The [PSD import options](https://helpx.adobe.com/illustrator/desktop/add-and-imp
 keep the slices a file holds, and offer it only for a file that is opened or embedded. The slices are read from
 image resource 1050 as the
 [Photoshop File Formats Specification](https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/) describes it,
-in version 6 and in the descriptor of versions 7 and 8. The rest are VectorCraft's own rules:
+in version 6 and in the descriptor of versions 7 and 8. The rest are MOGA Vector's own rules:
 
 - `document.open` takes `importSlices`, default true, with the layers as objects and with `layers: false` alike.
   The slices lie over the canvas, each clipped to it.
@@ -26907,7 +26907,7 @@ shallow knockouts inside groups, and otherwise merges a layer by its blend mode 
 When Last Document State carries supported printing spot channels, Open keeps the merged image and its plates.
 Selecting a layer comp uses editable layers and warns if printing spot channels are left out.
 
-The rest are VectorCraft's own rules:
+The rest are MOGA Vector's own rules:
 
 - Each layer becomes a layer of the document holding its pixels as an image, with the layer's name, visibility,
   opacity and blend mode.
@@ -26930,7 +26930,7 @@ The rest are VectorCraft's own rules:
   at its fill opacity, and its opacity fades the result back toward them. In a Pass Through group this applies only
   when it and the visible layers below it are in Normal mode. A knockout at 0 opacity, one that draws nothing, one
   with nothing visible below it, and one at 0 fill that covers none of their painted pixels are not merged for the
-  knockout; one in a mode VectorCraft lacks is still merged by its mode.
+  knockout; one in a mode MOGA Vector lacks is still merged by its mode.
 - A merged layer is named after the layers it holds, joined with ` + `.
 - A layer name the file stores only as a one-byte Pascal string, without its Unicode name, is read as Mac Roman.
 - A layer's opacity is multiplied by its fill opacity, in every blend mode. A layer that others are clipped to keeps
@@ -27037,7 +27037,7 @@ times its size plus 512 MB. The import refuses it with an error if there is less
 can't be read. In the web app the limits hold for the whole file. The limits on the canvas and on one image are
 the same for a file of any size.
 `file.place {path}` links the file like any image, and `links.update` and `links.relink` read it again the same way.
-Their `warnings`, and those of `links.replaceEmbedded`, say when only the preview was read. VectorCraft doesn't write
+Their `warnings`, and those of `links.replaceEmbedded`, say when only the preview was read. MOGA Vector doesn't write
 `.pcraft` files.
 
 Affinity documents (`.af`, `.afdesign`, `.afphoto`, `.afpub`) open and place as editable art. These limits hold for each
@@ -27079,7 +27079,7 @@ tile scales share the swatch. The part of the drawing and the placed tile are ea
 and the swatch stays within the document coordinate range. The drawings copied into these swatches share a budget of
 262,144 objects, subpaths, segments and dashes, excluding the clipping groups added around tiles. After the first
 drawing that does not fit in the rest of it, no more swatches of vector patterns are made.
-These limits are VectorCraft's own: a drawing makes at most 4,096 pattern swatches, a tile is at least
+These limits are MOGA Vector's own: a drawing makes at most 4,096 pattern swatches, a tile is at least
 0.01 pt on a side, one fill lays at most 10,000,000 tiles, and fills and placed bitmaps store at most
 1,073,741,824 pixels of 1-bit pictures again in other colors. A fill or bitmap past a limit is left out.
 An object whose winding flag is set is filled with the nonzero rule, and any other with even-odd.
@@ -27087,14 +27087,14 @@ Hidden and locked layers, groups and objects open hidden and locked; when layers
 merge and only some of them are hidden or locked, their art is hidden or locked object by object. Hidden guidelines go
 on a hidden layer named Hidden guides, and the other guides go on the top shown layer. A uniform
 transparency (version 7 and later) becomes the object's opacity, and its merge mode the object's blend mode.
-VectorCraft reads the stored value as the transparency in percent, 0 opaque and 100 clear, and a set winding flag as
-the nonzero rule; both are VectorCraft's own readings.
+MOGA Vector reads the stored value as the transparency in percent, 0 opaque and 100 clear, and a set winding flag as
+the nonzero rule; both are MOGA Vector's own readings.
 
 The arrowheads of outlines (version 3 and later) open as custom arrowheads of the stroke, `Arrowhead 1` and so on, at
 the size the drawing gives them in outline widths, with the line stopping under them where the drawing says, or half the stroke's width from its end where a round or
 square cap needs more room. The closed
 parts of an arrowhead are filled together with the even-odd rule, and its open parts are drawn as lines one outline
-width wide with butt caps and miter joins. The rule, caps and joins are VectorCraft's own readings. Open parts without
+width wide with butt caps and miter joins. The rule, caps and joins are MOGA Vector's own readings. Open parts without
 a length take no arrowhead. A path whose parts are all closed takes no arrowhead and gives no warning. If a path
 asks for an arrowhead and has open parts that all have no length, it gives one warning.
 On a path with several open parts with a length, the start arrowhead goes on the first and the end arrowhead on the
@@ -27147,7 +27147,7 @@ with a shadow on it or inside it cast the shadow too, with a warning.
 
 Text of versions before 7, blends of versions before 9, drop shadows of versions before 13, extrusions, other objects the reader doesn't read yet, conical or square fountain fills, hue sweeps, radial fountain fills whose axes are not square, fountain fills before version 13 or on text or bitmaps, PostScript fills, fills inside a vector pattern that are not uniform, and pattern, bitmap and texture fills of text or
 without a picture the reader reads are left out. Tiles that the drawing shifts, mirrors or
-changes with their object open as plain tiles, and lenses, graded transparency of other kinds or versions or on text or bitmaps or a clipping container, other transparency and merge modes without a VectorCraft
+changes with their object open as plain tiles, and lenses, graded transparency of other kinds or versions or on text or bitmaps or a clipping container, other transparency and merge modes without a MOGA Vector
 blend mode are not applied. The `warnings` of `document.open` name each of these kinds the drawing had, and say when
 damaged parts or parts past the import limits were left out. The limits on what a `.cdr`, `.cdt` or `.cmx` file holds in
 all hold for each 64 MB of the file, so a larger file gets them once for each 64 MB. Among them are 1,000,000 objects and
@@ -27164,8 +27164,8 @@ An import that runs out of memory fails with the same error. Where the free memo
 the limits hold for the whole file.
 On the web, the file itself is limited to 256 MB, decompressed data to 512 MB and bitmap pixels to 256 MB. The web
 app can make up to 524,288 objects and 4,194,304 anchor points. A drawing with more objects or anchor points than
-a saved VectorCraft file opens with has a warning. Drawings of versions after 27 are refused with a message, and so
-are packages that are encrypted, ZIP64 archives or split across files. VectorCraft doesn't write `.cdr` files. After a drawing opens with
+a saved MOGA Vector file opens with has a warning. Drawings of versions after 27 are refused with a message, and so
+are packages that are encrypted, ZIP64 archives or split across files. MOGA Vector doesn't write `.cdr` files. After a drawing opens with
 warnings, an export or Save As to its own path needs `acknowledgeLoss: true`.
 
 Public specifications cover only parts of versions 1 to 4, so for the rest the importer reads the layouts found in public sample files. A
@@ -27182,7 +27182,7 @@ its header fit the file. A RIFF file that names a version before 3 is refused wi
 
 `.cmx` exchange files with 32-bit coordinates open and place as editable art, found by their content whatever their
 extension. Each page becomes an artboard, side by side, at the size the page gives. A page that gives no size takes
-the size of the drawing's bounds stored with it, centered on the art, or 612 × 792 pt (VectorCraft's own size, as
+the size of the drawing's bounds stored with it, centered on the art, or 612 × 792 pt (MOGA Vector's own size, as
 for a `.cdr` page without one) when it stores none either. Its sides are held to 1 to 163,830 pt with a warning, as
 those of a `.cdr` page. Layers keep their names, a layer without one is named by
 its place as in a `.cdr` drawing, and a layer that holds nothing is left out. Groups stay groups, and curves become
@@ -27217,7 +27217,7 @@ parts of it that turn the same way overlap. A
 path of more than 7,281 points is written as a group of curves (one part longer than that is cut into open pieces, so
 a fill of it, and its stroke where the pieces meet, draw differently). Dash offsets and dashes aligned to corners and
 path ends are written as plain dashes from the start of each path. The file holds no miter limit, so mitered
-corners open again with VectorCraft's default limit of 10. A spot color at a low tint opens again with its
+corners open again with MOGA Vector's default limit of 10. A spot color at a low tint opens again with its
 ink's color changed (at 0% as white), a spot swatch without a name opens as a process color, and one whose color is
 not known is written as black at its tint. The `warnings` name each of these losses the document had. A coordinate
 past the 32-bit range, and a file larger than 512 MB (256 MB on the web), are refused with a message. A drawing opens
@@ -27358,7 +27358,7 @@ refused with the list of presets.
 
 `document.open` and `file.place` read `.eps`, `.epsf` and `.ps` files, and PostScript by any name (an `.ai` saved
 without PDF compatibility opens as artwork; an `.ait` one as a new untitled document). A `.ps` file reports the format
-`ps`, which `document.export` doesn't write (`file.print` writes PostScript). An EPS file VectorCraft wrote restores the
+`ps`, which `document.export` doesn't write (`file.print` writes PostScript). An EPS file MOGA Vector wrote restores the
 document it carries (`restored: true`, as Preserve Editing does for PDF and SVG); when that document can't be read the
 PostScript is read instead and the first warning says why.
 
@@ -27402,16 +27402,16 @@ PDF/X-4 always embeds one), a TrimBox on every page (the artboard), `/Trapped` T
 document has none) and dates; type is outlined or embedded; editing data, passwords and, in PDF/X-1a and PDF/X-3, PDF
 layers are refused.
 
-The built-in CMYK working spaces `VectorCraft Coated CMYK (FOGRA51)` and `VectorCraft Uncoated CMYK (FOGRA52)` are
-VectorCraft's own press models, computed when first used from the FOGRA51 and FOGRA52 characterization data that Fogra
+The built-in CMYK working spaces `MOGA Vector Coated CMYK (FOGRA51)` and `MOGA Vector Uncoated CMYK (FOGRA52)` are
+MOGA Vector's own press models, computed when first used from the FOGRA51 and FOGRA52 characterization data that Fogra
 publishes (<https://fogra.org/en/downloads/work-tools/characterisation-data>); the data files ship unmodified in
 `crates/color/data/`. An output intent with one of them, and with `output.outputConditionId` blank, has the
 `/OutputConditionIdentifier` `FOGRA51` or `FOGRA52` and, unless `output.registry` names another, the `/RegistryName`
 `http://www.color.org` (<https://registry.color.org/cmyk-registry/>), with the profile embedded. Their total ink limit
-(300%) and black generation are VectorCraft's own values.
+(300%) and black generation are MOGA Vector's own values.
 
 ```json
-{"name":"run_command","arguments":{"command":"document.exportPdf","params":{"path":"/tmp/press.pdf","preset":"PDF/X-4:2010","output":{"outputIntent":"VectorCraft Coated CMYK (FOGRA51)"}}}}
+{"name":"run_command","arguments":{"command":"document.exportPdf","params":{"path":"/tmp/press.pdf","preset":"PDF/X-4:2010","output":{"outputIntent":"MOGA Vector Coated CMYK (FOGRA51)"}}}}
 ```
 
 - **pdfX1a** (PDF/X-1a:2001, written as PDF 1.3): CMYK, grey and spot colours only. Every colour and image is converted
@@ -27428,7 +27428,7 @@ its standard: what it still breaks (transparency, RGB in PDF/X-1a, a font not em
 writing a file that only claims the standard.
 
 ```json
-{"name":"run_command","arguments":{"command":"document.exportPdf","params":{"path":"/tmp/press.pdf","preset":"PDF/X-1a:2001","output":{"outputIntent":"VectorCraft Generic CMYK (SWOP-like)","outputCondition":"Coated","trapped":false}}}}
+{"name":"run_command","arguments":{"command":"document.exportPdf","params":{"path":"/tmp/press.pdf","preset":"PDF/X-1a:2001","output":{"outputIntent":"MOGA Vector Generic CMYK (SWOP-like)","outputCondition":"Coated","trapped":false}}}}
 ```
 
 ## Print tiling
@@ -27467,7 +27467,7 @@ PDF keeps it live (PostScript, which has none, uses `file.print`'s `flattenerPre
 `printAsBitmap` prints each composite page as one image of the art at `bitmapResolution`, or at the highest
 resolution that fits when the image would be larger than 64 million pixels or longer than 32,768 pixels a side.
 The resolution is measured on paper: a page printed at 200%, or enlarged by Fit to Page, renders that many more
-pixels. `bitmapResolution` is VectorCraft's own range, 1 to 9600 ppi, and 0 (the default) prints at the document's raster
+pixels. `bitmapResolution` is MOGA Vector's own range, 1 to 9600 ppi, and 0 (the default) prints at the document's raster
 effects resolution; any other value is an error. When a page prints below a `bitmapResolution` that was given, the
 reply's `warnings` (and `print.preview`'s) say at what resolution; a page with no art that draws prints no image
 and gets no warning (`print.preview` goes by the bounds of the art, without drawing it). Separations and pages that
@@ -27480,7 +27480,7 @@ CMYK one. Left empty in a composite PDF job of a CMYK document, `file.print`'s `
 written. Settings saved before these options load with their defaults.
 
 ```json
-{"name":"run_command","arguments":{"command":"file.print","params":{"path":"/tmp/proof.pdf","settings":{"advanced":{"overprints":"simulate","flattenerPreset":"High Resolution"},"color":{"profile":"VectorCraft Generic CMYK (SWOP-like)","intent":"perceptual"}}}}}
+{"name":"run_command","arguments":{"command":"file.print","params":{"path":"/tmp/proof.pdf","settings":{"advanced":{"overprints":"simulate","flattenerPreset":"High Resolution"},"color":{"profile":"MOGA Vector Generic CMYK (SWOP-like)","intent":"perceptual"}}}}}
 ```
 
 ### Rotated bounding boxes
@@ -27507,7 +27507,7 @@ object inside the selected ones: the children of groups, compound paths, clip gr
 intertwines, and the art of linked opacity masks. An unlinked mask's art keeps its angle under both commands, except in
 a graph's copies of its marker and column designs: when the graph or an object around it is selected, the boxes of
 their unlinked masks turn and are squared with the copies. A copy selected on its own leaves its unlinked mask's box as
-it is. This rule is VectorCraft's own. After a reset, Ungroup, Release Clipping Mask, Release Compound Path, Blend
+it is. This rule is MOGA Vector's own. After a reset, Ungroup, Release Clipping Mask, Release Compound Path, Blend
 Expand, Release Envelope, Release Repeat, Release Intertwine and Release Opacity Mask bring back boxes square to the
 page. `symbol.breakLink` and `object.expand` give a symbol instance's art the instance's own box: after a reset the art stands square to the page, and an object turned inside the symbol keeps its
 angle relative to the instance's box.
@@ -27563,7 +27563,7 @@ keeping each base together across frame boundaries. Converting a frame recovers 
 ruby spanning that cut is omitted from recovered overflow. Extracted visible art keeps readings over its visible base
 characters. On the canvas, Paste makes point type. Paste Without Formatting, and a
 paste after something else was copied, take the surrounding text's formatting. On the web, the app can't tell which app
-copied the text of a paste: text equal to the characters copied last in VectorCraft pastes with their formatting and
+copied the text of a paste: text equal to the characters copied last in MOGA Vector pastes with their formatting and
 resources, also when another app has copied it since.
 
 Characters copied from another document and pasted into type bring what they use: the symbols of their inline
@@ -27661,7 +27661,7 @@ layer's work limit. Each overlap takes 64 units plus the anchors of its members 
 number, and a layer has 300,000 units. A blend, envelope, Repeat or Intertwine group in a clipping path that also holds
 symbol instances, guides or hidden members is evaluated for the box of what clips in it. A layer evaluates such objects
 from the top down while they hold and make at most 500,000 objects and anchors together, and the others count by the box
-of all of the object. These limits are VectorCraft's own. The box that the members share can be larger than the overlap,
+of all of the object. These limits are MOGA Vector's own. The box that the members share can be larger than the overlap,
 so it can leave less room for text around it and more room for text inside it with Invert Wrap.
 For other unusually complex groups, the layout can leave less room for text to stay within its geometry work limit.
 
@@ -27691,7 +27691,7 @@ the options that this limit left on the hidden image, and not for ones set on th
 again leaves those there too. An Image Trace object from a file that does not record this (no `wrapLeft`) goes by the size of its
 outline now: past the limit, the warning is there for any options on the hidden image, also ones set after tracing. On an Image Trace object, `object.textWrap.make`, `object.textWrap.release`, and
 `object.textWrap.options` with an `offset` or `invert` take them off that image. `object.textWrap.options` with neither
-reads the options of the Image Trace object and leaves those of the image. These rules are VectorCraft's own.
+reads the options of the Image Trace object and leaves those of the image. These rules are MOGA Vector's own.
 
 An envelope, blend, Repeat, Repeater, Intertwine group, Live Paint group or compound path made of wrap objects takes
 their text wrap options when every shown object it is made of has the same ones, and area type wraps around it instead
@@ -27733,7 +27733,7 @@ The Pathfinder commands that combine shapes (`object.pathfinder.unite`, `minusFr
 options off what they make in the same way: the result of a key taken out of a blend, or an outline with more
 anchors than the art had, can be too much work. The reply then has the Text Wrap warning in `warning` and `warningDetails`, and the
 status bar shows it. After any other edit that releases a clip the warning is in `previewWarning`, and also in `warning` when the
-command has no warning of its own. These rules are VectorCraft's own.
+command has no warning of its own. These rules are MOGA Vector's own.
 
 When `symbol.delete` deletes a symbol together with symbols nested in it, the 800 and the outline limit count the art that is left when
 all of their instances are expanded. One command makes at most 1,000,000 objects to measure that art. Past that, the limits count the
@@ -27746,7 +27746,7 @@ too much work without them too, all options stay, the type keeps the shapes it h
 kept its saved shapes because rebuilding them would copy too many outlines." An instance of a dynamic symbol with a replaced nested
 symbol has the text wrap options that the symbol's own art has after the edit, and its type keeps the shapes it had when wrapping it
 is too much work. The same holds for the instances of the symbol being edited. Its own art is on the editing layer and has the limit
-of the layers, which is separate from the limit of the stored art. These rules are VectorCraft's own.
+of the layers, which is separate from the limit of the stored art. These rules are MOGA Vector's own.
 
 `object.ungroup`, `addon.cleanup.deepUngroup`, `addon.cleanup.releaseAll`, `layer.releaseToLayers` and `shaper.release`
 give the text wrap options of a group to the shown objects it held, so the lines of the type below stay where they were.
@@ -27803,7 +27803,7 @@ is made of together. The objects of a symbol's art that share options keep their
 outlines together are over the limit and larger than the instance's. An object that leaves a live object counts by
 its own outline against that of the live object it was in, and the pieces of a path copied out of one count by theirs
 together. A whole path without options of its own that leaves a compound path takes its options however large the path is.
-These rules are VectorCraft's own.
+These rules are MOGA Vector's own.
 
 An Object Mosaic has the options of its image, whether the image stays or not. A Vector Halftone has the options that
 type runs around all of its source art with, on the group of dots. It has none when they differ, when some of the art has
@@ -27824,7 +27824,7 @@ because of one of these limits, the result has the same text in `warning`, also 
 A mosaic with spacing between its tiles does not keep Invert Wrap or a negative offset, and neither does a
 mosaic or flattened group of several pieces with more than 800 anchors and subpaths. All the groups that one type object
 wraps around share the work of joining their pieces, so next to others a smaller group can count by its bounding box, or
-by one of its pieces with Invert Wrap. These rules are VectorCraft's own.
+by one of its pieces with Invert Wrap. These rules are MOGA Vector's own.
 
 ### Vertical alignment
 
@@ -27860,7 +27860,7 @@ Type Options › First Baseline and Min) sets how far below the top of the type 
 of each row/column cell sits. `emBoxHeight` (Em Box Height) puts the top of the line's ideographic em box at that
 top; on a line of several sizes the largest em box is used, and vertical type measures it from the frame's right
 edge. The em box is the one leading measured from em box top to top uses: an ideograph's cell in the font's
-vertical metrics, or 0.88 em above the baseline when the font has none (VectorCraft's own rule). With every kind but
+vertical metrics, or 0.88 em above the baseline when the font has none (MOGA Vector's own rule). With every kind but
 `fixed`, `firstBaselineMin` is the least distance from the top to the first baseline; with `fixed` it is the
 distance. Each threaded frame keeps its own setting. Native files and `.ai` files save `emBoxHeight` and open it again; other values are refused. The help
 page describes the option:
@@ -27951,7 +27951,7 @@ selected area type, and turning it on makes point type area type with Block on (
 Options › Block is the same setting, and the Properties panel's Paragraph section has a Dynamic Text checkbox, which
 shows Word Gap and Line Gap while it is on. The [Dynamic Text overview](https://helpx.adobe.com/photoshop/desktop/text-typography/work-with-dynamic-text/dynamic-text-overview.html)
 describes Block as text that scales to fill a rectangular box, with settings for the spacing between words and between
-lines. The rest are VectorCraft's own rules:
+lines. The rest are MOGA Vector's own rules:
 
 - Each line as typed (each paragraph, and each forced line break, Shift+Enter, in one) is one line; lines are not
   broken again. Each line is set to the frame's width, less the inset, the gutters between columns and the paragraph's
@@ -27998,7 +27998,7 @@ lines. The rest are VectorCraft's own rules:
 
 Turning it on also takes point type, in the same undo step (the Contextual Task Bar offers it beside Convert To Area
 Type). [Adjust formatting and resize text](https://helpx.adobe.com/photoshop/desktop/text-typography/work-with-dynamic-text/adjust-formatting-and-resize-text-with-dynamic-text.html)
-applies Dynamic Text, Block among its shapes, to existing text. VectorCraft's own rules for point type:
+applies Dynamic Text, Block among its shapes, to existing text. MOGA Vector's own rules for point type:
 
 - It becomes area type with Block on and the default Area Type Options, keeping only its gaps: options it kept from
   an earlier frame (columns, inset, vertical alignment, first baseline) do not carry over. Along its lines, the frame
@@ -28154,7 +28154,7 @@ an available font. With `tolerance` (0 to 0.05), a shape of at most 8 contours t
 glyph it is close to when its leftover distance from that glyph, relative to the shape's outline spread (the root
 mean square distance of its sampled outline points from their center), is at most the
 tolerance: an outline simplified, a curve split in two, or contours in another order, start or direction. The tolerance
-and this measure are VectorCraft's own. When glyphs of several fonts match, exactly or nearly, each shape is set in
+and this measure are MOGA Vector's own. When glyphs of several fonts match, exactly or nearly, each shape is set in
 the font, of those it matches, that the most selected shapes match, and among fonts that as many shapes match, in the
 one whose glyphs fit those shapes closest in all, even when another font has a glyph closer to that one shape. A shape
 that has no match in the font most shapes match is set in the first of its own fonts in that order, so one selection
@@ -28275,7 +28275,7 @@ outlines of up to 65,536 path elements each and 262,144 in all, with 512 contour
 All turned readings together get the same total path element and contour budgets again. They share the 64 parts to cut
 with the level reading, and each turn tried takes parts of its own, so a few turned outlines can use them up.
 `truncated` is set when a limit leaves an outline unread, including when an eligible outline cannot be tried because no split part or piece slot remains.
-These rules are VectorCraft's own.
+These rules are MOGA Vector's own.
 
 Create Outlines on a stroked letter whose glyph has contours that overlap gives the outside of the glyph. `type.retype` and
 `type.retypeFonts` compare stroked outlines that match no glyph exactly with the outsides of the glyphs of the first 96
@@ -28319,7 +28319,7 @@ with light text.
 These stay in the image: a word of solid shapes alone in the other ink, such as Ill in a sans serif font; lettering in the
 other ink that reaches the edge of the image; and all light lettering of a colorized image whose white pixels are clear on
 the canvas. When the background and the lettering are both darker than `threshold`, a lower `threshold`
-between the two tones reads the lettering. These rules are VectorCraft's own.
+between the two tones reads the lettering. These rules are MOGA Vector's own.
 
 The ink parts are then grouped into letters:
 
@@ -28379,7 +28379,7 @@ leaves shapes or cuts out, when the comparison budget that all lookups in an ind
 8 narrow places yields no reading, or when an intersection fails while cutting a shape. In the last three cases, a shape that
 needs cuts stays in the image. Two limits do not set `truncated`: a lookup that reaches its own budget of 50 million
 comparisons keeps the glyphs it found, having compared the outlines closest in proportion first, and a shape with more than
-8 narrow places can become type when the cuts tried give a reading. These rules are VectorCraft's own.
+8 narrow places can become type when the cuts tried give a reading. These rules are MOGA Vector's own.
 Conversion sets every split letter in the first font in the shape's priority order that reads all of them, or in the
 closest reading's font if the image had no matched letters. Of fonts that read those letters about as closely (within a tenth
 of `tolerance`), as fonts that share drawings do, the first one compared is set: the families in `fonts`, the document's
@@ -28406,7 +28406,7 @@ that limit can stop within a row, even below 4,096 ink parts. An image skipped a
 `truncated`, because it cannot contribute ink. Readable images past that limit are skipped, but missing
 or unreadable image data still stops the command without changes. In the desktop app, image tracing runs in the
 background with Cancel, including with `installed: false`. Results apply only while the document and selection still
-match. Setting an image's text as new type, the trace settings, the grouping rules and the default tolerance are VectorCraft's own.
+match. Setting an image's text as new type, the trace settings, the grouping rules and the default tolerance are MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"type.retype","params":{"threshold":140}}}
@@ -28597,7 +28597,7 @@ and Cancel changes nothing.
 
 Import… merges a plain UTF-8 word list into the dialog's draft; Done accepts it and
 Cancel discards it. Export… writes the current draft without accepting its changes.
-These file-transfer actions are VectorCraft extensions requested in #4936, separate
+These file-transfer actions are MOGA Vector extensions requested in #4936, separate
 from the documented Illustrator Add, Delete and Change actions.
 
 `text.spelling.importDictionary {path? | data? | dataBase64?, preview?}` takes exactly
@@ -28616,7 +28616,7 @@ silently omitting words. The dialog also rejects imports that would exceed these
 limits when combined with its existing draft.
 
 ```json
-{"name":"run_command","arguments":{"command":"text.spelling.addWord","params":{"word":"VectorCraft"}}}
+{"name":"run_command","arguments":{"command":"text.spelling.addWord","params":{"word":"MOGA Vector"}}}
 {"name":"run_command","arguments":{"command":"text.spelling.ignoreAll","params":{"word":"Zqvwkx"}}}
 ```
 
@@ -28632,7 +28632,7 @@ entries list them with their params. A right-click on type also has Spelling ›
 
 Languages other than English are spell-checked from **Language packs**: one per language, with its
 Hunspell dictionary, hyphenation patterns and licence texts, published by storytold/craft-i18n (release
-`language-packs-2`, whose `index.json` VectorCraft pins by its sha256). They are installed into the font store folder
+`language-packs-2`, whose `index.json` MOGA Vector pins by its sha256). They are installed into the font store folder
 the Craft apps share, so a pack installed in another Craft app is used here too. A language's dictionary is looked up
 in an installed pack, then in the system's Hunspell dictionaries. Text also hyphenates from its language's installed
 pack, except in English, in French, Spanish, Dutch, Danish, Finnish, Estonian, Lithuanian, Slovak, Slovenian, Greek,
@@ -28662,10 +28662,10 @@ between orthographic syllables without a pack and take only a pack's exception w
   next, and `sr-Latn-RS` reads `sr-latn`, not `sr`). In German, Polish, Portuguese, Italian, Croatian, Czech,
   Indonesian, Turkish, Bulgarian and Russian it goes on to the pack for the language alone, whatever script the tag
   names (`de-Latn-AT` reads `de` after `de-latn-at`). When no installed pack has its letters, or none has patterns,
-  VectorCraft's own rules apply to it in Bulgarian, Turkish and Russian, and its own patterns in German, Italian, Polish
+  MOGA Vector's own rules apply to it in Bulgarian, Turkish and Russian, and its own patterns in German, Italian, Polish
   and Portuguese in builds that embed them; in the other languages that read a pack it stays whole. English,
   French, Spanish, Dutch, Danish, Finnish, Estonian, Lithuanian, Slovak, Slovenian, Greek, Ukrainian, Hindi, Marathi,
-  Gujarati, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia and Assamese keep the break points VectorCraft has for them, with or without a pack. So do
+  Gujarati, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia and Assamese keep the break points MOGA Vector has for them, with or without a pack. So do
   Sanskrit, Nepali, Konkani, Maithili, Bhojpuri and Kashmiri, written in Devanagari, except in a word that the pack
   lists as an exception: it breaks only where the pack marks it. A pack's exception words are read only when its
   pattern file has at least one pattern. A tag that names the script its language is written in by default goes on to
@@ -28686,7 +28686,7 @@ between orthographic syllables without a pack and take only a pack's exception w
   when the selection was lost, as above.
 
 Installs and index fetches need downloading on. Only the person using a Craft app turns it on, with their own click
-(in VectorCraft: Install, Refresh List or Get Language Pack in Edit › Preferences › Language Packs, or in the bar over
+(in MOGA Vector: Install, Refresh List or Get Language Pack in Edit › Preferences › Language Packs, or in the bar over
 the canvas that offers a missing language's pack; the setting is the font store's, shared by the apps): no command, and no click the control channel injects (`ui.click`), turns it on, and until then an install is an error
 that says so. A caller with automation roots (`--automation-read-root`, `--automation-write-root`) can list packs
 but not fetch, install or remove them, since the store is outside its roots. A script cannot run the `proof.*`
@@ -28714,7 +28714,7 @@ recorded for undo.
   object or group keeps its type out.
 - `backwards` is Search Backwards on that page: the search goes from the bottom of the stacking order to the top.
   Without it, the search goes from the top down.
-- These rules are VectorCraft's own. Inside a type object the matches come in reading order, or from the last with
+- These rules are MOGA Vector's own. Inside a type object the matches come in reading order, or from the last with
   `backwards`. `from: {id, start, end}`, a match the command returned or the range `edit.replaceMatch` returned, is
   where the search goes on from; past the last match it starts again at the first. Without `from` it goes on after the
   first selected type object, and with no type selected, or with `from: null`, it starts at the first match. The Find
@@ -28822,7 +28822,7 @@ sets the Paragraph panel's Mojikumi Set (shown with the East Asian options) of t
 the eight predefined sets the help pages name, then Line-end Punctuation Half Width
 (https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/use-mojikumi-for-japanese-text-composition.html,
 https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/format-japanese-text-mojikumi-kinsoku.html).
-The spacing of each set below is VectorCraft's own rule, except the values of GyomatsuYakumonoZenkakuOrHankaku,
+The spacing of each set below is MOGA Vector's own rule, except the values of GyomatsuYakumonoZenkakuOrHankaku,
 TsumeGumi and BetaGumi, which a public guide lists. An opening bracket's empty half em is before it; a closing
 bracket's, a comma's and a full stop's is after it; a middle dot (・) has a quarter em on each side.
 
@@ -28877,7 +28877,7 @@ pp. 38 to 40 (https://download.adobe.com/pub/adobe/jp/pdf/2604/Ai_Mojikumi_Guide
 | Between Japanese text and a Latin letter | 0/0/12.5 (4) | 0/0/12.5 (1) | 12.5/12.5/25 (4) |
 | Between Japanese text and a Latin digit | 0/0/12.5 (4) | 0/0/12.5 (1) | 0/0/12.5 (4) |
 
-VectorCraft's own rules cover what the guide does not list: opening brackets in a row, and closing brackets, commas and
+MOGA Vector's own rules cover what the guide does not list: opening brackets in a row, and closing brackets, commas and
 full stops in a row, have no space of their own between them, though a justified line can put some of the room still
 left there; a middle dot next to punctuation has the middle dot's space; a full-width unit symbol such as ㎡ counts as
 Japanese text, and so does any other symbol next to a bracket, comma, full stop or middle dot; Korean takes no space next
@@ -28889,7 +28889,7 @@ tate-chu-yoko and warichu keep their width. Documents from before the setting an
 `none`, which isn't saved; paragraph styles carry the set, and Reset Panel sets Line-end Punctuation Half Width. Any
 other value is refused and the type is left as it was. One undo step. Type in an `.ai` file whose editing data names one
 of the predefined sets opens with that set. An `.ai` save keeps every set in the native document
-it carries, which VectorCraft opens again. The editing copy for other apps (`editingData`) names the built-in set of each
+it carries, which MOGA Vector opens again. The editing copy for other apps (`editingData`) names the built-in set of each
 paragraph and paragraph style, except Line-end Punctuation Half Width, which it has no name for: such type reads back
 there with `none`, and the save doesn't report it. A custom set is written as the set it is based on, and the save
 reports it. When type stays text but the text document has no room for its optional attributes, paragraphs lose their own
@@ -28905,7 +28905,7 @@ Mojikumi Set changes its punctuation rules and the spacing on sides that follow 
 
 `text.setFormat` accepts `mojikumiBeforeRoman` and `mojikumiAfterRoman`. Give a percentage to override that side,
 or `"preset"` to restore the set's value for that side. Omit either key to keep its current setting. An invalid
-value rejects the edit. The overrides apply to the targeted paragraphs and are saved in VectorCraft documents.
+value rejects the edit. The overrides apply to the targeted paragraphs and are saved in MOGA Vector documents.
 
 ```json
 {"name":"run_command","arguments":{"command":"text.setFormat","params":{"mojikumi":"yakumonoHankaku"}}}
@@ -29004,7 +29004,7 @@ character after another. `inseparable` lists sequences of 2 to 16 characters tha
 Bunri-Kinshi is on. `cannotStart`, `cannotEnd` and `hanging` keep each character once, sorted; `inseparable` keeps each
 sequence once, sorted, so a sequence may repeat a character (`……`). Each category holds at most 4096 characters (a
 sequence counts each of its characters); a control or space character in a category fails the call. Names are trimmed, 1 to 128 characters, unique in any
-case and never None, Hard or Soft; a document holds at most 256 sets. These limits are VectorCraft's own. A set with
+case and never None, Hard or Soft; a document holds at most 256 sets. These limits are MOGA Vector's own. A set with
 the name of a set the document has (any case) and no `from` edits that set; `from` names the set it renames. Every
 paragraph and paragraph style using an edited set takes its new characters and name, and those using a set left out
 take Hard. An unknown key, a null value, a name used twice, a `from` the document has no set of and a sequence of one
@@ -29059,7 +29059,7 @@ Panel sets it back to Push Out Only. One undo step.
 on or off for the paragraphs of the selected type (or `ids`, or the paragraphs a `start` / `end` range touches). On, a
 line never breaks inside an inseparable pair: two em dashes (U+2014), two horizontal ellipses (U+2026), two two-dot
 leaders (U+2025), or the upper half of a vertical kana repeat mark (U+3033 or U+3034) followed by its lower half
-(U+3035), the pairs W3C JLREQ lists for its class cl-08 (https://www.w3.org/TR/jlreq/#cl-08), which are VectorCraft's
+(U+3035), the pairs W3C JLREQ lists for its class cl-08 (https://www.w3.org/TR/jlreq/#cl-08), which are MOGA Vector's
 set for Hard and Soft. A chain of em dashes stays together as well. With a custom Kinsoku Set, the set's inseparable
 sequences (Kinsoku Shori Settings) replace these pairs: a line never breaks between two characters of an occurrence of
 one of them, such as `AB` or `あいう`, and occurrences may overlap. A custom set keeps a built-in pair together only
@@ -29086,7 +29086,7 @@ of type on a path (which holds one line), is drawn as the character it repeats, 
 searching, the caret and the line breaks stay as they were, and the drawn character takes the mark's place and width.
 SVG export with live type writes the drawn character, and embeds its glyph when fonts are embedded; it writes type on a
 path that starts with such a mark as outlines, with a warning.
-VectorCraft's set of marks and its rules: 々 repeats a Han ideograph, ゝ and ゞ a hiragana, and ヽ and ヾ a katakana; the
+MOGA Vector's set of marks and its rules: 々 repeats a Han ideograph, ゝ and ゞ a hiragana, and ヽ and ヾ a katakana; the
 repeated character is the last one before the mark in the paragraph that is not a repeat mark, a soft return or a
 combining voicing mark (U+3099, U+309A), looking back into the frames before when threaded type continues a paragraph
 from one frame into the next; ゝ and ヽ draw it without its voicing marks, and ゞ and ヾ draw its voiced form, or the
@@ -29188,7 +29188,7 @@ longest line and is not broken across lines: a block longer than its line stays 
 text does. `warichuAlign` sets each line along the block: `"left"`, `"center"` or `"right"` (top, center or bottom in
 vertical type), `"justifyLeft"`, `"justifyCenter"` or `"justifyRight"` (every line but the last spread to the block's
 length, the last set left, centered or right) or `"justifyAll"`. `"auto"`, the default, sets the lines as
-`"justifyLeft"` does. These rules, the ranges and the defaults are VectorCraft's own; the public page
+`"justifyLeft"` does. These rules, the ranges and the defaults are MOGA Vector's own; the public page
 <https://helpx.adobe.com/illustrator/using/formatting-asian-characters.html> describes the Lines, Line Gap, Scale,
 Alignment and Line Breaking Options settings. Type on a path sets warichu characters at their own size along the
 path. The canvas and every export draw the stacked lines; SVG, PDF and the `.ai` writers write type with warichu as outlines, as they do ruby.
@@ -29237,7 +29237,7 @@ justification keeps that width. Live SVG text places each character the space mo
 Insert Aki is written as outlines. An SVG saved without Preserve Editing (`preserveEditing`) reopens without the
 Insert Aki values; save it with Preserve Editing to keep them editable. An `.ai` file's text document keeps both
 values, and opening the file reads them back. The stored values are read in thousandths of an em and a negative
-value opens as 0; these are VectorCraft's own rules. When a legacy `.ai` save writes type as text, it writes type with
+value opens as 0; these are MOGA Vector's own rules. When a legacy `.ai` save writes type as text, it writes type with
 Insert Aki without the values and warns that they are left out. With `outlineText: true` it writes the type as outlines,
 which keep the space Insert Aki adds, and does not warn that the values are left out.
 
@@ -29249,7 +29249,7 @@ which keep the space Insert Aki adds, and does not warn that the values are left
 
 `text.setFormat` and `text.setRangeStyle {tsume?}` set Tsume of the characters, a percentage that narrows the space
 around them ([the help page](https://helpx.adobe.com/illustrator/using/formatting-asian-characters.html)). The range,
-the default and how the space is measured are VectorCraft's own rules: the value is from 0 to 100, 0 by default and
+the default and how the space is measured are MOGA Vector's own rules: the value is from 0 to 100, 0 by default and
 saved only when not 0, and it is the share of the blank space on each side of a character's ink, inside the
 character's own width, that is taken away. 50 halves that space, and 100 sets the ink against the characters before and
 after it; the glyph keeps its shape. The ink of a color glyph is the color art or bitmap drawn for it, not its outline.
@@ -29308,13 +29308,13 @@ A composite font sets each class of character in a font of its own
 `type.compositeFonts.set {fonts: [{name, parts}]}` replaces the active document's composite fonts as one undo step,
 and adds no step when nothing changes. `parts` holds `kanji` (the base font), `kana`, `punctuation`, `symbols`, `roman`
 and `numerals`, each `{font, style?, size?, baseline?, hScale?, vScale?, scaleAtCenter?}`; a part left out copies the
-`kanji` part. Which characters fall in each class is VectorCraft's own rule: Kanji takes ideographs, full-width
+`kanji` part. Which characters fall in each class is MOGA Vector's own rule: Kanji takes ideographs, full-width
 letters and digits and every character no other class takes; Kana takes hiragana and katakana of both widths;
 Punctuation takes East Asian and full-width punctuation, quotes and dashes; Symbols takes arrows, math, shapes and
 other symbols; Roman takes half-width letters, their punctuation and spaces; Numerals takes the digits 0 to 9.
 
 `size` (10 to 400, 100 by default) and `baseline` (-100 to 100, 0 by default; positive raises) are percentages of the
-type's size, VectorCraft's own ranges. `hScale` and `vScale` (10 to 400, 100 by default) scale Kana, Roman and
+type's size, MOGA Vector's own ranges. `hScale` and `vScale` (10 to 400, 100 by default) scale Kana, Roman and
 Numerals only, and `scaleAtCenter` (Kana only) scales kana from the center of the em box instead of the baseline. A
 value out of range, a scale on another class, an unknown class or key, a name that is empty, longer than 255
 characters, shared by two fonts (in any case) or the name of an installed font, and a part set in a composite font are
@@ -29327,7 +29327,7 @@ each `{name, characters?, font?, style?, size?, baseline?, hScale?, vScale?}`. A
 its own font, style, size, baseline and scales, ahead of their class; a value left out is the `kanji` part's. When two
 sets list a character, the later set sets it. A set's name is trimmed and unique in its font in any case. Its
 characters are each listed once, none a control character or past U+FFFF. A set may list no characters, and then sets
-none. A font keeps at most 64 sets and a set at most 8,192 characters, VectorCraft's own limits. A set name that is
+none. A font keeps at most 64 sets and a set at most 8,192 characters, MOGA Vector's own limits. A set name that is
 empty or shared, a character listed twice or not allowed, `scaleAtCenter` on a set, or an unknown key is refused with
 an error, and nothing changes.
 
@@ -29368,7 +29368,7 @@ only returns them. Opening a `.vccomposite` file imports it.
 
 Type › Composite Fonts… (shown with Show East Asian Options) opens the Composite Fonts dialog on the document's fonts:
 Composite Font picks one, and a table sets each class's and each custom set's font, style, size, baseline and scales. Units
-shows those numeric attributes in percent (the default) or in Q, using VectorCraft's fixed display reference of 13 Q
+shows those numeric attributes in percent (the default) or in Q, using MOGA Vector's fixed display reference of 13 Q
 per 100%. Switching the display unit preserves the stored percentages, and Q edits convert to the same percentages
 and retain their validated ranges. `ui.dialog.set` accepts `units` as `percent` or `q`; this affects the dialog only. New adds a
 font based on the one picked, Delete takes it out, Load… adds the fonts of a file, Replace… takes the fonts of a file in
@@ -29386,7 +29386,7 @@ The em box and ICF box are those of the font of the part that sets the sample's 
 custom set that holds that character), the cap height and x-height those of the face the Roman letters are drawn in (a fallback face when the part's font lacks the character), Max Ascent/Descent the highest
 ascent and lowest descent of the faces the sample uses, and Max Ascender the top of its tallest glyph; each takes its
 part's size, baseline and vertical scale. Zoom draws it at 25% to 800% of 36 pt. The
-sample text, the zoom steps and the size are VectorCraft's own. Highlighting a Zoom choice previews it in the sample;
+sample text, the zoom steps and the size are MOGA Vector's own. Highlighting a Zoom choice previews it in the sample;
 Enter or a click accepts it, and Escape restores the percentage from when the menu opened. A later `ui.dialog.set`
 edit of `zoom` is preserved when the older popup is canceled. These Zoom interactions change only the sample preview,
 without editing the document or its Undo history. OK runs `type.compositeFonts.set` with every font as one
@@ -29522,7 +29522,7 @@ duplicated, copied in the Layers panel, or taken out of a symbol or a placed fil
 numbers in the symbol's art.
 
 `text.setFormat {startNumber: 1..999999999}` gives a numbered paragraph a number of its own, and
-`text.setFormat {restartNumbering: true}` gives it 1. Both are VectorCraft's own. The number goes to the first numbered
+`text.setFormat {restartNumbering: true}` gives it 1. Both are MOGA Vector's own. The number goes to the first numbered
 paragraph the call touches: the first that holds text, or the first when none does, taking the type objects in the
 order of `ids`. A threaded frame's first paragraph is passed over when it continues from the frame before. The
 paragraph given the number shows it, and the numbered paragraphs after it at its level count on from it,
@@ -29661,7 +29661,7 @@ keep it. `features: ["liga"]` does not set it: that list stores only differences
 by default. Neither parameter accepts `clig`, which an opened file can hold. No ligature forms across a change of
 tracking, whatever the values and the features. Where the font would still form one there, for example after an `f`
 with an explicit `liga` tag, the characters on the two sides of the change are set apart, without the font's kerning
-between them. The two limits are VectorCraft's own values.
+between them. The two limits are MOGA Vector's own values.
 
 ## Small Caps, Superscript and Subscript
 `text.setFormat {smallCaps, position}` (the selected type, or `ids`) and `text.setRangeStyle {id, start, end, smallCaps,
@@ -29686,7 +29686,7 @@ Anti-aliasing Method, which decides how the edges of the characters are drawn as
 (Export As PNG, JPEG and the other raster formats, Export for Screens, Save for Web) and when Object › Rasterize or
 Effect › Rasterize draws the type. The method belongs to the whole type object, and each frame of a thread keeps its
 own method: a `start`/`end` range sets the whole frame, and threading frames or opening a file keeps each frame's
-method. VectorCraft defines what each method does, on the pixels of the picture being drawn (the canvas at its zoom,
+method. MOGA Vector defines what each method does, on the pixels of the picture being drawn (the canvas at its zoom,
 an export at its resolution):
 
 - `sharp`, the default, draws each edge pixel with the share of it the type covers, as before.
@@ -29703,7 +29703,7 @@ only through an effect that needs no painted input, such as Rasterize with a whi
 off), when it overprints while Overprint Preview is on, and on the canvas while it shows a substitution highlight.
 With Preferences › General › Anti-aliased Artwork off, the canvas draws all its art with hard edges, type included, and
 so does an export whose own Anti-aliasing option is None. SVG, PDF and EPS export draw the type unchanged. The native
-document such a file carries (an EPS VectorCraft wrote, or an SVG or PDF saved with Preserve Editing) keeps each frame's
+document such a file carries (an EPS MOGA Vector wrote, or an SVG or PDF saved with Preserve Editing) keeps each frame's
 method, and opening the file restores it.
 A graph label given a method keeps it for every label of its kind (value axis numbers, category labels or legend
 labels) when the graph is drawn again; the graph saves it as `valuesAntiAlias`, `categoriesAntiAlias` or
@@ -29851,7 +29851,7 @@ A digit the font lacks comes from a fallback font. Default and saved only when s
 `text.setRangeStyle {id, start, end, diacriticHorizontal?, diacriticVertical?}` (a range) move the characters' diacritical
 marks relative to their letters, as the Character panel's Adjust Horizontal and Adjust Vertical Diacritic Position do
 ([the reference, page 549](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=549)).
-The units, range and direction are VectorCraft's own rules: each value is in thousandths of an em of the characters' size,
+The units, range and direction are MOGA Vector's own rules: each value is in thousandths of an em of the characters' size,
 from -1000 to 1000; a positive horizontal value moves the marks right and a positive vertical value moves them up. Only
 glyphs the font classes as marks (GDEF class 3) move; the letters keep their places and advances, and a font without
 mark classes moves nothing. An Arabic harakat or a Hebrew point styled apart from its letter takes its own values;
@@ -29958,7 +29958,7 @@ tracking tighter than a space gives each space a negative advance). Glyphs track
 one line as long as each one starts after the one before it. Negative tracking is set only on a line that is opaque,
 uses the Normal blend mode, has a solid fill or none and has no stroke; other tightly spaced lines split into one object
 per glyph. A line splits where its type stops drawing the outlines in place, and the glyphs after the split take the
-tracking their own gaps give. These rules are VectorCraft's own. Each entry of the result's `fonts` list has
+tracking their own gaps give. These rules are MOGA Vector's own. Each entry of the result's `fonts` list has
 `tracking`.
 
 No retyped line starts with a combining mark (Unicode general category Mn, Mc or Me). When a shape would start a line
@@ -29966,7 +29966,7 @@ and the first 16 glyphs it matches include another character's glyph, it starts 
 are all marks, the shape stays an outline and is listed in `unmatched`, and the glyph after it starts the line. The
 same holds for a mark at the start of a part that a split leaves: it becomes that other character on a line of its
 own, or stays an outline. A mark that follows another glyph on its line is retyped with
-that glyph. This rule is VectorCraft's own.
+that glyph. This rule is MOGA Vector's own.
 
 ```json
 {"name":"run_command","arguments":{"command":"type.retype","params":{}}}
@@ -29980,7 +29980,7 @@ line's baseline is the same distance below the one before (between 0.25 and 3 ti
 Type's frame, its lines separated by line breaks, with left, right or center alignment, checked in that order. Its
 leading is Auto when Auto puts the last baseline in place, else the mean distance between the baselines, to a
 thousandth of a point when that still puts the last baseline in place. Lines with an opacity below 100%, a blend mode
-other than Normal, a gradient or pattern fill, or a stroke stay one object per line. These rules are VectorCraft's own.
+other than Normal, a gradient or pattern fill, or a stroke stay one object per line. These rules are MOGA Vector's own.
 
 Every joined object is laid out and compared with the outlines. When area type would not draw each glyph where its
 outline was, including after Text Wrap objects above it reflow it, or when its frame would reach past the canvas's
@@ -30027,7 +30027,7 @@ installed fonts not loaded yet, it reads those of the families whose names or fo
 A font with kana in any other installed family is not compared until a font of that family with kana is loaded. To tell
 the families apart, the search looks at the names and tables of one font file of each; it reads no glyphs of the other
 families, and they do not count as `skipped`. Any other value is an error. This division into scripts
-is VectorCraft's own. Kana and kanji match as other glyphs do: a glyph outlined as one path or compound path matches as
+is MOGA Vector's own. Kana and kanji match as other glyphs do: a glyph outlined as one path or compound path matches as
 a whole. When the parts of a glyph are separate paths, such as the two strokes of い, each path is compared on its own
 and does not match the glyph. Forms that no character maps to, such as vertical forms, are not compared.
 
@@ -30054,7 +30054,7 @@ shape (one contour of up to four straight edges, such as a rectangle or a hyphen
 matches only a font the other shapes found. With `installed: false` the installed fonts are not read; `installed` true, omitted or null reads them,
 and any other value is an error. The result's `installed` is `{read, skipped}`: the installed faces compared, and the
 faces the limits leave out or leave incompletely compared. When no shape matches a glyph, the error gives that count
-when it is nonzero. These limits are VectorCraft's own.
+when it is nonzero. These limits are MOGA Vector's own.
 
 The letters traced from a selected image that no loaded font matches start the search too, at the image tolerance.
 To choose fonts to load, the search samples up to 8 letters that are not plain shapes, with preference for fewer contours.
@@ -30079,7 +30079,7 @@ compared with shapes alone counts once in both `installed.read` and `installed.s
 for the one letter left over of an image that holds several, which is more often two touching letters or a mark than a
 letter of another font. A letter that the loaded fonts match as a combining mark alone is searched for. With a
 `tolerance` of 0, no installed font is searched for a traced letter, and the letter matches only a loaded glyph that it
-fits exactly. These rules are VectorCraft's own.
+fits exactly. These rules are MOGA Vector's own.
 
 The fonts a search loads stay loaded for the rest of the session, also when Retype then finds nothing to set, and later
 searches in every open document compare them ahead of the other loaded fonts. A request that is canceled (an MCP
@@ -30184,7 +30184,7 @@ the area cuts is not completed then, and can be left out without `truncated`.
 Without `area`, an image is read as `type.retype` reads it at the default `threshold`, light lettering included.
 Installed fonts that are not loaded yet are searched for the outlined shapes and the lettering of images, unless
 `installed` is false, as `type.retypeFonts` searches them. These
-rules and the distances that make a word and an area are VectorCraft's own. The command does not change the document.
+rules and the distances that make a word and an area are MOGA Vector's own. The command does not change the document.
 
 `retype.find` and Find Matching Fonts run it, list the fonts of the first group, ranked by all of its words, and open the scan mode on
 the canvas ([identify fonts](https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/identify-fonts-using-retype.html)).
@@ -30245,7 +30245,7 @@ selection with that table. It requests and downloads nothing, and does not chang
   Craft Fonts. Within those groups, families made for Latin text come first, then those with shorter names.
 - Letters of other scripts are not in the table. Small lettering in a picture, about 20 pixels tall, seldom lists a font.
 
-These are similar fonts, not identified ones: the lettering may be in another font. This search is VectorCraft's own.
+These are similar fonts, not identified ones: the lettering may be in another font. This search is MOGA Vector's own.
 
 When no font here matches every shape of the words or the marquee the Retype panel lists fonts for (all the shapes when
 [its scan](#retype-scan-mode) found no word), the panel runs this search for those shapes in the background
@@ -30335,7 +30335,7 @@ when no other lookup gives a glyph.
 Without `style` the family's first
 style is used. The command refuses a family or style that is not available (the error includes any font folder
 problems) and a `family` or `style` that is not a
-string. The categories, their features, their names and their order are VectorCraft's own; the panel restricting its
+string. The categories, their features, their names and their order are MOGA Vector's own; the panel restricting its
 glyphs to a category chosen from the Show menu is described in [Glyphs panel
 overview](https://helpx.adobe.com/illustrator/desktop/design-with-text/special-characters-glyphs/glyphs-panel-overview.html).
 
@@ -30429,7 +30429,7 @@ so none are listed there.
 The search reads up to 32 characters on each side of the character and sets the word for up to 256 trials. It tries up to
 16 values of a feature, and stops after three in a row that draw the default glyph or when the second value draws the
 same other glyph as the first. The character's other alternates take up to 512 trials of their own. These rules are
-VectorCraft's own.
+MOGA Vector's own.
 
 `text.setGlyphAlternate` sets one character's glyph, so it refuses a ligature, and the separate glyph of a character in a
 ligature leaves the ligature: use the `inContext` entry for both.
@@ -30529,7 +30529,7 @@ itself gives the left of the path's direction. Vertical type stands centered on 
 reads. While the pointer is where a click with a Type tool would set type in or along a path, the canvas outlines that
 path in its layer's color, also with Smart Guides off, and an arrow points to the side type along it would take. The
 outline does not show with View › Hide Edges on, and neither it nor the arrow shows for a path with more than 100,000
-anchor points. This is VectorCraft's own behavior. `text.createInPath {path, mode: "onPath", at, flip: true}` makes the
+anchor points. This is MOGA Vector's own behavior. `text.createInPath {path, mode: "onPath", at, flip: true}` makes the
 type on the right of the path's direction: the path runs the other way and the type starts at the point nearest `at`,
 all in one undo step. `flip` left out or false gives the left; true with `mode: "area"` is an error.
 
@@ -30557,7 +30557,7 @@ was drawn.
 `type.pathCenter.top {ids?|id?}` and `type.pathCenter.bottom {ids?|id?}` (Type › Type on a Path › Center on Top and
 Center on Bottom, and the Contextual Task Bar for type on a closed path) slide the selected type on a closed path along
 it so that the middle of the span between its brackets lands on the path's topmost or bottommost point. This is
-VectorCraft's own behavior. The path is measured as the object is drawn, after its transform, so a rotated, scaled or
+MOGA Vector's own behavior. The path is measured as the object is drawn, after its transform, so a rotated, scaled or
 skewed circle centers on its drawn top. On a level stretch, such as a rectangle's top edge, the middle of the stretch
 is used; with several separate topmost points, the middle of the shortest part of the path that holds them all is
 used. The span keeps its length, and type that runs once round stays once round. The first paragraph's alignment
@@ -30577,7 +30577,7 @@ object's brackets.
 ## Fit Text to Path
 
 `type.fitTextToPath {path?, id?|ids?, at?, distance?, start?, contour?}` (Type › Fit Text to Path) runs one text object
-along the path or compound path `path`, at a distance from it. This is VectorCraft's own behavior. The text becomes
+along the path or compound path `path`, at a distance from it. This is MOGA Vector's own behavior. The text becomes
 type on a path in a group with `path`, above it. `path` stays an object of its own and keeps its fill and stroke. The
 text keeps its font, its drawn size, its paragraphs and its thread, and several paragraphs run together along the path.
 Its rotation and the frame of area type go. `distance` is in points from the path to the baseline: above 0 the text
@@ -30633,7 +30633,7 @@ setting. With Dynamic Text on, the text spans the stretch between its start and 
 the text, growing or shrinking to fill it, and it fits again after each edit to the text and each move of a bracket
 ([Dynamic Text overview](https://helpx.adobe.com/photoshop/desktop/text-typography/work-with-dynamic-text/dynamic-text-overview.html),
 [start and end points](https://helpx.adobe.com/photoshop/desktop/text-typography/work-with-dynamic-text/reposition-start-and-end-points.html)).
-The rest of this entry is VectorCraft's own rules. The layout scales every character's size, leading, baseline shift
+The rest of this entry is MOGA Vector's own rules. The layout scales every character's size, leading, baseline shift
 and tate-chu-yoko offsets by one factor, so runs keep their proportions; Type on a Path Options › Spacing is not
 scaled. The first character's size, in document points, moves in steps of 0.1 pt within 0.1 to 1,296 pt; text that
 still runs past the end bracket at 0.1 pt overflows. Reshaping or scaling the path fits the text again. The stored
@@ -30659,7 +30659,7 @@ of the preset's shape and turns Dynamic Text on, so the text is sized to fill it
 path, Arch on an upward-curving path and Bow on a downward-curving one; `position` sets where the text sits against
 the path (above, center or below) and `flip` turns its direction
 ([Dynamic Text overview](https://helpx.adobe.com/photoshop/desktop/text-typography/work-with-dynamic-text/dynamic-text-overview.html)).
-The shapes and the rest of this entry are VectorCraft's own rules. The circle is as wide as the text, and the text
+The shapes and the rest of this entry are MOGA Vector's own rules. The circle is as wide as the text, and the text
 runs clockwise round all of it from its bottom. Arch and Bow are a 120° arc of a circle whose chord is as wide as the
 text, bulging up or down, and the text runs along it from left to right. The width is, for point type, the length on the
 page of the longer side of the text's bounds, and for type on a path the longer side of its path's bounds on the
@@ -30735,7 +30735,7 @@ the layers, opacity masks, symbols, graph designs, pattern tiles and the art of 
 uses, in panel order and never the Normal style, and the panel highlights them; `charStyle.delete` and
 `paraStyle.delete` take `{names}` to delete several styles in one undo step. `charStyle.load` and `paraStyle.load`
 (Load Character Styles… and Load Paragraph Styles… in the panel menus, where `ui.loadCharStyles` and
-`ui.loadParaStyles` pick the file) copy the styles of that kind from another document VectorCraft opens (`path`, `data`
+`ui.loadParaStyles` pick the file) copy the styles of that kind from another document MOGA Vector opens (`path`, `data`
 or `dataBase64`), and `textStyle.loadAll` (Load All Styles…, `ui.loadAllStyles`) copies both kinds, each in one undo
 step. A file larger than 64 MB is refused without being read in full. The 64 MB limit also applies to `data` and to the
 decoded bytes of `dataBase64`; a `dataBase64` string too long to decode to 64 MB or less is refused before it is decoded. The swatches and patterns the styles paint with, the symbols and brushes those patterns use, and the styles of
@@ -30995,7 +30995,7 @@ changes nothing once its preview margins that scale add less than 1 pt: it adds 
 alignment warning. For such art, a request that gives `copy`, `x` or `y`, or an `origin` it can still move toward, runs
 as an edit, and so does one made during Global Edit. A negative size turns the art over; with Use Preview Bounds, twice
 any fixed margins are added to its magnitude, so a width of -10 for art with a 10 pt stroke that does not scale draws
-it 30 pt wide. These lengths are VectorCraft's own.
+it 30 pt wide. These lengths are MOGA Vector's own.
 
 A side with no length, such as the height of a horizontal line, has nothing to scale. A new length for it leaves the
 side as it is, and the reply has a `warning`, which the panels show in the status bar. A preview of whole objects
@@ -31103,7 +31103,7 @@ artboard size, bleed and raster effects resolution; every artboard's id, name an
 with its id, parent, depth, name, visibility, lock, template, color and whether it is current; and every swatch as
 `swatch.list` lists it. It holds no path and no object. More than 10,000 rows, or more than 4 MiB of them, make
 `plugin.run` and the command return an error before the plug-in starts, with nothing changed, and each row takes 1,000
-instructions from the run's budget (VectorCraft's own values; docs/plugins.md, Document information). This is narrower
+instructions from the run's budget (MOGA Vector's own values; docs/plugins.md, Document information). This is narrower
 than `document.inspect`, which plug-ins can't call. A filter at plug-in API level 2 whose manifest lists the
 `commands` permission and a `commandAllowlist` (both in its `plugin.list` entry) runs the commands that list names
 while it runs, through `vc_call`: the calls and its output are one undo step, and a run that fails or makes a call that
@@ -31136,7 +31136,7 @@ leaves such an object as it is), and `plugin.info`'s `lastError` names the plug-
 `plugin.list` gives `appearanceOutput: true`) may give each piece, fill and stroke an `opacity` from 0 to 1, a `blend`
 and built-in `effects` (16 at most in one list, 4,096 in one result, no plug-in effect), drawn and expanded with the
 piece; see `docs/plugins.md`. While the app draws a document on screen, the live-effect plug-ins
-of its first view share a 2,000 ms budget (VectorCraft's own value), and each run also keeps to its own 5,000 ms limit:
+of its first view share a 2,000 ms budget (MOGA Vector's own value), and each run also keeps to its own 5,000 ms limit:
 once the budget is spent no run starts, and a result that comes back after it is not used. A stage left out for want
 of time, or one that times out, fails or has no plug-in, draws its input art unchanged and is deferred; the status bar
 then says how many (`Opened with 3 plug-in effects deferred. Effect › Refresh Deferred Effects runs them.`). Later
@@ -31275,7 +31275,7 @@ flag lasts for that session only. In other sessions the approval, or a `grant` a
 hash, counts as approved in later sessions and in the desktop app, and covers only that module: the
 same bytes install again without one, also from a headless session that reads the same `grants.json`, and a module
 with other bytes has `needsApproval: true` and needs a new one even when it lists the same permissions. A
-`grants.json` that does not carry VectorCraft's MAC for its folder, or is at another generation than the one the key
+`grants.json` that does not carry MOGA Vector's MAC for its folder, or is at another generation than the one the key
 store keeps for the folder, such as an earlier copy put back (see [plug-ins](plugins.md#grants-file-integrity)), grants
 nothing, and its plug-ins have `needsApproval: true` again. When the system key store can't be reached, an
 approval lasts for that session only and the file is left as it is. `plugin.remove`
@@ -31307,7 +31307,7 @@ values equal, else null. Setting it to a saved name applies that preset; an unkn
 plug-in no longer accepts, is an error. A parameter the plug-in itself names `preset` keeps the field.
 A filter a script ran, a plug-in's own commands and live effects don't change what they run or the parameters `plugin.dialog` opens with. A plug-in that
 lists `settings` or `cache` keeps settings or a cache of its own in the `Plug-ins` folder
-(VectorCraft's own caps: 256 settings and 1 MiB, 512 MiB of cache): `plugin.list` and `plugin.info` give the cache's
+(MOGA Vector's own caps: 256 settings and 1 MiB, 512 MiB of cache): `plugin.list` and `plugin.info` give the cache's
 size as `cacheBytes`, `plugin.clearCache {id?}` empties the cache of one plug-in or of all of them and returns
 `{cleared: [id], bytesFreed}`, replacing a plug-in keeps both, and `plugin.remove` deletes both (also for an id that
 isn't installed but still has them). Files it can't delete stay in the plug-in's folder renamed with `.removed`, where
@@ -31339,7 +31339,7 @@ commands, omit `ids` to use the declared scope in a direct call. Direct calls re
 Older saved steps without target IDs and saved steps with `ids: null` use the current selection.
 For a selection-scoped plug-in command, `ui.paramDialog` and `ui.menu.invoke` also accept `ids: null` when opening its dialog.
 
-Safe Mode starts VectorCraft without plug-ins: `vectorcraft --safe-mode`, `vectorcraft-cli --safe-mode <subcommand>`, or
+Safe Mode starts MOGA Vector without plug-ins: `vectorcraft --safe-mode`, `vectorcraft-cli --safe-mode <subcommand>`, or
 the choice the desktop app offers when the last launch stopped while a plug-in was loading (Disable and Continue, Start
 Normally, Start in Safe Mode). It names that plug-in without saying it caused the stop. When several plug-ins were
 loading at once, it lists all of them, and Disable Listed Plug-ins and Continue turns off every one. Until the user picks
@@ -31436,15 +31436,15 @@ the fonts CoreText's font manager lists outside them, such as those apps and fon
 folders; Linux and BSD: `/usr/share/fonts`,
 `/usr/local/share/fonts`, `~/.fonts` and the XDG data folders' `fonts`, `~/.local/share/fonts` among them, in a
 Flatpak sandbox the host's fonts, and the folders fontconfig's configuration lists (`<dir>` in `/etc/fonts/fonts.conf`
-and the files it includes: where packages add theirs, such as TeX fonts under `/usr/share/texmf/fonts`)). Faces without outlines VectorCraft draws (no `glyf`, `CFF`, `CFF2` or `VARC` table, such
+and the files it includes: where packages add theirs, such as TeX fonts under `/usr/share/texmf/fonts`)). Faces without outlines MOGA Vector draws (no `glyf`, `CFF`, `CFF2` or `VARC` table, such
 as bitmap-only fonts) are left out. The scan also reads the folder the `fontsFolder` preference names (Preferences › Type ›
-Additional Fonts Folder) with its subfolders and, in the desktop app and `vectorcraft-cli`, VectorCraft's own `Fonts` folder
-next to the preferences: `~/Library/Application Support/VectorCraft/Fonts` on macOS, `%APPDATA%\VectorCraft\Fonts` on
+Additional Fonts Folder) with its subfolders and, in the desktop app and `vectorcraft-cli`, MOGA Vector's own `Fonts` folder
+next to the preferences: `~/Library/Application Support/MOGA Vector/Fonts` on macOS, `%APPDATA%\MOGA Vector\Fonts` on
 Windows, and `$XDG_CONFIG_HOME/vectorcraft/Fonts` or `~/.config/vectorcraft/Fonts` on Linux and BSD. `text.addFontFiles`
 copies fonts into that folder. The installed fonts are cataloged once per session (in the background when the app starts, else on the first lookup
 by family name), so opening, placing, pasting and importing files find them whatever ran before. The desktop app and
 `vectorcraft-cli` each save a list of the fonts found, so the first scan of the next launch reads only new and changed font
-files, and those that gave no fonts. The first launch of another build reads every file. The lists are in the folder `Font List` in `~/Library/Caches/VectorCraft` on macOS, `%LOCALAPPDATA%\VectorCraft` on
+files, and those that gave no fonts. The first launch of another build reads every file. The lists are in the folder `Font List` in `~/Library/Caches/MOGA Vector` on macOS, `%LOCALAPPDATA%\MOGA Vector` on
 Windows, and `$XDG_CACHE_HOME/vectorcraft` or `~/.cache/vectorcraft` on Linux and BSD, or next to the preferences in a
 portable copy, a nightly build or with `VECTORCRAFT_CONFIG_DIR`. They can be deleted: the next launch reads every font
 file and saves the list again. With `VECTORCRAFT_NO_PREFS` no list is read or saved. `text.fontList`
@@ -31492,7 +31492,7 @@ When another command first notices the change, the next compatible reply or the 
 `text.similarFonts {family, limit?}` gives the families `text.fontList` lists in the order a font menu's Show Similar
 Fonts lists them (the ≈ button on a family's row; the ≈ chip under the filters clears it): `{family, families}`, with
 `family` the family's own name first, then the families that set the same script (Japanese, Thai or neither), then the
-others, each group nearest first. The measure is VectorCraft's own. It compares each family's face nearest an upright
+others, each group nearest first. The measure is MOGA Vector's own. It compares each family's face nearest an upright
 Regular by its OS/2 PANOSE digits (only between faces of the same PANOSE family kind), weight and width classes, x-height,
 cap height and average character width, and its `post` italic angle (a named instance of a variable font takes its `wght`
 and `slnt` settings), leaving out a number either face does not give, and counts a family of another kind (serif, sans
@@ -31536,7 +31536,7 @@ parameters it opens Type › Compare Fonts….
 swatches and its graph designs, the type in opacity masks included, and that aren't available as named:
 `{fonts: [{family, style, status, resolved, type1?}], count, fontsNextToDocument?}`. `status` is `missing` or
 `substitute`, as in `text.fonts`. `type1` is the font's PostScript name when it is installed only as a Type 1 file
-(`.pfb`, `.pfa`, `.t1`), which VectorCraft can't read. CSS generic families such as `sans-serif`, which no font file provides, and names
+(`.pfb`, `.pfa`, `.t1`), which MOGA Vector can't read. CSS generic families such as `sans-serif`, which no font file provides, and names
 longer than 256 bytes are left out. `fontsNextToDocument` is the `Fonts` folder next to the saved document
 (File › Package writes it), when there is one and a search may start there. `text.findFontFiles {folder}` looks for
 the fonts' files in an absolute folder and its subfolders on separate threads and returns at once with
@@ -31565,7 +31565,7 @@ folders whose contents are in the cloud, and it follows no links; a picked folde
 that goes through a link is searched at its target. Programs installed in other folders, such as a folder on another
 drive, are searched as any other folder is.
 
-`text.addFontFiles {files}` copies files that the session's last search found into VectorCraft's `Fonts` folder, then
+`text.addFontFiles {files}` copies files that the session's last search found into MOGA Vector's `Fonts` folder, then
 scans the fonts again, and type set in them redraws. It copies only regular `.ttf`, `.otf`, `.ttc`, `.otc`, `.woff`
 and `.woff2` files and suitcase fonts (with their resource fork), at most 256 MB a file and 1 GB in all, and lists any
 other file in `skipped`. It never replaces a file: the names `Name.otf`, `Name 2.otf` up to `Name 99.otf` are tried in
@@ -31579,7 +31579,7 @@ Copy only fonts you own or are licensed to install. `command.batch` returns befo
 folder and no folder search.
 
 `text.useDocumentFonts {}` uses the fonts in the `Fonts` folder next to the document (and its subfolders) from where
-they are, in VectorCraft only, while a document that needs them is open. It takes the exact matches of the fonts the
+they are, in MOGA Vector only, while a document that needs them is open. It takes the exact matches of the fonts the
 active document uses that aren't installed, copies and installs nothing, adds no undo step and doesn't mark the document
 as modified.
 
@@ -31603,7 +31603,7 @@ A font file is checked against the automation read roots by its path and, once i
 the path is looked up again, and with read roots a file it no longer leads to is refused); its fonts are read from that
 open file.
 Export, print, PDF and File › Package use these fonts as they use installed ones. Without a `Fonts` folder next to the
-document, as always on the web, `text.useDocumentFonts` is an error. These are VectorCraft's own rules.
+document, as always on the web, `text.useDocumentFonts` is an error. These are MOGA Vector's own rules.
 
 In the desktop app the Missing Fonts dialog (`ui.missingFontsDialog`) offers to download the missing fonts that the font
 list on this computer has under exactly the same family and style, or PostScript name, with their source and license,
@@ -31612,7 +31612,7 @@ Font Sources; `addedSource` marks their fonts. Looking the fonts up makes no req
 font downloads on, with their own click. After that, a download starts when Download is pressed or, in an app without
 automation roots, when automation sets the dialog's `download` field and confirms it (`answer_dialog`). With automation
 roots, only the person's own click downloads. `docs/control-protocol.md` lists the dialog's fields. These are
-VectorCraft's own rules. The web build downloads no fonts.
+MOGA Vector's own rules. The web build downloads no fonts.
 
 A Type tool click, or a Selection or Direct Selection double-click, that would start editing type whose story (every
 frame threaded with it) is drawn in a font that isn't available as named, as `text.missingFonts` reads them, opens a
@@ -31628,7 +31628,7 @@ story. The Type tool's `missingFontEdit {token, ok}` option is how the question 
 text (`text.editRange`, `text.setRangeStyle` and the others) do not ask. This follows the help page
 https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/edit-text-without-replacing-missing-fonts.html,
 which describes a warning shown when text with missing fonts is double-clicked, and editing after OK. Cancel, asking
-again for each edit, the Type tool's single click and the style-only case are VectorCraft's own rules.
+again for each edit, the Type tool's single click and the style-only case are MOGA Vector's own rules.
 
 ```json
 {"name":"run_command","arguments":{"command":"text.missingFonts","params":{}}}
@@ -31648,7 +31648,7 @@ polygon sides and star points, the Flare Tool Options and the Shape Builder Tool
 intensity), and the Symbolism tools one brush: `diameter` (80), `intensity` (5), `density` (5), `usePressure` (false),
 `method` (`userDefined`), `showBrush` (true), `sprayScrunch`, `spraySize`, `spraySpin`, `sprayScreen`, `sprayStain`
 and `sprayStyle` (each `average`), `proportional` (true) and `affectsDensity` (false); these starting values are
-VectorCraft's own. With `showBrush` the brush's outline follows the pointer, with a dashed ring inside it at
+MOGA Vector's own. With `showBrush` the brush's outline follows the pointer, with a dashed ring inside it at
 `intensity`/10 of its radius (no ring at 10, with `usePressure` or for the Symbol Sprayer, which uses neither). For a
 Symbolism tool, a `method` or Symbol Sprayer value not in those lists, or a `usePressure`, `showBrush`, `proportional`
 or `affectsDensity` that is not true or false, is an error that sets none of the values. Interaction state (pins, a reference point) starts afresh. In the
@@ -31660,7 +31660,7 @@ to that tool), a value of the wrong type, a number outside the tool's range, an 
 `value`, a `values` that is not an object or a `tool` that is not a tool id is an error result that names the tool and
 the option, and nothing changes: no option, no saved preference and no undo step, also when another option given with
 it is good. Parameters that are not an object are an error too. `{}`, or no parameters, reads the options and sets
-nothing. The ranges are VectorCraft's own (for example the Smooth tool's `fidelity` takes 0.05 to 100, the Pencil's
+nothing. The ranges are MOGA Vector's own (for example the Smooth tool's `fidelity` takes 0.05 to 100, the Pencil's
 0.01 to 100); a refused value in a Tool Options dialog keeps the dialog open. The Live Paint tools' `width` and the
 Shape Builder's `gapLength` are set to the nearest end of their range when a number outside it is given, as their
 sections above say.
@@ -31695,7 +31695,7 @@ is two or more sharp turns (over 60°), each within the stretch of the one befor
 drawn straight up to the first other sharp turn after the last turn back, or to the last turn back when none follows,
 and goes on from there as drawn. The straight part starts no earlier than the sharp turn before the wobble, so a corner
 drawn just before it stays. One sharp turn alone, a step of two right angles and a zigzag longer than the stretch stay
-as drawn. These are VectorCraft's own values. `path.freehand` itself fits the points it is given.
+as drawn. These are MOGA Vector's own values. `path.freehand` itself fits the points it is given.
 
 `tool.settings {tool?}` opens the settings of a tool, or of the active tool without `tool`, in the desktop app.
 It does what the last row of the menu that a right click on the tool's button opens does. For
@@ -31740,7 +31740,7 @@ it while the drag sizes the halo: the halo's radius keeps the ratio to the point
 went down, through `growth` within 0 to 300 %. Letting the key go sizes the center with the drag again, and the flare
 keeps the new `growth`. While the rings' end point is placed, Up and Down Arrow add and remove rings (0 to 50; with
 Rings off they do nothing), and each press of backquote (the ~ key; a pointer event's `backquote` turning true) sends a
-new `ringSeed`, which moves the rings along the path and keeps their count and sizes. In VectorCraft, small seed
+new `ringSeed`, which moves the rings along the path and keeps their count and sizes. In MOGA Vector, small seed
 values, including 0, distribute the first ring along the path; the same seed and parameters reproduce the same
 positions. Each new flare starts from the
 options' counts and growth, without a `ringSeed`. The Artboard tool's are the active artboard's Artboard Options
@@ -31785,7 +31785,7 @@ Values is dimmed. A value of `axisMin`, `axisMax` or `ticks` (or of the right ax
 as it is, and `graph.setType` refuses it. With nothing changed it closes without a step of history. An overridden value
 axis whose maximum is not more than its minimum is the error "Maximum must be more than Minimum." and the dialog stays
 open. The types the dialog dims for picked series (those that cannot go in the graph), the options it dims for a type
-and the pages it lists are VectorCraft's own rules.
+and the pages it lists are MOGA Vector's own rules.
 
 ```json
 {"name":"run_command","arguments":{"command":"tool.setOption","params":{"tool":"flare","values":{"rays":24,"ringsOn":false}}}}
@@ -32087,7 +32087,7 @@ still move, since one at the outline's nearest point snaps onto an anchor within
 side only partly made of one curve keeps the polygon shares. An envelope opened from an `.ai` file
 keeps the corners the file saves, and they stay on the same anchors when the envelope is moved, rotated or
 reflected. An envelope from an older file, whose contents stayed upright, turns its contents from the first edit that
-turns it. In a blend key that the blend draws turned, they turn from where the canvas shows them. These are VectorCraft's own rules, and existing top-object envelopes redraw by them.
+turns it. In a blend key that the blend draws turned, they turn from where the canvas shows them. These are MOGA Vector's own rules, and existing top-object envelopes redraw by them.
 A warp bends the content's bounds as one Bézier patch. The style sets the patch's control points from the bend and
 the size of the bounds (Arc's top and bottom edges, for example, are cubic curves close to arcs around one center), then
 the horizontal distortion scales each column of control points about its middle, and the vertical distortion scales
@@ -32103,7 +32103,7 @@ warp's settings and not its version, so a graphic style's `version` 0 Warp saved
 `version` 1. A `version` 0 warp envelope, or image with a `version` 0 Warp that bends or distorts it, is saved to the
 editing data as its drawn art, without the warp, with a warning. An image that can't be decoded or has more than
 33,554,432 pixels is written as its outline filled mid gray instead, as without a Warp, with the warning for such images.
-These patches are VectorCraft's own rules; the styles and the ranges of Bend and the distortions are those of the Warp
+These patches are MOGA Vector's own rules; the styles and the ranges of Bend and the distortions are those of the Warp
 options (https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/distort-and-transform-effects-in-illustrator.html).
 Free Distort (`distort.freeDistort`), whose four corners move independently (same page), has a `version` param too. With
 `version` 1, each anchor and each handle moves by itself to its place between the four corners: no anchor is added, and
@@ -32119,7 +32119,7 @@ pattern fill, the style is left out with a warning. A style whose `version` 0 Fr
 Round Corners or another Free Distort to no parallelogram follows it, also after a Convert to Shape, but not for a
 Pucker & Bloat or Round Corners at 0. Hidden effects count, and a fill's or stroke's own effects follow the whole object's. A style with Roughen or Tweak is
 left out with a warning. A Free Distort on a fill or stroke whose paint is None is left out with that fill or stroke,
-without a warning; one on a hidden fill or stroke with a paint is kept. The two maps are VectorCraft's own rules.
+without a warning; one on a hidden fill or stroke with a paint is kept. The two maps are MOGA Vector's own rules.
 `object.envelope.info` reads the selected envelope's settings (`type`, the warp's or mesh's values, `fidelity` and
 the options, `editing`), or with no envelope selected the options new envelopes get. With an envelope selected,
 `object.envelope.resetWithWarp` and `object.envelope.resetWithMesh` (`rows`, `cols`, `maintainShape`: true keeps
@@ -32210,14 +32210,14 @@ of an instance in perspective builds its solid from its art on the plane of the 
 envelopes, Intertwine groups and placed documents in the symbol of an instance in perspective are drawn on its plane as
 well. Those without a 3D effect run their own geometry effects first. One with a 3D effect keeps all of its effects and
 builds its solid from its art on the plane, and its Pathfinder effects combine the faces of that solid. A symbol instance
-with a 3D effect there keeps its effects except for Pathfinder effects. This is VectorCraft's own rule.
+with a 3D effect there keeps its effects except for Pathfinder effects. This is MOGA Vector's own rule.
 An envelope maps type from the bounds of its glyph outlines, underlines and strikethroughs instead of its laid-out
 box (ascent to descent, or an area's frame) when the type is on its own, in groups and layers, or used as a clipping
 path. Inline graphics in the type count by their boxes. Rotated type and type in perspective map from the bounds of
 their outlines as they are drawn. `object.envelope.makeWithMesh`, `object.envelope.makeWithTopObject` and
 `object.envelope.resetWithMesh` with `maintainShape: false` use those bounds. Type that draws nothing keeps its
 laid-out box, and so does type inside any other object, such as a blend, a repeat or a symbol instance. This is
-VectorCraft's own rule, and envelopes of type in saved files redraw by it.
+MOGA Vector's own rule, and envelopes of type in saved files redraw by it.
 Everything inside bends with the envelope: images as a raster mesh warp (cut into pieces by Fidelity, each a clipped
 image under its own affine map; SVG shares the pixels between the pieces), symbol instances as their symbol's art
 (an instance in a clipping path stays an instance and adds nothing to the region, and one among the clipped art bends
@@ -32239,7 +32239,7 @@ printing and Flatten Transparency also draw envelopes, blends and repeats as the
 geometry effects. They write such an object as a group of the art it draws, also in the editing data of `.ai` files,
 where the reply's `warnings` reports it. Flatten Transparency does so only for objects it flattens and keeps the others
 as they are. The objects made this way in the art of one export, with the copies of distorted Repeaters, can number
-4,000,000 at most. Past that limit, which is VectorCraft's own, the geometry effects of the contents apply first, and
+4,000,000 at most. Past that limit, which is MOGA Vector's own, the geometry effects of the contents apply first, and
 the envelope, blend or repeat is then made from the result. An envelope, blend or repeat used as a clipping path
 whose contents have geometry effects is written as the region that the canvas clips to. Separations also print a blend between different spot colors, and a live object that holds
 one, that way, and the steps blend on the plate of each ink. Each pass that flattens transparency for a print job, a
@@ -32286,7 +32286,7 @@ over it, and its painted frame or path behind the letters, outside the clip. Exp
 painted frame as a group of the clip group and that art. Hidden clipping type, and type whose clip group is in another
 clipping path inside the envelope, supplies only a clipping region: it paints none of that, and Expand adds no
 separate art for its fills, strokes or frame.
-Before #6644, VectorCraft bent type's strokes too, so envelopes of stroked type made earlier
+Before #6644, MOGA Vector bent type's strokes too, so envelopes of stroked type made earlier
 now draw their strokes at their own weight. A transformed envelope keeps its warp in its own
 frame (`kind.frame` in `document.inspect`; rotating a warp envelope turns the warp with it), and move and scale keep
 it square to the page.
@@ -32355,7 +32355,7 @@ An edit that would take part of an object past the plane's horizon fails with an
 is. Images, placed documents, gradient meshes, envelopes, repeats and Intertwine groups move as a whole, so all four
 corners of their box have to stay in front of the horizon, both as the edit maps them and as they lie once the object
 has moved. For images and placed documents that is the box of their frame, turned or slanted with it. Such an edit can
-be refused although a path in the same place could make it. This is VectorCraft's own rule.
+be refused although a path in the same place could make it. This is MOGA Vector's own rule.
 An envelope has the box of its own shape there, also where it draws the art of a symbol instance past that shape. An
 object that a grid change left partly past the horizon can still be moved on its plane.
 
@@ -32479,7 +32479,7 @@ that snapping would flatten moves onto the gridlines whole.
 default to the existing blend's values when a blend takes in more keys. For a new blend, they default to what
 `object.blend.options` set with no blend selected (`object.blend.info` reads them with `target: "defaults"`), else
 Smooth Color, Align to Page and no rings. Smooth Color counts the steps between each pair of keys on its own, from the
-keys' colors and visible bounds rather than along the spine. The counts below are VectorCraft's own values. The
+keys' colors and visible bounds rather than along the spine. The counts below are MOGA Vector's own values. The
 colors compared are each key's solid fill and stroke, the fills and strokes of two text objects' runs at the same fraction of their characters, and
 those of the members a group pairs with another group's members or with a shape (see below). For a single point paired with a path or compound path that is not one, they are the
 point's own fills and strokes and the ones they replace, so a gradient the point only takes from the other key is not
@@ -32533,7 +32533,7 @@ or all run opposite ways, every choice gives the same result; otherwise a pair c
 amount of work, and the extra contours left after that follow the largest shared one. The ring's color and opacity
 go from the fill's to the stroke's, and a gradient follows the gradient rules below, including the pairs of gradient
 kinds that switch halfway. Smooth Color compares the fill's
-color and opacity with the stroke's when counting ring steps. This rule is VectorCraft's own; other pairs of keys, and members of
+color and opacity with the stroke's when counting ring steps. This rule is MOGA Vector's own; other pairs of keys, and members of
 groups that do not meet it, keep the rules above. A stroke's alignment switches halfway through the color transition,
 unless Blend Stroke Edges is on (`strokeEdges: true` in `object.blend.make` or `object.blend.options`, off by default).
 With it, the inner and outer edges of the stroke each go evenly from one key's to the other's on the steps between two
@@ -32548,7 +32548,7 @@ strokes' width profiles cannot give a step more than about 1,000 points. Other p
 effect on the blend itself or on a group that holds it, when it reads an object's stroke as Outline Stroke does, reads
 the top one of a step's strokes. Two strokes that meet at the path can show a faint line there where the path crosses
 pixels. A DXF export that writes every stroke as a line leaves the option out, so it adds no second line.
-This option is VectorCraft's own. When the keys' fills and strokes do not line up row by row, only
+This option is MOGA Vector's own. When the keys' fills and strokes do not line up row by row, only
 each key's top fill and top stroke follow
 these rules; the steps take their other rows from the back key until halfway through the color transition and from
 the front key after it, so a lower stroke switches there. With a `colorShift` other than 0, that point is not the middle of the
@@ -32566,7 +32566,7 @@ freeform, the pair switches halfway if either has a stop linked to a swatch or c
 a contour gradient or one along or across a stroke against a freeform one, and freeform gradients with different
 numbers of points when either key has its own points also switch halfway through the color transition. The copied
 gradient moves onto the step. Freeform gradients whose points were never edited keep laying them out on each
-step when their numbers differ or a stop is linked to a swatch, their colors interpolating. These gradient rules are VectorCraft's own. When one of two
+step when their numbers differ or a stop is linked to a swatch, their colors interpolating. These gradient rules are MOGA Vector's own. When one of two
 path keys is a single point, the point takes the other key's fills and strokes first (see below), whichever key is
 in front. Where both keys paint a stroke, the point keeps its own, and the two strokes blend as those of any other
 pair of keys do (a pattern still switches halfway through the color transition); a point with no painted stroke shows the other key's stroke on every step. A filled point adds no fill to
@@ -32653,7 +32653,7 @@ so they can reach past it. Moving a key moves its end of the spine.
 A geometry effect (Transform, for example) of a blend, or of a group or layer round it, moves the art but not the spine.
 While the blend or one of its keys is selected, a Direct Selection press (`pointer_gesture`) takes a spine point where
 the spine is. Otherwise it takes one of such a blend only where the effect draws the blend frontmost under the pointer,
-not in an empty place. This is VectorCraft's own rule.
+not in an empty place. This is MOGA Vector's own rule.
 When a command adds, removes or restacks keys of a blend with an edited or replaced spine, the other keys keep their
 points on the spine. A removed key leaves its point there. A key added above or below all the others goes on from the
 end of an open spine with a straight segment. When the spine runs on past the last key there, the added key gets a
@@ -32664,7 +32664,7 @@ points for its keys when they change, unless two or more are left and the keys a
 after. When a blend of two or more keys gets them, a closed path opens at its first point, so a key added above or below
 the others then goes on from its end. With Align to Path, a key takes its direction from the spine between it and its
 neighbors in the stack, relative to the key nearest the start of the spine, so a key at a corner can turn when its
-neighbors change. These are VectorCraft's own rules. Release
+neighbors change. These are MOGA Vector's own rules. Release
 (`object.blend.release`) leaves the spine of a blend that has one as a path that paints nothing (`spines` in the result):
 
 ```json
@@ -32718,7 +32718,7 @@ step, and `press_key` Escape or a switch to another tool during it puts the valu
 ```
 
 How blends interpolate: closed shapes start where they twist least unless `starts` picks the anchors.
-Two closed contours are matched by position, including contours with equal anchor counts, which is VectorCraft's own rule: each is split
+Two closed contours are matched by position, including contours with equal anchor counts, which is MOGA Vector's own rule: each is split
 where the other has an anchor in the same direction from its centroid, so a pie blended to a circle keeps its mouth where
 it is and a star blended to a circle does not turn. Corners up to a quarter turn apart that are each other's nearest pair
 up, and the places between two such pairs spread evenly from one to the next. A contour that turns back as it goes round
@@ -32788,7 +32788,7 @@ steps are plain paths, even when the keys are compound paths (the steps between 
 rectangles that pair as above stay live rectangles). When only one of them is a point, it takes the other key's fills and strokes, keeping its own
 painted ones where both keys paint, so a stroked, unfilled shape blended to a filled point gives stroked steps without the point's fill,
 and the other key keeps its start and direction unless a start is picked. Groups pair their members in stacking order. These pairing
-rules are VectorCraft's own. The members that only the larger group has pair with the smaller group's members in
+rules are MOGA Vector's own. The members that only the larger group has pair with the smaller group's members in
 turn, starting from its first; one whose turn falls on a group or a live object such as a blend,
 an envelope or a repeat, or that meets an empty group, grows out of the other group's center. Only paths, compound paths, text,
 images, symbol instances, placed documents and meshes can be shared, and only paths and compound paths can be shared with an
@@ -32814,7 +32814,7 @@ When generating those steps would create too many objects or nest the artwork to
 key's effects to the key and blends the results, so the steps can differ from the canvas. It then warns, with PDF and print
 warnings limited to jobs whose pages show the blend, a symbol that holds it or an object that does. A PDF with editing data
 for other apps also warns when that data, which holds all the art, lacks the steps. That data has a limit on the anchors of
-copied art too, and past it the blend stays live between its keys, or is written as its keys alone when its steps do not fit. The keys can also lack the copies their own effects make. These rules are VectorCraft's own.
+copied art too, and past it the blend stays live between its keys, or is written as its keys alone when its steps do not fit. The keys can also lack the copies their own effects make. These rules are MOGA Vector's own.
 Each pair of keys, and each
 pair of groups inside them, has its own limit. When repeating shared members would make the step between the two hold more than about 10,000 anchors, gradient stops and other parts, and more than
 4 times those of the two together, the larger group's extra members grow out of the center, and a group and a shape give scaled copies of the
@@ -32973,11 +32973,11 @@ glyph by glyph as the font maps its characters (no conjuncts, reordering, mark p
 fonts that keep a script on Latin character codes. Each composer measures the glyphs it sets, so lines in these scripts can
 break at different points under a Standard composer than under its shaping counterpart. The scripts a Standard composer leaves unshaped are Indic, Arabic and the
 other joining scripts (Syriac, N'Ko, Mongolian, Adlam…) and Hebrew; Latin, Greek, Cyrillic, CJK, Thai and the rest keep their
-kerning and ligatures under every composer. Letters left unshaped do not join, so Insert Kashidas adds no tatweel between them. An older VectorCraft cannot open a file that uses a composer it doesn't know (a Standard or Balanced one). `.ai`, EPS and PDF files carry no composer.
+kerning and ligatures under every composer. Letters left unshaped do not join, so Insert Kashidas adds no tatweel between them. An older MOGA Vector cannot open a file that uses a composer it doesn't know (a Standard or Balanced one). `.ai`, EPS and PDF files carry no composer.
 Every-line, the default, picks the breaks of the whole paragraph together in area type:
 justified text gets even word spacing, ragged text (left, centre or right aligned) an even rag, so it may move a word
 that fits to the next line to avoid a lone short word on the last line or a full line next to a short one.
-Balanced, VectorCraft's own, breaks area type over the whole paragraph as Every-line does, but sets the lines of ragged
+Balanced, MOGA Vector's own, breaks area type over the whole paragraph as Every-line does, but sets the lines of ragged
 text (left, centre or right aligned), the last line too, as close to the same length as they can be; justified text fills its lines anyway and breaks as with Every-line. It is meant for headings, captions
 and other short paragraphs, where a long line over a short one shows.
 Single-line fills each line as far as it goes. Point type and type on a path have no line width, so every composer
@@ -32986,10 +32986,10 @@ scale, or an inline graphic taller than the text) is composed with Every-line in
 columns and text wrap included. In a frame that is not a rectangle, or with text wrap, each line it tries is measured
 where the lines above it put it, across the line's own height, so a taller line that reaches where the frame is
 narrower, or beside a wrap object, gets the room there. When the frame has no room for all of such a paragraph, the
-lines it holds are still composed with the whole paragraph: VectorCraft measures the lines past the frame's end as
+lines it holds are still composed with the whole paragraph: MOGA Vector measures the lines past the frame's end as
 wide as the span of the last line the frame holds, less their indents. Those lines overflow, or go on in the next
 threaded frame, which composes them again at its own widths. Such a paragraph falls back to Single-line when the
-frame has no room for its first line, or when the search for its breaks passes VectorCraft's own limits (1,000,000
+frame has no room for its first line, or when the search for its breaks passes MOGA Vector's own limits (1,000,000
 lines tried and 2,000,000 baseline steps for one paragraph, 2,000,000 lines and 4,000,000 steps for all the
 paragraphs of a frame).
 Single-line measures each line's room the same way: a line that takes in a taller character is placed again across its
@@ -33027,7 +33027,7 @@ envelope or a gradient mesh cancels it: the point goes back and no undo step is 
 
 A warp envelope's points can be edited the same way, with the same commands. Its points are those of its surface
 sampled on 4×4 patches, with handles along it; where 4×4 patches draw more than 0.1% of the warp's diagonal away from
-the warp, on 8×8 or 16×16 patches (these sizes and the 0.1% are VectorCraft's own values). The canvas shows those
+the warp, on 8×8 or 16×16 patches (these sizes and the 0.1% are MOGA Vector's own values). The canvas shows those
 points on a selected warp. The first point or handle moved, or the first line added or deleted, makes the warp a mesh
 envelope on that grid and applies the edit, as one undo step: Undo, or Escape during the drag, gives back the warp
 with its style and bend. From then on the Control bar shows the mesh's rows and columns, Reset with Mesh with Maintain
@@ -33046,7 +33046,7 @@ A smooth anchor's other handle stays in line if present, unless `independent: tr
 On the canvas Direct Selection and the Mesh tool drag the anchors and the clicked anchor's handles (Alt frees a handle
 from the other one), the Mesh tool's Alt-click removes an anchor, and Delete (`edit.clear`) removes the picked anchors
 and leaves the envelope selected. The help page above describes dragging an envelope's anchor points with either tool
-and deleting them. These are VectorCraft's own rules: the envelope stays a top object envelope; the content's corners
+and deleting them. These are MOGA Vector's own rules: the envelope stays a top object envelope; the content's corners
 stay on their anchors when they lie on anchors, unless one of those anchors is removed or the edit makes another
 subpath of the outline the largest one; otherwise the corners are found from the outline again. A deletion must leave
 at least 3 anchors in the outline's largest subpath, and another subpath left with one anchor is removed too. Delete
@@ -33175,7 +33175,7 @@ tool one of them lends; any other tool, Group Selection included, drops them. A 
 Delete (`edit.clear`) with points picked removes the row and the column of mesh lines through each of them and leaves
 the mesh or envelope selected, in one undo step: a point on an edge has one line to remove, and a warp becomes a mesh
 envelope. The help page linked in Editing envelopes describes deleting anchor points of an envelope's mesh grid this
-way. These are VectorCraft's own rules: a gradient mesh does the same; with every point
+way. These are MOGA Vector's own rules: a gradient mesh does the same; with every point
 picked, as when a 1×1 mesh has its four corners picked, Delete deletes the object; and otherwise a picked corner has no
 line to remove, so with only corners picked Delete is an error that changes nothing. An object named in `meshPoints`
 of `edit.clear` stays selected. An empty list, `meshPoints: []`, ignores picked mesh points and applies the usual Clear
@@ -33201,7 +33201,7 @@ targets, the journal and a recorded action keep that list, so playing the step c
 picked. A played step leaves out the listed objects that are not gradient meshes among its targets or lack a listed
 point, and uses the picked points when that leaves none. Outside a played step, both are errors, as is a list with
 points for selected characters, a type path or an object in a symbol instance, or with a `stop` of `paint.sampleColor`.
-These are VectorCraft's own rules. When the first selected object is a
+These are MOGA Vector's own rules. When the first selected object is a
 gradient mesh with points picked, the Fill proxy, the Color panel, the Color Wheel and `paint.proxies` show its first
 picked point's color, and `fillMixed` compares the picked points' colors with each other and with the fills of the other
 selected objects. The Transparency panel shows the picked points' opacity (blank when it differs), and the Control
@@ -33216,7 +33216,7 @@ inside a patch of the selected mesh the click hits. A gradient, a pattern, a fil
 is not selected keeps the earlier behavior (the whole object takes the paint, and the Eyedropper copies the appearance),
 and so does an unselected object on top of the mesh at that place.
 See [Edit mesh objects](https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf#page=312);
-the 5-pixel reach is VectorCraft's own.
+the 5-pixel reach is MOGA Vector's own.
 
 `object.mesh.movePoints {id, points: [index…], dx, dy}` (or `{items: [{id, points}…], dx, dy}` over several meshes)
 moves points by (dx, dy), their handles with them; `object.mesh.setPointColor` takes `points` or `items` the same
@@ -33252,9 +33252,9 @@ entry, listed with its `name`, its `section` (the names of the blocks around it)
 (`key`, `modifiers`, `context`, `represent`) and its `line`. `codes` counts the entries that use each key and modifier
 code, and `unread` lists the tokens the reader skipped, with their lines. The reader stops at 4 MiB, 16 open blocks,
 20,000 entries and 8 MiB of names over the entries and their sections, cuts names at 1,024 bytes, and sets `truncated` when it reaches one of these limits. An XML shortcut
-file fails with "This shortcut file is in a form VectorCraft can't read."
+file fails with "This shortcut file is in a form MOGA Vector can't read."
 
-The import matches record what the names and codes in such files stand for in VectorCraft. They are kept with the
+The import matches record what the names and codes in such files stand for in MOGA Vector. They are kept with the
 preferences, and resetting the preferences keeps them. `importMatches.set {matches: [{kind, name, target, label?}]}`
 records them: kind `name` maps an entry name to a command id, `tool:<id>` or `panel:<id>`, and kinds `key` and
 `modifiers` map a code, written in decimal, to a key or to modifiers as Edit › Keyboard Shortcuts writes them (`K`,
@@ -33265,7 +33265,7 @@ the saved `key` or `mods` to each code.
 
 In the desktop app, Edit › Keyboard Shortcuts › Import… and File › Open show such a file in Import Shortcut Set
 (`ui.shortcutImportDialog {path? | dataBase64?, name?}` over the control channel). The dialog proposes targets from
-the entry names and decodes the codes that VectorCraft's default shortcuts agree on.
+the entry names and decodes the codes that MOGA Vector's default shortcuts agree on.
 
 ```json
 {"name":"run_command","arguments":{"command":"shortcutSet.read","params":{"path":"/Users/me/Studio.kys"}}}
@@ -33296,7 +33296,7 @@ number is an error.
 
 `ui.actionSet.load` (the Actions panel menu's Load Actions…) reads such a file too, from `path`, a picked file or
 `data`, and adds its set after the other sets with all its actions. The set's name is the file's `/name`, else the
-file's name, else `Actions`. A step with a label and no recorded values comes in as the VectorCraft command with that
+file's name, else `Actions`. A step with a label and no recorded values comes in as the MOGA Vector command with that
 label, in English or in the interface language, in any case and without a final `…`, when exactly one menu command has
 that label and that command is directly in a top menu, can be recorded in actions, is what its menu bar item runs with
 no values and opens no dialog (Group, Ungroup). A submenu's items, file and document commands, Paste, Undo, Redo and
@@ -33690,7 +33690,7 @@ Tools:
   Options (`tool.setOption`, or a double-click on the tool; kept with the preferences): `radius` (pt, 0.01 to
   1000000, 36); `addPoints` (Add Points to Existing Paths, true or false, false); `center` and `radii` (true or false, both true) show the center cross and the radii; `color` (`red`,
   `blue`, `magenta`, `green`, `black` or `gray`; `red`) is the color of the circle, the cross, the radii and the note;
-  `snapTolerance` (screen pixels, 0 to 25, 3; VectorCraft's own range and default) is how near the pointer picks a
+  `snapTolerance` (screen pixels, 0 to 25, 3; MOGA Vector's own range and default) is how near the pointer picks a
   segment while Smart Guides are on (their Snapping Tolerance counts instead when it is larger) or while they are off
   with `snapWithoutGuides` (true or false, true) on. Otherwise a segment is picked within the Selection Tolerance, which is also the least reach with snapping.
   `askRadius` (Ask For Circle Radius) and `autoUpdateDefault` (Auto-Update Default) are true or false, both false.
@@ -33920,7 +33920,7 @@ Commands:
   segments, when more than 200,000 segments of other paths lie in its box, when the number of paths `rect` or `points`
   reaches times the number of paths that take part is more than 50,000,000, when the paths it trims make more than about
   60,000,000 pairs of segments to compare in all, when the curves are too tangled to find where they cross, or when
-  checking `points` against the paths would take more than 60,000,000 comparisons. These rules are VectorCraft's own.
+  checking `points` against the paths would take more than 60,000,000 comparisons. These rules are MOGA Vector's own.
   → `{ids, removed}`: the paths left of those trimmed, and the stretches removed.
 - `addon.pathtools.shape.create {center, kind?, width?, height?, rotation?, count?, a?, b?, radius?, sliceStart?,
   sliceEnd?, sliceOpen?}` draws a parametric shape with the current paint, selected. `kind`: `rectangle`, `ellipse`, `polygon`
@@ -34201,7 +34201,7 @@ spirals that keep their settings (`addon.shapes.rectangle`, `ellipse`, `polygon`
 value takes the default in the table. In `configure`, an omitted value keeps each shape's setting, and a change to a
 shape's anchor layout drops its key anchor, selected anchors and segments. An explicit null is rejected. A value
 outside its range is an error that names the parameter and the range, and the command then draws or changes nothing.
-The ranges are VectorCraft's own:
+The ranges are MOGA Vector's own:
 
 | Parameter | Commands | Range (default) |
 |---|---|---|
@@ -34229,7 +34229,7 @@ leaves as it is; reversing the path is such an edit, and a snap to the pixel gri
 straight line keeps its settings only through a move: when it is turned, scaled, skewed or mirrored it becomes a plain
 path, since the line does not show the shape's size across it. When a rectangle cut to a pie, chord or arc has rounded
 corners that a skew stretched, or that an older version drew elliptical, they are cut round when a setting changes or
-when `radius` or `radii` gives the lengths they have. These rules are VectorCraft's own.
+when `radius` or `radii` gives the lengths they have. These rules are MOGA Vector's own.
 `isStar: false` without `spokeRatio` makes a star a polygon that keeps the star's ratio, and `isStar: true` without
 `spokeRatio` gives it that ratio back (0.5 for a polygon that was never a star, or whose stored ratio is outside 0 to 1).
 On a polygon or star, `spokeRatio` is applied after `isStar` and always gives a star with that ratio, also with
@@ -34247,7 +34247,7 @@ Cutting Tools › Stencil Bridges…, Weed Box and Lines…, Banner Hems and Gro
 `addon.cutting.bridges` cuts bridges out of the selected art so that a stencil cut from it holds together. An island is
 an area the art encloses, such as the inside of an O, A or 8 or a hole in a shape; cut out of a sheet, it would fall
 away. A bridge is a strip of the sheet left uncut across the art, which keeps the island attached
-([stencil islands and bridges](https://en.wikipedia.org/wiki/Stencil)). The rules below are VectorCraft's own.
+([stencil islands and bridges](https://en.wikipedia.org/wiki/Stencil)). The rules below are MOGA Vector's own.
 
 - The art is measured by the area its outlines enclose, whatever their paint: paths and compound paths with their fill
   rule (open paths closed as a fill closes them), groups by their members, or by the shapes that the live Pathfinder
@@ -34302,7 +34302,7 @@ Crossing) and Keep Original.
 `addon.cutting.weed {margin?, box?, direction?, count?, spacing?, gap?, weight?, swatch?, trimInnerStrokeLobes?}` adds a weed box around the
 selected art and weeding lines across the box, so the waste vinyl around the art lifts off in pieces
 ([what a weeding border is](https://help.arlon.com/what-is-a-weeding-border)). The ranges, defaults and rules below are
-VectorCraft's own. The weed box is a rectangle `margin` points (0 to 100000, default 9) outside the art's bounds;
+MOGA Vector's own. The weed box is a rectangle `margin` points (0 to 100000, default 9) outside the art's bounds;
 `box: false` leaves it out. The weeding lines run `"horizontal"`, `"vertical"` or `"both"` ways (default `"both"`) from
 one side of the box to the other and divide it evenly: `count` lines each way (a whole number from 0 to 1000, default 1),
 or with `spacing` points instead (more than 0 and at most 100000), as few lines as keep them at most that far apart. A
@@ -34342,7 +34342,7 @@ dialog with Preview; a Spacing above 0 is used instead of the Count.
 `addon.cutting.banner {hem?, grommets?, spacing?, grommetInset?, diameter?, top?, right?, bottom?, left?, weight?,
 swatch?, allArtboards?}` marks where a printed banner is hemmed, its edge folded back and sewn
 ([hem](https://en.wikipedia.org/wiki/Hem)), and where grommets, rings set into the material to hang it, are punched
-([grommet](https://en.wikipedia.org/wiki/Grommet)). The ranges, defaults and rules below are VectorCraft's own. The banner
+([grommet](https://en.wikipedia.org/wiki/Grommet)). The ranges, defaults and rules below are MOGA Vector's own. The banner
 is the bounds of the selected art, or each artboard when `allArtboards` is true (the default when nothing is selected).
 `top`, `right`, `bottom` and `left` (each true by default) choose the sides that get marks. On each chosen side a hem
 line runs the whole length of the edge, `hem` points inside it (0 to 100000, default 72; 0 leaves the hem lines out).
@@ -34373,7 +34373,7 @@ Banner Hems and Grommets… opens the command dialog with Preview.
 `addon.cutting.nest {roll?, width?, height?, margin?, spacing?, rotate?, usePreviewBounds?, artboard?, patterns?}` moves
 the selected objects close together onto a sheet or a roll of material
 ([packing problems](https://en.wikipedia.org/wiki/Packing_problems)). The ranges, defaults and rules below are
-VectorCraft's own. The sheet starts at the top-left corner of artboard `artboard` (0-based; by default the artboard
+MOGA Vector's own. The sheet starts at the top-left corner of artboard `artboard` (0-based; by default the artboard
 under the center of the selection, else the first). It is `width` × `height` points (0 to 1000000 each; 0, the default,
 takes the artboard's width or height). With `roll` true it is a roll `width` wide with no end, and `height` is not used.
 `margin` (0 to 100000, default 18) is kept clear inside each edge of the sheet; on a roll, inside the sides and the
@@ -34494,7 +34494,7 @@ editor can identify the original objects. Every draft must carry the current dra
 older revision, also include the original source as `baseSource`. It must exactly match the current projection, and a `baseSource` that is
 neither text nor `null` (none) is refused at any revision. A repeated class counts once. New IDs can be up to
 256 bytes and start with an ASCII letter or underscore. The remaining characters can be ASCII letters, digits,
-underscores, hyphens, or periods. VectorCraft reserves the `vectorcraft-id-` prefix for SVG import. An ID edit
+underscores, hyphens, or periods. MOGA Vector reserves the `vectorcraft-id-` prefix for SVG import. An ID edit
 fails if it would break a same-document fragment link. A Layer Names export preserves explicit IDs that look
 like Unique export IDs when reopened. Existing IDs outside these limits can still appear in the editor.
 A draft can assign up to 128 classes per object, each up to 256 bytes. SVG import keeps up to 128 distinct
@@ -35022,7 +35022,7 @@ Objects that are locked or hidden, in a locked or hidden group or layer, or on a
 counted as skipped, also when `ids` names them. The top stroke is painted with the role's swatch at 100% and shown if
 it was hidden, a path without a stroke gets a 1 pt stroke, and the stroke overprints unless `overprint` is false. When
 the document lacks the role's swatch, the command makes it as a global spot swatch in the document's color mode: Cut 100%
-magenta, Crease 100% cyan, Partial Cut 100% yellow and Perforation 50% magenta and 50% cyan (VectorCraft's own defaults).
+magenta, Crease 100% cyan, Partial Cut 100% yellow and Perforation 50% magenta and 50% cyan (MOGA Vector's own defaults).
 When a color group, or a swatch that can't carry a role such as a process color that is not global, has the swatch's
 name, the swatch is named "Cut 2" (and so on) and the role table names it. `none` takes the role away: the stroke keeps
 the color it shows, no longer linked to the swatch, and stops overprinting. On a mark of a graph series, the graph stores
@@ -35199,7 +35199,7 @@ command reads a hex color without an alpha part (`#rrggbb` or `#rgb`). It refuse
 colors. Use `""` for white. `base` is a point in a panel of the document's blanks, or null for the largest panel.
 With perspective, the zoom of 1 keeps the eye at least twice the folded blank's radius from its middle. A value of the
 wrong kind or out of range is an error and sets nothing.
-VectorCraft's own defaults are a Three-Quarter view (`rotateX` 25, `rotateY` 35), no perspective, a white inside and the
+MOGA Vector's own defaults are a Three-Quarter view (`rotateX` 25, `rotateY` 35), no perspective, a white inside and the
 fold lines hidden. Saved settings out of range are brought into range when the window is drawn. Result: the window's
 settings, and `frame`: the last frame's `{width, height}` in pixels and how long the fold and the drawing took (`foldMs`,
 `drawMs`), or null before the first frame. The view is folded and drawn again only when the document, the settings or
@@ -35213,7 +35213,7 @@ the window's size change.
 
 Image Tools is a built-in add-on for placed images: its commands are `addon.image.removeBackground`,
 `addon.image.colorMask`, `addon.image.removeColorMask` and `addon.image.applyColorMask`, and in the desktop app it
-lives in Object › Plug-ins › Image Tools. It is a VectorCraft addition.
+lives in Object › Plug-ins › Image Tools. It is a MOGA Vector addition.
 
 ### Remove Background
 
@@ -35235,7 +35235,7 @@ lowering the alpha of their own pixels. The work runs in the app, and no service
   tolerance of `t / 255 × 100` clears the colors within `t` 8-bit steps on every channel. With
   `background: "colors"`, a pixel of a 16-bit image that rounds to one of `colors` at 8 bits counts as that color at any
   tolerance; `contiguous` still decides whether it is cleared. `softness` (0 to 100, default 10) is the band
-  past the tolerance over which pixels fade from cleared to kept. These ranges and defaults are VectorCraft's own.
+  past the tolerance over which pixels fade from cleared to kept. These ranges and defaults are MOGA Vector's own.
 - A value outside 0 to 100, a `background` other than `edges`, `corners` or `colors`, a `match` other than `distance`
   or `channels`, a `contiguous` that is not true or false, or a `colors` that lists no color, more than 16, or one that
   is not a color or has an alpha part is refused, and the document stays as it was.
@@ -35372,7 +35372,7 @@ default values, and the seed starts new whenever the document has changed.
 
 `addon.type.releasePath` splits each type on a path (`text.createInPath` with `mode: "onPath"`) into point type that
 holds the same text and the plain path it was set on (#5532). The reference app has no command for this, so it is a
-VectorCraft addition and changes no parity score.
+MOGA Vector addition and changes no parity score.
 
 - **The path** keeps its exact shape (open or closed, every anchor and handle, the object's transform) and goes in the
   type's layer at its place in the stacking order. Type paths carry no paint of their own (making type on a path drops

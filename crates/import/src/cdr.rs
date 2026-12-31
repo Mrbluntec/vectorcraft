@@ -3,7 +3,7 @@
 //! fills, two-color pattern, vector pattern, bitmap and texture fills and outlines, bitmaps,
 //! artistic text as point type or type on a path and paragraph text as area type, blends, hidden and
 //! locked object states, fill rules, uniform and graded transparency, and flat drop shadows with
-//! their hidden state. VectorCraft maps what `craft-cdr` reads to editable art. Pages become
+//! their hidden state. MOGA Vector maps what `craft-cdr` reads to editable art. Pages become
 //! artboards side by side; layers of the same name on different pages become one layer where the
 //! pages stack them in the same order. What the reader leaves out is listed in the warnings, one
 //! line for each kind ([`note`]). `.cmx` exchange
@@ -38,7 +38,7 @@ use portion::{CHUNK_BYTES, MemoryCheck, Portion};
 pub use text::line_height;
 
 const UNSUPPORTED_OBJECTS: &str = concat!(
-    "CDR drop shadows, extrusions, blends of versions before 9, text of versions before 7 and other objects VectorCraft ",
+    "CDR drop shadows, extrusions, blends of versions before 9, text of versions before 7 and other objects MOGA Vector ",
     "doesn't read yet were left out, or blend settings (how the steps spread along a path) or text formatting it doesn't read ",
     "yet (some places of text on a path, shifted or turned characters, character and word spacing, indents, decorations and ",
     "multibyte characters) was not kept"
@@ -57,12 +57,12 @@ const BLEND_STEPS_LOST: &str = "steps of some CDR blends were left out: they are
 const UNSUPPORTED_FILLS: &str = concat!(
     "CDR conical or square fountain fills, hue sweeps, radial fountain fills whose axes are not square, fountain fills before ",
     "version 13 or on text or bitmaps and PostScript fills were left out, and so were two-color pattern, vector pattern, ",
-    "bitmap and texture fills on text and bitmaps, in versions before 6, without a picture VectorCraft reads or past the ",
+    "bitmap and texture fills on text and bitmaps, in versions before 6, without a picture MOGA Vector reads or past the ",
     "import limits, and fills inside a vector pattern that are not uniform; tiles that the drawing shifts, mirrors or changes ",
     "with their object were opened as plain tiles"
 );
 const FOUNTAIN_APPROXIMATED: &str = "Some CDR fountain fill placements or midpoints were approximated";
-const UNKNOWN_COLORS: &str = "colors in CDR color models VectorCraft doesn't read were opened as black";
+const UNKNOWN_COLORS: &str = "colors in CDR color models MOGA Vector doesn't read were opened as black";
 const SPOT_LOOKS: &str = "CDR library colors that the drawing stores only by number were opened as black spot colors";
 const ARROWHEADS: &str = "CDR outline arrowheads were left out";
 const ENVELOPES: &str = "CDR envelopes were not applied, and the shapes under them keep their outlines";
@@ -72,7 +72,7 @@ const TOO_DEEP: &str = "parts of the drawing nested too deeply, or past the impo
 const LITTLE_MEMORY: &str = "there isn't enough free memory for the whole drawing, so more of it may be left out than with more memory";
 /// Shown for `.cdr` and `.cmx` files alike.
 const TOO_LARGE_TO_SAVE: &str =
-    "the drawing has more objects or path points than VectorCraft reads back from its own files: save a copy in another format";
+    "the drawing has more objects or path points than MOGA Vector reads back from its own files: save a copy in another format";
 const DAMAGED: &str = "damaged parts of the drawing were left out";
 /// Shown only when a PowerClip frame lost all it clips: the reader counts the frames whose contents
 /// it left out, and the mapping notes the frames whose contents it could not place or store.
@@ -93,9 +93,9 @@ const SPOTS_CUT: &str = "spot colors past the import limits were opened as proce
 pub(crate) const THIN_HEADS: &str = "arrowheads on lines thinner than 0.25 pt were drawn as large as on a line of 0.25 pt";
 
 const CMX_UNSUPPORTED_OBJECTS: &str =
-    "CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out";
+    "CMX text, images, rectangles, ellipses, clipping paths and other objects MOGA Vector doesn't read yet were left out";
 const CMX_UNSUPPORTED_FILLS: &str = "CMX fills other than uniform colors were left out";
-const CMX_UNKNOWN_COLORS: &str = "colors in CMX color models VectorCraft doesn't read were opened as black";
+const CMX_UNKNOWN_COLORS: &str = "colors in CMX color models MOGA Vector doesn't read were opened as black";
 const CMX_SPOT_LOOKS: &str = "CMX library colors that the file stores only by number were opened as black spot colors";
 const CMX_ARROWHEADS: &str = "CMX outline arrowheads were left out";
 /// Shown while CMX export writes arrowheads as filled outlines, so that a save over the file asks.
@@ -135,7 +135,7 @@ fn cmx_note(w: Warning) -> &'static str {
 }
 
 /// The page size used when neither the page nor the document settings give one: US Letter,
-/// VectorCraft's own choice.
+/// MOGA Vector's own choice.
 const FALLBACK_PAGE: (f64, f64) = (612.0, 792.0);
 /// The layer that holds guidelines at angles other than horizontal and vertical, as guide paths.
 const GUIDES_LAYER: &str = "Guides";
@@ -157,9 +157,9 @@ const MAX_MASTER_COPIES: usize = 1 << 23;
 /// The most guides and guide paths made for each chunk of the drawing, the master page's copied onto
 /// every page included.
 const MAX_GUIDES: usize = 100_000;
-/// The most layers made from the master page's and the pages' layers: VectorCraft's own limit.
+/// The most layers made from the master page's and the pages' layers: MOGA Vector's own limit.
 const MAX_LAYERS: usize = 10_000;
-/// The most spot colors kept as swatches: VectorCraft's own limit. The others become process colors.
+/// The most spot colors kept as swatches: MOGA Vector's own limit. The others become process colors.
 const MAX_SPOTS: usize = 10_000;
 /// The bytes of one point of a curve in a `.cmx` file: two coordinates of 4 bytes and its type.
 const CMX_POINT_BYTES: usize = 9;
@@ -308,7 +308,7 @@ pub(crate) fn import_in_chunks(file: Source<'_>, chunk_bytes: u64) -> Result<(Do
     let read = read_drawing(file, portion, craft_cdr::read_with_effects, craft_cdr::read_with_effects_from, |e| match e {
         craft_cdr::Error::Version(v) => {
             let version = v / 100;
-            err(format!("CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27"))
+            err(format!("CDR {version} drawings can't be opened: MOGA Vector reads versions 1 to 27"))
         }
         why => err(format!("this CDR drawing can't be read ({why})")),
     })?;

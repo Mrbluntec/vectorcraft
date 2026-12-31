@@ -50,7 +50,7 @@ use loops::{Graph, MAX_STEPS, Way, most_links};
 const MAX_FILE_DEPTH: usize = 4;
 
 /// The files past the limits by themselves after which no other file is read, for each chunk of the imported SVG:
-/// VectorCraft's own limit.
+/// MOGA Vector's own limit.
 const MAX_TOO_LARGE: usize = 8;
 
 /// The attributes whose value may link to a resource by `url(#id)`.
@@ -221,7 +221,7 @@ fn joined(svg: &str, opts: &ImportOptions) -> Option<(String, Before)> {
     imported(svg, opts, super::MAX_NODES, |before, joined| Some((joined.to_string(), before)))
 }
 
-/// The most times art is measured to find what fits, for each chunk of the imported SVG: VectorCraft's own limit.
+/// The most times art is measured to find what fits, for each chunk of the imported SVG: MOGA Vector's own limit.
 const MAX_FITTINGS: usize = 16;
 
 /// The most candidates checked when the search uses full imports, after one of the SVG without the art, for each

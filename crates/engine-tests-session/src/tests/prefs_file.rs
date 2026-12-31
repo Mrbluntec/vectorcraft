@@ -137,7 +137,7 @@ fn a_bad_preferences_file_is_refused_and_nothing_changes() {
     let too_large = " ".repeat((1 << 20) + 1);
     let next = PREFS_VERSION + 1;
     let newer = json!({"format": PREFS_FORMAT, "version": next, "prefs": {"uiAccent": "blue"}}).to_string();
-    let refusal = format!("newer version of VectorCraft (version {next})");
+    let refusal = format!("newer version of MOGA Vector (version {next})");
     let cases: Vec<(Value, &str)> = vec![
         (json!({"data": ""}), "not a preferences file"),
         (json!({"data": "{\"format\": "}), "not a preferences file"),

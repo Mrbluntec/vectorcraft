@@ -216,8 +216,8 @@ fn counted_import_warnings_translate_the_forms_the_importers_report() {
         assert!(shown.starts_with(french_count) && shown.ends_with(french_verb), "{shown}");
     }
     for (warning, expected) in [
-        ("1 record of kinds VectorCraft doesn't read was skipped", "se omitió 1 registro"),
-        ("2 records of kinds VectorCraft doesn't read were skipped", "se omitieron 2 registros"),
+        ("1 record of kinds MOGA Vector doesn't read was skipped", "se omitió 1 registro"),
+        ("2 records of kinds MOGA Vector doesn't read were skipped", "se omitieron 2 registros"),
     ] {
         let shown = message(lang("es"), warning);
         assert!(shown.starts_with(expected), "{shown}");
@@ -528,19 +528,19 @@ fn messages_translate_in_every_complete_language() {
 /// kind, stay in English.
 #[test]
 fn unread_art_messages_translate_the_kinds() {
-    let rows = "@msg\tit has {_1}, which VectorCraft doesn't read from it yet\tEnthält {_1}.\n\
+    let rows = "@msg\tit has {_1}, which MOGA Vector doesn't read from it yet\tEnthält {_1}.\n\
                 @msg\tthe file's layers weren't read ({why}): they hold the art of its page\tEbenen fehlen ({why})\n\
                 @msg\thidden layers have art this can't read ({kinds}), left out of them\tVerborgen: {kinds}\n\
-                @msg\tart VectorCraft can't read from the file yet is left out ({kinds})\tAusgelassen: {kinds}\n\
-                @msgplural\tart VectorCraft can't read from the file yet is left out ({kinds}, {n} more)|\
-                art VectorCraft can't read from the file yet is left out ({kinds}, {n} more)\t\
+                @msg\tart MOGA Vector can't read from the file yet is left out ({kinds})\tAusgelassen: {kinds}\n\
+                @msgplural\tart MOGA Vector can't read from the file yet is left out ({kinds}, {n} more)|\
+                art MOGA Vector can't read from the file yet is left out ({kinds}, {n} more)\t\
                 Ausgelassen: {kinds} + {n}|Ausgelassen: {kinds} + {n}\n\
                 unread-kind\topacity masks\tDeckkraftmasken\n\
                 unread-kind\topacity masks without readable art\tMasken ohne Grafik\n\
                 unread-kind\tplaced files\tPlatzierte Dateien\n\
                 unread-kind\twhole blends and masked objects with symbols that are left out\tAngleichungen und Masken\n\
-                unread-kind\toperators VectorCraft doesn't know ({ops})\tunbekannte Operatoren ({ops})\n\
-                unread-kind\tart in a part of the file that VectorCraft doesn't know (`{type}`)\tunbekannter Teil (`{type}`)\n\
+                unread-kind\toperators MOGA Vector doesn't know ({ops})\tunbekannte Operatoren ({ops})\n\
+                unread-kind\tart in a part of the file that MOGA Vector doesn't know (`{type}`)\tunbekannter Teil (`{type}`)\n\
                 variable-list-two\t{0}, {1}\t{0} und {1}\n\
                 variable-list-middle\t{0}, {1}\t{0}; {1}\n\
                 variable-list-end\t{0}, {1}\t{0} sowie {1}";
@@ -548,41 +548,41 @@ fn unread_art_messages_translate_the_kinds() {
     assert!(problems.is_empty(), "{problems:?}");
     let de = catalog.from_code("de").unwrap();
     for (english, shown) in [
-        ("it has placed files, which VectorCraft doesn't read from it yet", "Enthält Platzierte Dateien."),
-        ("it has symbols, which VectorCraft doesn't read from it yet", "Enthält symbols."),
+        ("it has placed files, which MOGA Vector doesn't read from it yet", "Enthält Platzierte Dateien."),
+        ("it has symbols, which MOGA Vector doesn't read from it yet", "Enthält symbols."),
         (
-            "it has opacity masks without readable art and placed files, which VectorCraft doesn't read from it yet",
+            "it has opacity masks without readable art and placed files, which MOGA Vector doesn't read from it yet",
             "Enthält Masken ohne Grafik und Platzierte Dateien.",
         ),
         (
-            "it has opacity masks, operators VectorCraft doesn't know (`Xx`, `y)`) and placed files, which VectorCraft doesn't read from it yet",
+            "it has opacity masks, operators MOGA Vector doesn't know (`Xx`, `y)`) and placed files, which MOGA Vector doesn't read from it yet",
             "Enthält Deckkraftmasken; unbekannte Operatoren (`Xx`, `y)`) sowie Platzierte Dateien.",
         ),
         (
-            "it has operators VectorCraft doesn't know (`x`)y`) and placed files, which VectorCraft doesn't read from it yet",
+            "it has operators MOGA Vector doesn't know (`x`)y`) and placed files, which MOGA Vector doesn't read from it yet",
             "Enthält unbekannte Operatoren (`x`)y`) und Platzierte Dateien.",
         ),
         (
-            "it has placed files and whole blends and masked objects with symbols that are left out, which VectorCraft doesn't read from it yet",
+            "it has placed files and whole blends and masked objects with symbols that are left out, which MOGA Vector doesn't read from it yet",
             "Enthält Platzierte Dateien und Angleichungen und Masken.",
         ),
         (
-            "it has art in a part of the file that VectorCraft doesn't know (`ArtFrob`) and placed files, which VectorCraft doesn't read from it yet",
+            "it has art in a part of the file that MOGA Vector doesn't know (`ArtFrob`) and placed files, which MOGA Vector doesn't read from it yet",
             "Enthält unbekannter Teil (`ArtFrob`) und Platzierte Dateien.",
         ),
-        ("it has placed files and new things, which VectorCraft doesn't read from it yet", "Enthält placed files and new things."),
+        ("it has placed files and new things, which MOGA Vector doesn't read from it yet", "Enthält placed files and new things."),
         ("hidden layers have art this can't read (`Xx`, placed files), left out of them", "Verborgen: `Xx` und Platzierte Dateien"),
         ("hidden layers have art this can't read (`x`y`, placed files), left out of them", "Verborgen: `x`y` und Platzierte Dateien"),
         (
-            "art VectorCraft can't read from the file yet is left out (opacity masks, placed files)",
+            "art MOGA Vector can't read from the file yet is left out (opacity masks, placed files)",
             "Ausgelassen: Deckkraftmasken und Platzierte Dateien",
         ),
         (
-            "art VectorCraft can't read from the file yet is left out (`Xx`, opacity masks, placed files, 2 more)",
+            "art MOGA Vector can't read from the file yet is left out (`Xx`, opacity masks, placed files, 2 more)",
             "Ausgelassen: `Xx`; Deckkraftmasken; Platzierte Dateien + 2",
         ),
         (
-            "the file's layers weren't read (it has placed files, which VectorCraft doesn't read from it yet): they hold the art of its page",
+            "the file's layers weren't read (it has placed files, which MOGA Vector doesn't read from it yet): they hold the art of its page",
             "Ebenen fehlen (Enthält Platzierte Dateien.)",
         ),
     ] {
@@ -595,7 +595,7 @@ fn unread_art_messages_translate_the_kinds() {
     for list in ["opacity masks, symbols and placed files", "opacity masks, placed files", "placed files"] {
         assert_eq!(unread_kinds(&catalog, Lang::EN, list, false).as_deref(), Some(list));
     }
-    for list in ["", "opacity masksand symbols", "placed files, ", "`Xx", "operators VectorCraft doesn't know (Xx)"] {
+    for list in ["", "opacity masksand symbols", "placed files, ", "`Xx", "operators MOGA Vector doesn't know (Xx)"] {
         assert_eq!(unread_kinds(&catalog, de, list, false), None, "{list:?}");
     }
 }
@@ -1131,7 +1131,7 @@ fn language_command_sets_the_preference() {
     // bar has no Language menu).
     crate::menus::model::refresh(&mut app, &crate::testing::ui_context());
     let layout = craft::menu::mac_layout(&app.menus.bar, &crate::menus::native::options());
-    let app_menu = layout.bar.menus.into_iter().find(|m| m.title == "VectorCraft").expect("App menu");
+    let app_menu = layout.bar.menus.into_iter().find(|m| m.title == "MOGA Vector").expect("App menu");
     fn items(nodes: &[crate::menus::Node], out: &mut Vec<String>) {
         for n in nodes {
             match n {
@@ -1922,7 +1922,7 @@ const KEEPS_MENU_NAMES: [&str; 20] =
 /// names and the perspective grid presets (names, shown untranslated wherever else they appear).
 /// Each language's own name in the Language menu is left alone too.
 const MENU_KEEP_AS_IS: &[&str] = &[
-    "VectorCraft",
+    "MOGA Vector",
     "OpenType",
     "Essentials",
     "Essentials Classic",
@@ -4266,7 +4266,7 @@ const RENDER_SITE_ROWS: &[(&str, &str)] = &[
     ("file-filter", "Export presets"),
     ("file-filter", "SVG Compressed"),
     ("file-filter", "PDF-compatible .ai"),
-    ("file-filter", "VectorCraft Template"),
+    ("file-filter", "MOGA Vector Template"),
     ("file-filter", "Templates"),
     ("file-filter", "Font Collection"),
     ("file-filter", "PNG Image"),

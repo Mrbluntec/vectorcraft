@@ -57,14 +57,14 @@ fn fire(app: &mut VectorcraftApp, ctx: &egui::Context, row: &str, phase: FirePha
     crate::shortcuts::run_fired(app, ctx, &fired);
 }
 
-/// The keys of the two old boxes choose System and VectorCraft, on the systems that show Title Bar.
+/// The keys of the two old boxes choose System and MOGA Vector, on the systems that show Title Bar.
 #[cfg(not(any(target_arch = "wasm32", target_os = "macos", target_os = "windows")))]
 #[test]
 fn existing_title_bar_shortcuts_switch_the_combined_choice() {
     let binding = |key| CommandRef::with_params(TOGGLE, json!({ "key": key })).key();
     let integrated = binding("appTitleBar");
     let system = binding("systemTitleBar");
-    for (key, label) in [(&integrated, "Title Bar (VectorCraft)"), (&system, "Title Bar (System)")] {
+    for (key, label) in [(&integrated, "Title Bar (MOGA Vector)"), (&system, "Title Bar (System)")] {
         let row = rows().iter().find(|row| row.command.key() == key.as_str()).unwrap();
         assert_eq!(row.label, label);
         assert_eq!(row.group, "Preferences › User Interface › Window");
@@ -73,7 +73,7 @@ fn existing_title_bar_shortcuts_switch_the_combined_choice() {
     app.run("prefs.set", json!({"values": {"systemTitleBar": true, "appTitleBar": true}})).unwrap();
     let saved = |app: &VectorcraftApp| (app.session.prefs.system_title_bar, app.session.prefs.app_title_bar);
     press_f(&mut app, &ctx);
-    assert_eq!(saved(&app), (false, true), "the app binding selects VectorCraft even from System");
+    assert_eq!(saved(&app), (false, true), "the app binding selects MOGA Vector even from System");
     release_f(&mut app, &ctx);
     press_f(&mut app, &ctx);
     assert_eq!(saved(&app), (false, false), "pressing the selected choice returns to Automatic");

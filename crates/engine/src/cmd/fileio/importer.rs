@@ -271,7 +271,7 @@ fn read_path_for(path: &str, _: &Value, _: Mode, _: &str) -> Result<Vec<u8>> {
 ///
 /// A file of more than [`MAX_HELD_DRAWING`] bytes is left there when File › Open leaves it there
 /// ([`page_opens_in_parts`]), whatever its format, or when the importer that places it sets
-/// `readsParts` ([`for_place_in_parts`]). A VectorCraft document placed as an editable copy (`link` false)
+/// `readsParts` ([`for_place_in_parts`]). A MOGA Vector document placed as an editable copy (`link` false)
 /// is left there at any size.
 ///
 /// `None` for any other file, which [`place_bytes`] reads. That includes a linked document
@@ -318,7 +318,7 @@ fn page_opens_in_parts(name: &str, file: &OpenFile) -> Result<bool> {
     Ok(!other && super::load::past_head(name, file)?.is_some())
 }
 
-/// Whether the file `name`, which starts with `head`, is a VectorCraft document whose reader takes parts of
+/// Whether the file `name`, which starts with `head`, is a MOGA Vector document whose reader takes parts of
 /// it. The name alone doesn't tell one from a zipped `.cdr` drawing, whose directory is at its end.
 fn copies_in_parts(name: &str, head: &[u8]) -> bool {
     use crate::cmd::place::{document::is_native, opens_as_text};

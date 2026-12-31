@@ -113,9 +113,9 @@ pub(crate) fn import_pict(source: Source<'_>) -> Result<crate::Picture, ReadErro
     let mut p = picture::convert(pic.picture, pic.blends, chunks(source))?;
     if near > 0 {
         p.warnings.push(if near == 1 {
-            format!("{near} drawing in a transfer mode that VectorCraft can only approximate may look different")
+            format!("{near} drawing in a transfer mode that MOGA Vector can only approximate may look different")
         } else {
-            format!("{near} drawings in a transfer mode that VectorCraft can only approximate may look different")
+            format!("{near} drawings in a transfer mode that MOGA Vector can only approximate may look different")
         });
     }
     Ok(p)

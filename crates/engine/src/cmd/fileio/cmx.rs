@@ -39,8 +39,8 @@ const LEFT_OUT: &str = "art the file can't hold was left out";
 const DASH_OFFSETS: &str = "dash offsets are left out: dashes start at the start of each path";
 const ALIGNED_DASHES: &str = "dashes aligned to corners and path ends are written as plain dashes";
 const MITER_LIMITS: &str = "miter limits are left out: mitered corners open again with a miter limit of 10";
-const OPENS_IN_PART: &str = "the file has more pages, layers, objects or points than VectorCraft can open here, or art too far from its first page, so parts of it are left out when it is opened again";
-const PAGES_RESIZED: &str = "the file has a page with a side shorter than 1 pt or longer than 163,830 pt, which VectorCraft opens again with that side 1 pt or 163,830 pt long";
+const OPENS_IN_PART: &str = "the file has more pages, layers, objects or points than MOGA Vector can open here, or art too far from its first page, so parts of it are left out when it is opened again";
+const PAGES_RESIZED: &str = "the file has a page with a side shorter than 1 pt or longer than 163,830 pt, which MOGA Vector opens again with that side 1 pt or 163,830 pt long";
 
 /// Encode `doc` as CMX: one file with a page for the chosen artboard (default the first), or with
 /// `use_artboards` a page for each chosen artboard (default all), in the order they are chosen.

@@ -2393,7 +2393,7 @@ fn relink_converts_between_an_image_and_an_eps_placed_document() {
     for (id, copy) in [(distorted, false), (plain, true)] {
         let before = image(&s, id);
         let e = s.execute("links.relink", &json!({"ids": [id.0], "path": art, "copy": copy})).unwrap_err().to_string();
-        assert!(e.contains("not an image VectorCraft reads"), "{e}");
+        assert!(e.contains("not an image MOGA Vector reads"), "{e}");
         assert_eq!(image(&s, id), before);
     }
     assert!(!Path::new(&dir.file("art.eps")).exists());

@@ -71,7 +71,7 @@
 //!   [`super::read`]), usually in a group after its frame, an unpainted rectangle around it. A frame
 //!   at the art's bounds isn't kept ([`without_frame`]); a wider one is.
 //!
-//! What isn't read keeps its default: an Art brush's settings that VectorCraft doesn't draw as the
+//! What isn't read keeps its default: an Art brush's settings that MOGA Vector doesn't draw as the
 //! file does ([`art_options`]) apart from its colorization, a Pattern brush's options other than its
 //! scale and colorization, a Bristle brush's shape with another name, and a colorization whose code
 //! isn't read, which is left at None so the art keeps its own colors. A value outside its range is
@@ -733,9 +733,9 @@ fn pen_width(s: &ArtSettings) -> Option<(Variation, f64, f64)> {
     variation(s[9]).filter(|m| m.follows_pen()).map(|m| (m, s[7], s[8]))
 }
 
-/// Do Art brush settings `s` need a path's drawn look to show that VectorCraft draws them as the file
-/// does: art scaled proportionately, whose size at the stroke's weight is VectorCraft's own, a width that
-/// follows the pen, or a `FoldAdjustment` of 0, which VectorCraft draws as 1?
+/// Do Art brush settings `s` need a path's drawn look to show that MOGA Vector draws them as the file
+/// does: art scaled proportionately, whose size at the stroke's weight is MOGA Vector's own, a width that
+/// follows the pen, or a `FoldAdjustment` of 0, which MOGA Vector draws as 1?
 fn needs_look(s: &ArtSettings) -> bool {
     proportional(s) || pen_width(s).is_some() || s[13] == 0.0
 }
@@ -939,7 +939,7 @@ pub(super) fn drawn_apart<'a>(
 }
 
 /// Is `draft` an Art brush whose art, in `arts`, has strokes that may draw? How they stretch along the
-/// path is VectorCraft's own.
+/// path is MOGA Vector's own.
 fn stroked(draft: &BrushDraft, arts: &HashMap<String, BrushArt>) -> bool {
     matches!(&draft.kind, DraftKind::Art { art, .. } if arts.get(art).is_some_and(|a| a.stroked))
 }
@@ -1336,8 +1336,8 @@ fn art_definition(s: &ArtSettings, colorization: Colorization) -> Option<ArtBrus
     Some(ArtBrush { colorization, ..art_options(&uncolored)? })
 }
 
-/// What an Art brush's settings give VectorCraft's Art brush, its guides apart ([`guides`]): `None`
-/// when VectorCraft doesn't draw them as the file does: a [`colorization`] or a width ([`art_width`])
+/// What an Art brush's settings give MOGA Vector's Art brush, its guides apart ([`guides`]): `None`
+/// when MOGA Vector doesn't draw them as the file does: a [`colorization`] or a width ([`art_width`])
 /// that isn't read, both Scale Proportionately and Stretch Between Guides, a flip, scale or
 /// `FoldAdjustment` that isn't 0 or 1, or a `Spacing` or `Adjustment` other than 0 and 1 (what other
 /// values change isn't known). A `FoldAdjustment` of 0 is drawn as 1 ([`needs_look`]).
@@ -1375,7 +1375,7 @@ fn art_options(s: &ArtSettings) -> Option<ArtBrush> {
 /// The width (%) of Art brush settings `s`, and for one that follows the pen ([`pen_width`]) its mode and
 /// its second width (%): the first is then the width where the pen reads the least. `None` for a width
 /// outside [`ArtBrush::WIDTH_RANGE`], a random one, a code that isn't known, and a `Scaling` that isn't
-/// half way between the two widths of the pen, as VectorCraft draws a path without samples of it.
+/// half way between the two widths of the pen, as MOGA Vector draws a path without samples of it.
 fn art_width(s: &ArtSettings) -> Option<(f64, Option<(Variation, f64)>)> {
     let (least, most) = ArtBrush::WIDTH_RANGE;
     let percent = |factor: f64| Some(factor * 100.0).filter(|w| (least..=most).contains(w));
@@ -1770,38 +1770,38 @@ fn guides_dropped(s: &ArtSettings, art: Option<&Node>) -> bool {
 /// The note for the Art brushes [`settings_unread`] counts for settings without a note of their own:
 /// all but a `FoldAdjustment` of 0 beside settings that are read, and a colorization of the newer form.
 pub(super) fn art_settings_unread_note(n: usize) -> String {
-    format!("Art brushes came in without the settings VectorCraft can't read yet ({n})")
+    format!("Art brushes came in without the settings MOGA Vector can't read yet ({n})")
 }
 
 /// The note for the Scatter and Art brushes [`settings_unread`] counts for their colorization.
 pub(super) fn colors_unread_note(n: usize) -> String {
-    format!("Scatter and Art brushes came in without their colorization, which VectorCraft can't read yet ({n})")
+    format!("Scatter and Art brushes came in without their colorization, which MOGA Vector can't read yet ({n})")
 }
 
 /// The note for the Art brushes [`settings_unread`] counts for a `FoldAdjustment` of 0.
 pub(super) fn folds_unread_note(n: usize) -> String {
-    format!("Art brushes came in without their setting for corners and folds, which VectorCraft can't read yet ({n})")
+    format!("Art brushes came in without their setting for corners and folds, which MOGA Vector can't read yet ({n})")
 }
 
 /// The note for the Calligraphic brushes [`settings_unread`] counts.
 pub(super) fn calligraphic_settings_unread_note(n: usize) -> String {
-    format!("Calligraphic brushes came in without the settings VectorCraft can't read yet ({n})")
+    format!("Calligraphic brushes came in without the settings MOGA Vector can't read yet ({n})")
 }
 
 /// The note for the Scatter brushes [`settings_unread`] counts for settings other than their
 /// colorization.
 pub(super) fn scatter_settings_unread_note(n: usize) -> String {
-    format!("Scatter brushes came in without the settings VectorCraft can't read yet ({n})")
+    format!("Scatter brushes came in without the settings MOGA Vector can't read yet ({n})")
 }
 
 /// The note for the Bristle brushes [`settings_unread`] counts.
 pub(super) fn bristle_settings_unread_note(n: usize) -> String {
-    format!("Bristle brushes came in without the settings VectorCraft can't read yet ({n})")
+    format!("Bristle brushes came in without the settings MOGA Vector can't read yet ({n})")
 }
 
 /// The note for the Pattern brushes [`settings_unread`] counts.
 pub(super) fn settings_unread_note(n: usize) -> String {
-    format!("Pattern brushes came in without the settings VectorCraft can't read yet ({n})")
+    format!("Pattern brushes came in without the settings MOGA Vector can't read yet ({n})")
 }
 
 /// Checks that the scale is in range and the other numeric settings use their defaults.
@@ -1951,7 +1951,7 @@ pub(super) fn finish_brushes_within(
 
 /// The note for brushes [`finish_brushes`] left out.
 pub(super) fn left_out_note(n: usize) -> String {
-    format!("brushes VectorCraft can't read yet were left out of the Brushes panel ({n})")
+    format!("brushes MOGA Vector can't read yet were left out of the Brushes panel ({n})")
 }
 
 /// The notes that count brushes left out ([`left_out_note`]) or without some of their settings
@@ -2081,7 +2081,7 @@ pub struct BrushRead {
     pub brush: Brush,
     /// A path whose art style names the brush, at the brush's own settings, can open with the brush on
     /// its stroke: a Calligraphic brush, or an Art brush whose art an Art brush draws as the file
-    /// does ([`art_bends`]) and whose settings VectorCraft draws as the file does ([`art_options`],
+    /// does ([`art_bends`]) and whose settings MOGA Vector draws as the file does ([`art_options`],
     /// with guides that leave art between them: [`guides_fit`]). For a brush in Tints and Shades or one
     /// whose settings need the look ([`needs_look`]) or that has strokes in it, [`BrushesRead::style_reads`] also counts
     /// what each path written with it takes to compare; nothing is collected here for a brush no path has.

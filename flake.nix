@@ -1,8 +1,8 @@
 {
-  description = "VectorCraft: open-source vector illustration app in Rust";
+  description = "MOGA Vector: open-source vector illustration app in Rust";
 
   inputs = {
-    # VectorCraft needs edition 2024 and rustc ≥ 1.100 (workspace `rust-version`). nixpkgs-unstable's default
+    # MOGA Vector needs edition 2024 and rustc ≥ 1.100 (workspace `rust-version`). nixpkgs-unstable's default
     # `rustc` is still 1.99, so the flake builds with its `rust_1_100` toolchain. Consumers on a
     # release channel need a nixpkgs that has `rust_1_100`:
     # `inputs.vectorcraft.inputs.nixpkgs.follows = "nixpkgs";`

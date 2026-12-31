@@ -150,9 +150,9 @@ impl Trailing {
 
 /// The start of the bar in every window frame: the brand mark, the ArtCraft mark, Home and the menus.
 fn leading(ui: &mut Ui, app: &mut VectorcraftApp) {
-    Picture::sized(tl!("VectorCraft"), brand::BRAND_KEY, brand::image_at).show(ui);
+    Picture::sized(tl!("MOGA Vector"), brand::BRAND_KEY, brand::image_at).show(ui);
     // A `Picture` takes no click, so the mark is the icon of a button.
-    let about = tl!("About VectorCraft");
+    let about = tl!("About MOGA Vector");
     let mark = IconButton::new(IconSpec::glyph(&brand::ARTCRAFT_MARK)).label(about).tooltip(about).glyphs(GlyphRole::ToolRail).show(ui);
     if mark.clicks > 0 {
         app.run("help.about", json!({})).ok();
@@ -196,7 +196,7 @@ fn trailing(ui: &mut Ui, app: &mut VectorcraftApp) {
 }
 
 fn caption_title() -> &'static str {
-    if crate::os_window::stable_services_allowed() { tl!("VectorCraft") } else { crate::os_window::name() }
+    if crate::os_window::stable_services_allowed() { tl!("MOGA Vector") } else { crate::os_window::name() }
 }
 
 /// The raw title-bar values beyond the shell's layout and routed command state.
@@ -371,7 +371,7 @@ mod slot_tests {
         for (brightness, per_point, blue) in [("dark", 2.0_f32, true), ("mediumLight", 2.0, false), ("mediumLight", 1.0, false)] {
             panel.app().session.prefs.ui_brightness = brightness.into();
             let (shapes, uploads) = panel.paint_at(per_point);
-            let button = panel.rect("About VectorCraft");
+            let button = panel.rect("About MOGA Vector");
             let mesh = shapes
                 .iter()
                 .find_map(|shape| match shape {

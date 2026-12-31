@@ -42,7 +42,7 @@ inherits = "release"
     "app/src/main.rs": """
 fn main() {
     let version = option_env!("VECTORCRAFT_OVERRIDE_VERSION").unwrap_or("none");
-    if fixture_core::word() == "fixture" { println!("VectorCraft {version} (nightly-v1)"); }
+    if fixture_core::word() == "fixture" { println!("MOGA Vector {version} (nightly-v1)"); }
 }
 """,
     # The CLI turns on a feature of the library, so the library's features depend on the packages named with -p.

@@ -1075,7 +1075,7 @@ fn has_area(path: &BezPath) -> bool {
 }
 
 /// The most objects, path and mesh points and bytes of text the tiles of a pattern may hold where they are
-/// copied or written one by one. VectorCraft's own limit.
+/// copied or written one by one. MOGA Vector's own limit.
 pub const MAX_TILE_WORK: usize = 10_000_000;
 
 /// The objects, anchor points, mesh points and bytes of text `n` holds (the readings of ruby included),

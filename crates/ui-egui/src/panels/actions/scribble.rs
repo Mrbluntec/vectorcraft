@@ -1,5 +1,5 @@
 //! The Scribble angles in saved action steps. In the app a step holds the counterclockwise angle that
-//! the effect takes. Earlier versions of VectorCraft counted it clockwise and saved it so in action
+//! the effect takes. Earlier versions of MOGA Vector counted it clockwise and saved it so in action
 //! set files and the preferences, which don't say which version wrote them:
 //!
 //! - A step that applies a Scribble is saved with its angle clockwise, as before, and turned when it

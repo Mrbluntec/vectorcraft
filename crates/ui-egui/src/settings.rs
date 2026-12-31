@@ -10,7 +10,7 @@ use vectorcraft_engine::cmd::prefscmds::CONFINED_FOLDERS;
 use crate::panels::actions::scribble;
 use crate::{UiState, VectorcraftApp};
 
-/// What VectorCraft saves between runs.
+/// What MOGA Vector saves between runs.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct AppSettings {
     /// The UI state with the engine preferences (`engine_prefs`).
@@ -19,7 +19,7 @@ pub struct AppSettings {
 
 impl Settings for AppSettings {
     const APP_ID: &'static str = "vectorcraft";
-    const FOLDER_NAME: &'static str = "VectorCraft";
+    const FOLDER_NAME: &'static str = "MOGA Vector";
     const SCHEMA_VERSION: u32 = 1;
 
     /// The last Export As is one choice: two windows' exports never save the format of one with the artboards of the other.
@@ -33,7 +33,7 @@ impl Settings for AppSettings {
     }
 }
 
-/// Reads an old `ui.json` (VectorCraft's or DrawCraft's): older layouts converted, what this version
+/// Reads an old `ui.json` (MOGA Vector's or DrawCraft's): older layouts converted, what this version
 /// cannot read of the docking data dropped and reported as a reset `docking` value, and any other value
 /// it cannot read reset and reported by its key.
 pub fn parse_legacy(bytes: &[u8]) -> Result<(AppSettings, Vec<SectionError>), String> {

@@ -8,7 +8,7 @@
 //! 2. **Portable mode** (#1366), as in PhotoCraft: a marker file ([`PORTABLE_MARKERS`]) in the
 //!    install folder puts the settings in `VectorCraftData` beside it, so a portable copy leaves
 //!    nothing in `%APPDATA%`. The install folder is the executable's; on macOS the one holding
-//!    `VectorCraft.app` (nothing is written inside a signed bundle), for an AppImage the one holding
+//!    `MOGA Vector.app` (nothing is written inside a signed bundle), for an AppImage the one holding
 //!    the `.AppImage` file (`$APPIMAGE`; the executable runs from a read-only mount). The Windows
 //!    portable zip ships with `portable.txt`; the MSI doesn't. The first time `VectorCraftData` is
 //!    created, the settings in the user's profile are copied into it, so a portable zip that gains
@@ -23,7 +23,7 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 /// Files in the install folder that switch on portable mode (either one; contents are ignored).
-pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "VectorCraft.portable"];
+pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "MOGA Vector.portable"];
 /// The settings folder created in the install folder in portable mode.
 pub const PORTABLE_DATA_DIR: &str = "VectorCraftData";
 
@@ -47,7 +47,7 @@ pub(crate) fn data_root() -> Option<&'static Path> {
     DATA_ROOT.get().map(PathBuf::as_path)
 }
 
-/// The settings folder of VectorCraft, or of DrawCraft (`legacy`).
+/// The settings folder of MOGA Vector, or of DrawCraft (`legacy`).
 pub fn prefs_dir(legacy: bool) -> Option<PathBuf> {
     prefs_dir_with(std::env::consts::OS, legacy, |key| std::env::var_os(key), portable_dir, data_root())
 }
@@ -80,7 +80,7 @@ fn prefs_dir_with(
     platform_dir(os, legacy, &env)
 }
 
-/// The platform's settings folder of VectorCraft when [`prefs_dir`] selected it for this launch.
+/// The platform's settings folder of MOGA Vector when [`prefs_dir`] selected it for this launch.
 /// `None` under a nightly profile, a `VECTORCRAFT_CONFIG_DIR` override or a portable copy, even when
 /// that folder is the platform's.
 // The desktop's window placement asks for it; `vectorcraft-cli` includes this file and never does.
@@ -105,9 +105,9 @@ fn selected_platform_dir_with(
     platform_dir(os, false, &env)
 }
 
-/// The folder for what VectorCraft can make again on this computer: the settings folder when a
+/// The folder for what MOGA Vector can make again on this computer: the settings folder when a
 /// nightly profile, `VECTORCRAFT_CONFIG_DIR` or a portable copy chose it, else the platform's cache
-/// folder (`~/Library/Caches/VectorCraft` on macOS, `%LOCALAPPDATA%\VectorCraft` on Windows,
+/// folder (`~/Library/Caches/MOGA Vector` on macOS, `%LOCALAPPDATA%\MOGA Vector` on Windows,
 /// `$XDG_CACHE_HOME/vectorcraft` or `~/.cache/vectorcraft` elsewhere), which does not follow the user
 /// to other computers as `%APPDATA%` can. None in a run without preferences (`VECTORCRAFT_NO_PREFS`),
 /// which keeps nothing.
@@ -131,20 +131,20 @@ fn cache_dir_with(os: &str, env: impl Fn(&str) -> Option<OsString>, portable: im
     platform_cache_dir(os, &env)
 }
 
-/// The platform's cache folder of VectorCraft. A path without a root in a variable is not used:
+/// The platform's cache folder of MOGA Vector. A path without a root in a variable is not used:
 /// the folder would be inside the one the program was started in.
 fn platform_cache_dir(os: &str, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
     let rooted = |key: &str| env(key).map(PathBuf::from).filter(|path| path.has_root());
     match os {
-        "macos" => rooted("HOME").map(|home| home.join("Library/Caches/VectorCraft")),
-        "windows" => rooted("LOCALAPPDATA").map(|local| local.join("VectorCraft")),
+        "macos" => rooted("HOME").map(|home| home.join("Library/Caches/MOGA Vector")),
+        "windows" => rooted("LOCALAPPDATA").map(|local| local.join("MOGA Vector")),
         _ => rooted("XDG_CACHE_HOME").or_else(|| rooted("HOME").map(|home| home.join(".cache"))).map(|cache| cache.join("vectorcraft")),
     }
 }
 
-/// The platform's settings folder of VectorCraft, or of DrawCraft (`legacy`).
+/// The platform's settings folder of MOGA Vector, or of DrawCraft (`legacy`).
 fn platform_dir(os: &str, legacy: bool, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("VectorCraft", "vectorcraft") };
+    let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("MOGA Vector", "vectorcraft") };
     match os {
         "macos" => env("HOME").map(|p| PathBuf::from(p).join("Library/Application Support").join(name)),
         "windows" => env("APPDATA").map(|p| PathBuf::from(p).join(name)),
@@ -171,7 +171,7 @@ fn portable_dir() -> Option<PathBuf> {
 }
 
 /// The folder the user sees the app in, where the portable marker is looked for: the executable's;
-/// on macOS the one holding `VectorCraft.app` when the executable sits in its `Contents/MacOS` (a
+/// on macOS the one holding `MOGA Vector.app` when the executable sits in its `Contents/MacOS` (a
 /// signed bundle is never written into); on Linux the one holding the `.AppImage` file when
 /// `$APPIMAGE` names it (the executable itself runs from a read-only mount).
 fn install_dir(os: &str, exe: &Path, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
@@ -334,12 +334,12 @@ mod tests {
 
     #[test]
     fn only_a_launch_that_selected_the_platform_folder_reports_it() {
-        let platform = "/user/Library/Application Support/VectorCraft";
+        let platform = "/user/Library/Application Support/MOGA Vector";
         assert_eq!(selected_platform_dir_with("macos", environment, installed, None), Some(platform.into()));
         // An override that names the platform's own folder is still an override.
         let env = |key: &str| if key == "VECTORCRAFT_CONFIG_DIR" { Some(platform.into()) } else { environment(key) };
         assert_eq!(selected_platform_dir_with("macos", env, installed, None), None);
-        let portable = || Some(PathBuf::from("/usb/VectorCraft/VectorCraftData"));
+        let portable = || Some(PathBuf::from("/usb/MOGA Vector/VectorCraftData"));
         assert_eq!(selected_platform_dir_with("macos", environment, portable, None), None);
         assert_eq!(selected_platform_dir_with("macos", environment, installed, Some(Path::new(platform))), None);
     }
@@ -353,9 +353,9 @@ mod tests {
 
     #[test]
     fn unset_override_keeps_platform_paths_and_legacy_migration() {
-        assert_eq!(prefs_dir_with("macos", false, environment, installed, None), Some("/user/Library/Application Support/VectorCraft".into()));
+        assert_eq!(prefs_dir_with("macos", false, environment, installed, None), Some("/user/Library/Application Support/MOGA Vector".into()));
         assert_eq!(prefs_dir_with("macos", true, environment, installed, None), Some("/user/Library/Application Support/DrawCraft".into()));
-        assert_eq!(prefs_dir_with("windows", false, environment, installed, None), Some("/roaming/VectorCraft".into()));
+        assert_eq!(prefs_dir_with("windows", false, environment, installed, None), Some("/roaming/MOGA Vector".into()));
         assert_eq!(prefs_dir_with("linux", false, environment, installed, None), Some("/xdg-config/vectorcraft".into()));
         assert_eq!(
             prefs_dir_with("linux", true, |key| if key == "HOME" { environment(key) } else { None }, installed, None),
@@ -365,9 +365,9 @@ mod tests {
 
     #[test]
     fn portable_mode_keeps_the_settings_beside_the_executable_and_skips_the_drawcraft_profile() {
-        let portable = || Some(PathBuf::from("/usb/VectorCraft/VectorCraftData"));
+        let portable = || Some(PathBuf::from("/usb/MOGA Vector/VectorCraftData"));
         for os in ["macos", "windows", "linux"] {
-            assert_eq!(prefs_dir_with(os, false, environment, portable, None), Some("/usb/VectorCraft/VectorCraftData".into()), "{os}");
+            assert_eq!(prefs_dir_with(os, false, environment, portable, None), Some("/usb/MOGA Vector/VectorCraftData".into()), "{os}");
             // A portable copy is self-contained: the one-time read of DrawCraft's old settings is skipped.
             assert_eq!(prefs_dir_with(os, true, environment, portable, None), None, "{os}");
         }
@@ -385,7 +385,7 @@ mod tests {
     fn a_run_without_preferences_never_looks_for_the_portable_folder() {
         let env = |key: &str| if key == "VECTORCRAFT_NO_PREFS" { Some("1".into()) } else { environment(key) };
         let portable = || -> Option<PathBuf> { panic!("the portable folder is not looked for under VECTORCRAFT_NO_PREFS") };
-        assert_eq!(prefs_dir_with("windows", false, env, portable, None), Some("/roaming/VectorCraft".into()));
+        assert_eq!(prefs_dir_with("windows", false, env, portable, None), Some("/roaming/MOGA Vector".into()));
         assert_eq!(prefs_dir_with("windows", true, env, portable, None), Some("/roaming/DrawCraft".into()));
     }
 
@@ -398,8 +398,8 @@ mod tests {
             "XDG_CACHE_HOME" => Some("/xdg-cache".into()),
             _ => environment(key),
         };
-        assert_eq!(cache_dir_with("macos", env, installed, None), Some("/user/Library/Caches/VectorCraft".into()));
-        assert_eq!(cache_dir_with("windows", env, installed, None), Some("/local/VectorCraft".into()));
+        assert_eq!(cache_dir_with("macos", env, installed, None), Some("/user/Library/Caches/MOGA Vector".into()));
+        assert_eq!(cache_dir_with("windows", env, installed, None), Some("/local/MOGA Vector".into()));
         assert_eq!(cache_dir_with("linux", env, installed, None), Some("/xdg-cache/vectorcraft".into()));
         assert_eq!(cache_dir_with("linux", environment, installed, None), Some("/user/.cache/vectorcraft".into()));
         // A relative path is not used, and without `%LOCALAPPDATA%` there is no folder.
@@ -410,10 +410,10 @@ mod tests {
 
     #[test]
     fn caches_follow_a_settings_folder_of_the_copys_own() {
-        let portable = || Some(PathBuf::from("/usb/VectorCraft/VectorCraftData"));
+        let portable = || Some(PathBuf::from("/usb/MOGA Vector/VectorCraftData"));
         let isolated = |key: &str| if key == "VECTORCRAFT_CONFIG_DIR" { Some("/isolated".into()) } else { environment(key) };
         for os in ["macos", "windows", "linux"] {
-            assert_eq!(cache_dir_with(os, environment, portable, None), Some("/usb/VectorCraft/VectorCraftData".into()), "{os}");
+            assert_eq!(cache_dir_with(os, environment, portable, None), Some("/usb/MOGA Vector/VectorCraftData".into()), "{os}");
             assert_eq!(cache_dir_with(os, isolated, installed, None), Some("/isolated".into()), "{os}");
             assert_eq!(cache_dir_with(os, environment, installed, Some(Path::new("/nightly"))), Some("/nightly".into()), "{os}");
         }
@@ -429,18 +429,18 @@ mod tests {
 
     #[test]
     fn on_macos_the_marker_is_looked_for_beside_the_app_bundle() {
-        let bundled = Path::new("/Apps/VectorCraft.app/Contents/MacOS/vectorcraft");
+        let bundled = Path::new("/Apps/MOGA Vector.app/Contents/MacOS/vectorcraft");
         assert_eq!(install_dir("macos", bundled, &environment), Some("/Apps".into()));
         // A bare executable (the CLI zip) and other platforms: the executable's own folder.
         assert_eq!(install_dir("macos", Path::new("/Apps/vectorcraft-cli"), &environment), Some("/Apps".into()));
-        assert_eq!(install_dir("windows", bundled, &environment), Some("/Apps/VectorCraft.app/Contents/MacOS".into()));
-        assert_eq!(install_dir("linux", bundled, &environment), Some("/Apps/VectorCraft.app/Contents/MacOS".into()));
+        assert_eq!(install_dir("windows", bundled, &environment), Some("/Apps/MOGA Vector.app/Contents/MacOS".into()));
+        assert_eq!(install_dir("linux", bundled, &environment), Some("/Apps/MOGA Vector.app/Contents/MacOS".into()));
     }
 
     #[test]
     fn an_appimage_looks_for_the_marker_beside_the_appimage_file() {
         let mounted = Path::new("/tmp/.mount_vc/usr/bin/vectorcraft");
-        let appimage = |key: &str| if key == "APPIMAGE" { Some("/home/user/Apps/VectorCraft.AppImage".into()) } else { environment(key) };
+        let appimage = |key: &str| if key == "APPIMAGE" { Some("/home/user/Apps/MOGA Vector.AppImage".into()) } else { environment(key) };
         assert_eq!(install_dir("linux", mounted, &appimage), Some("/home/user/Apps".into()));
         assert_eq!(install_dir("linux", mounted, &environment), Some("/tmp/.mount_vc/usr/bin".into()));
         let empty = |key: &str| if key == "APPIMAGE" { Some(OsString::new()) } else { environment(key) };
@@ -470,7 +470,7 @@ mod tests {
     #[test]
     fn a_fake_app_bundle_keeps_the_marker_and_the_data_outside_the_bundle() {
         let folder = temp("bundle");
-        let exe = folder.join("VectorCraft.app/Contents/MacOS/vectorcraft");
+        let exe = folder.join("MOGA Vector.app/Contents/MacOS/vectorcraft");
         std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
         std::fs::write(folder.join("portable.txt"), b"").unwrap();
         let install = install_dir("macos", &exe, &environment).unwrap();

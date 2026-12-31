@@ -1,4 +1,4 @@
-//! VectorCraft test helpers for tests that use the engine.
+//! MOGA Vector test helpers for tests that use the engine.
 //!
 //! - [`fixtures`]: sessions and documents in known states (empty, single/multi selection, a "rich"
 //!   document touching most node kinds), with the documents and the `DocBuilder` of

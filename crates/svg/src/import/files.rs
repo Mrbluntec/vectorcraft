@@ -176,7 +176,7 @@ pub(in crate::import) struct Files {
     no_memory: AtomicBool,
     /// TIFF images usvg used have extra channels that aren't shown.
     extra_channels: AtomicBool,
-    /// Data URLs were left out: not a whole data URL, or data that isn't an image VectorCraft reads.
+    /// Data URLs were left out: not a whole data URL, or data that isn't an image MOGA Vector reads.
     unreadable: AtomicBool,
     /// SVG images were left out for data that can't be read as SVG.
     unreadable_svg: AtomicBool,
@@ -451,7 +451,7 @@ enum Decoded {
     Raster(RasterKind, Bytes),
     /// SVG text (unpacked when it was SVGZ), read where it is shown ([`Files::svg`]).
     Svg(Arc<str>),
-    /// Not an image VectorCraft reads, or left out.
+    /// Not an image MOGA Vector reads, or left out.
     Nothing,
 }
 
@@ -1074,7 +1074,7 @@ impl Files {
         let before = reading.svg_text.saturating_sub(counted).saturating_add(reading.added);
         let source = match self.source(file, bytes, link, before, credit.as_ref()) {
             Ok(Some(source)) => source,
-            Ok(None) => return Ok(Outcome::not_read("is not an image VectorCraft reads")),
+            Ok(None) => return Ok(Outcome::not_read("is not an image MOGA Vector reads")),
             // Left out as nested text is that there isn't the memory for before it is unpacked.
             Err(TooLarge) if nested && credit.as_ref().is_some_and(|credit| credit.is_packed) => return Err(Past::Memory),
             Err(TooLarge) => return Ok(Outcome::not_read("is too large for the available memory")),
@@ -1382,7 +1382,7 @@ impl Files {
             notes.push(EXTRA_CHANNELS.into());
         }
         if self.unreadable.load(Ordering::Relaxed) {
-            notes.push("images were left out: their data URLs are damaged, or hold no image VectorCraft reads".into());
+            notes.push("images were left out: their data URLs are damaged, or hold no image MOGA Vector reads".into());
         }
         if self.unreadable_svg.load(Ordering::Relaxed) {
             notes.push("SVG images were left out: they aren't well-formed SVG, or their entities expand to too much text".into());

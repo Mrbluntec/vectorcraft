@@ -22,13 +22,13 @@ $tables = @{
 # Root 0 is HKEY_CLASSES_ROOT. The component PolicyCase does not exist, so it is not a permanent one.
 $refusals = @(
   @{ name = 'classes-root-type'; table = 'Registry'; message = "The package registers the file type '.ai'"
-     insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Value`, `Component_`) VALUES (''PolicyCase'', 0, ''.ai'', ''VectorCraft.Document'', ''PolicyCase'')' }
+     insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Value`, `Component_`) VALUES (''PolicyCase'', 0, ''.ai'', ''MOGA Vector.Document'', ''PolicyCase'')' }
   @{ name = 'system-type'; table = 'Registry'; message = "The package registers the file type '.ai'"
      insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Name`, `Value`, `Component_`) VALUES (''PolicyCase'', 0, ''SystemFileAssociations\.ai'', ''PolicyCase'', ''1'', ''PolicyCase'')' }
   @{ name = 'all-files'; table = 'Registry'; message = "The package registers the file type '*'"
      insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Name`, `Value`, `Component_`) VALUES (''PolicyCase'', 0, ''*\OpenWithList'', ''PolicyCase'', ''1'', ''PolicyCase'')' }
   @{ name = 'not-permanent'; table = 'Registry'; message = 'An uninstall must keep the default value of an extension'
-     insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Value`, `Component_`) VALUES (''PolicyCase'', 0, ''.vectorcraft'', ''VectorCraft.Document'', ''PolicyCase'')' }
+     insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Value`, `Component_`) VALUES (''PolicyCase'', 0, ''.vectorcraft'', ''MOGA Vector.Document'', ''PolicyCase'')' }
   @{ name = 'uninstall-deletes-subkey'; table = 'Registry'; message = 'An uninstall must not delete the shared key'
      insert = 'INSERT INTO `Registry` (`Registry`, `Root`, `Key`, `Name`, `Component_`) VALUES (''PolicyCase'', 0, ''.vectorcraft\OpenWithProgids'', ''*'', ''PolicyCase'')' }
   @{ name = 'uninstall-deletes-parent'; table = 'Registry'; message = 'An uninstall must not delete the shared key'

@@ -1,6 +1,6 @@
 A Scribble in `.ai` and EPS editing data opens with its lines sloping as in the file's drawn look. The file counts the angle counterclockwise from level and the effect counts it clockwise, so a saved 30° opens as -30° and its lines rise to the right. Before, it opened as 30° and its lines fell to the right.
 
-Saving writes the angle counterclockwise too, and a header comment, `%%VectorCraftScribbleAngles: Counterclockwise`, says so. Editing data that VectorCraft wrote before has no such comment and has the angle clockwise: its Scribbles open with the angle they were saved with. The Scribble effect itself draws as before.
+Saving writes the angle counterclockwise too, and a header comment, `%%VectorCraftScribbleAngles: Counterclockwise`, says so. Editing data that MOGA Vector wrote before has no such comment and has the angle clockwise: its Scribbles open with the angle they were saved with. The Scribble effect itself draws as before.
 
 Tests
 

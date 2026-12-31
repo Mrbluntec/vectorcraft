@@ -8,12 +8,12 @@ use vectorcraft_doc::text::{FileFont, FileFonts, MAX_FILE_FONTS};
 pub(super) const TEXT_LEFT_OUT: &str = "text objects whose type couldn't be read from the file's text document or its page are left out";
 
 /// The same for a file without a page to take shown type from.
-pub(super) const TYPE_LEFT_OUT: &str = "text objects of kinds VectorCraft doesn't read from the file's text document yet are left out";
+pub(super) const TYPE_LEFT_OUT: &str = "text objects of kinds MOGA Vector doesn't read from the file's text document yet are left out";
 
 pub(super) const ART_LEFT_OUT: &str = "hidden layers have art this can't read";
 
 /// Art of layers that show, left out of a file that opens without its page. What it is follows.
-pub(crate) const SHOWN_ART_LEFT_OUT: &str = "art VectorCraft can't read from the file yet is left out";
+pub(crate) const SHOWN_ART_LEFT_OUT: &str = "art MOGA Vector can't read from the file yet is left out";
 
 /// Symbols with type that isn't made, or that is to come in as outlines, and those that hold an instance
 /// of one, left out. Their names follow.
@@ -42,7 +42,7 @@ pub(super) const SHOWN_NOT_ON_PAGE: &str =
 /// single paths of compound paths, symbols, patterns and brush art past the limits, the ends of long font
 /// names, graphic styles or parts of them, the look of type whose art style wasn't read, an effect that
 /// isn't read and has no drawing, glyphs of a font it carries that aren't drawn, characters in a CMap
-/// VectorCraft doesn't have, which can be other ones in the document, characters left out of the document,
+/// MOGA Vector doesn't have, which can be other ones in the document, characters left out of the document,
 /// brushes left out or without some of their settings, the included bytes of placed files that come in as
 /// links, or the page's type that no text object takes or may not take)?
 /// Writing the document over the file would lose it for good.

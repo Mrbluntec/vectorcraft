@@ -91,7 +91,7 @@ const PT_PER_MM: f64 = 72.0 / 25.4;
 /// Points a picture unit across and down. `craft_metafile` gives a placeable WMF with a box and an
 /// EMF with a frame in points, and other files in their logical units (WMF; pixels in a metric map
 /// mode) or device units (EMF). The file's frame and unit facts come from
-/// [`craft_metafile::PartReader::unit_facts`]; the fallback scales here are VectorCraft's policy.
+/// [`craft_metafile::PartReader::unit_facts`]; the fallback scales here are MOGA Vector's policy.
 fn unit(facts: Option<UnitFacts>) -> (f64, f64) {
     match facts {
         Some(UnitFacts::WmfPlaceableFrame) => (1.0, 1.0),
@@ -160,8 +160,8 @@ impl Lost {
         let mut out = vec![];
         match self.skipped {
             0 => {}
-            n @ 1 => out.push(format!("{n} record of kinds VectorCraft doesn't read was skipped")),
-            n => out.push(format!("{n} records of kinds VectorCraft doesn't read were skipped")),
+            n @ 1 => out.push(format!("{n} record of kinds MOGA Vector doesn't read was skipped")),
+            n => out.push(format!("{n} records of kinds MOGA Vector doesn't read were skipped")),
         }
         match self.images {
             0 => {}
@@ -180,10 +180,10 @@ impl Lost {
         match self.rops {
             0 => {}
             n @ 1 => {
-                out.push(format!("{n} raster operation VectorCraft doesn't play (such as inverting what is below) was drawn another way or left out"))
+                out.push(format!("{n} raster operation MOGA Vector doesn't play (such as inverting what is below) was drawn another way or left out"))
             }
             n => out
-                .push(format!("{n} raster operations VectorCraft doesn't play (such as inverting what is below) were drawn another way or left out")),
+                .push(format!("{n} raster operations MOGA Vector doesn't play (such as inverting what is below) were drawn another way or left out")),
         }
         out
     }
@@ -1490,7 +1490,7 @@ pub(crate) fn convert(
     let imported = m.finish(Kind::Wmf, lost)?;
     let mut p = crate::Picture { document: imported.document, warnings: imported.warnings };
     if p.document.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())) {
-        p.warnings.push("the picture draws nothing VectorCraft reads".to_string());
+        p.warnings.push("the picture draws nothing MOGA Vector reads".to_string());
     }
     Ok(p)
 }

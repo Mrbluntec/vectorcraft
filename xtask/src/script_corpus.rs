@@ -25,7 +25,7 @@
 //! summary on the console; it names each script by its repository and path and holds no script
 //! text.
 //!
-//! The limits, the fuel, the timeout and the report's outcomes are VectorCraft's own.
+//! The limits, the fuel, the timeout and the report's outcomes are MOGA Vector's own.
 //!
 //! Moving a pin: change the repository's `source` line, list its files with their new sizes and
 //! SHA-256, and review the manifest diff.
@@ -430,7 +430,7 @@ fn download(url: &str, out: &Path, max: u64) -> Result<(), String> {
         "--retry",
         "3",
         "-A",
-        "VectorCraft-dev",
+        "MOGA Vector-dev",
         "--max-filesize",
         &max.max(1).to_string(),
         "-o",

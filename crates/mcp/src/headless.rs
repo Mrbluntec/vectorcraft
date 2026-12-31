@@ -43,7 +43,7 @@ const HOST_COMMANDS: &[(&str, &str, &str)] = &[
     (
         "file.open",
         "Open…",
-        "{path} open any readable file (see document.formats) as a new document; when an open document was opened from or saved to this file, it comes to the front with its unsaved edits instead (`activated: true`) and the file is not read again (document.open reads it again); a document converted from a file Save does not write back to (a PNG or DXF, a .ai without its VectorCraft document) counts until it is saved under a name, and the file opens as a new document when it changed on disk since, or when the document was opened with import options (pages, layers, a DXF layout); templates open untitled",
+        "{path} open any readable file (see document.formats) as a new document; when an open document was opened from or saved to this file, it comes to the front with its unsaved edits instead (`activated: true`) and the file is not read again (document.open reads it again); a document converted from a file Save does not write back to (a PNG or DXF, a .ai without its MOGA Vector document) counts until it is saved under a name, and the file opens as a new document when it changed on disk since, or when the document was opened with import options (pages, layers, a DXF layout); templates open untitled",
     ),
     (
         "file.save",
@@ -169,7 +169,7 @@ impl Headless {
             }
             None if crate::ui_catalog::UI_COMMANDS.iter().any(|(cid, ..)| *cid == id) => {
                 if matches!(id, "type.addSessionFonts" | "type.addedFonts") {
-                    return Err(format!("`{id}` is available only in the VectorCraft web app"));
+                    return Err(format!("`{id}` is available only in the MOGA Vector web app"));
                 }
                 return Err(format!("`{id}` is a desktop UI command (`ui: true`): it {}", crate::agents::NEEDS_WINDOW));
             }

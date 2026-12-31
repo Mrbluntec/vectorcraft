@@ -1,7 +1,7 @@
 //! The lists of a Word document (ECMA-376 Part 1, §17.9): the numbering part's definitions, the
 //! number each paragraph of a list has, and the marker (the number or bullet) it is placed with.
 //!
-//! A marker that a VectorCraft list draws too makes its paragraph one of a list
+//! A marker that a MOGA Vector list draws too makes its paragraph one of a list
 //! ([`ParaList`]): a number in Arabic digits, letters, roman numerals or two or three digits with
 //! a period after it, or a dot, circle, square or dash bullet, followed by a tab. Every other
 //! marker (`1)`, `2.1`, `Step 4:`) is placed as text at the start of the paragraph, at most
@@ -46,7 +46,7 @@ pub(crate) enum Format {
     /// The number is left out of the marker.
     None,
     Number(NumberStyle),
-    /// A format VectorCraft's lists don't have, written in Arabic digits.
+    /// A format MOGA Vector's lists don't have, written in Arabic digits.
     Other,
 }
 
@@ -160,7 +160,7 @@ pub(crate) struct Changed {
 
 /// The marker of a paragraph of a list.
 pub(crate) struct Marker {
-    /// The list that draws this marker, when VectorCraft has one; a numbered one starts at the
+    /// The list that draws this marker, when MOGA Vector has one; a numbered one starts at the
     /// paragraph's number.
     pub(crate) list: Option<ParaList>,
     pub(crate) text: String,
@@ -221,7 +221,7 @@ impl Lists {
     /// file").
     pub(crate) fn warnings(&self, file: &str) -> Vec<String> {
         let mut warnings: Vec<_> = [
-            (self.changed.number, format!("the {file}'s list numbers in a format VectorCraft doesn't have were written in Arabic digits")),
+            (self.changed.number, format!("the {file}'s list numbers in a format MOGA Vector doesn't have were written in Arabic digits")),
             (self.changed.bullet, format!("the {file}'s list bullets from a symbol font that no list bullet is like were placed as dots")),
         ]
         .into_iter()
@@ -573,7 +573,7 @@ fn blank(text: &str) -> bool {
     text.chars().all(|c| c.is_whitespace() || c == '\u{F020}')
 }
 
-/// The bullet of VectorCraft's lists that stands for the bullet character `text` in font `font`,
+/// The bullet of MOGA Vector's lists that stands for the bullet character `text` in font `font`,
 /// and whether they are alike; None: the character is placed as it is. The characters of symbol
 /// fonts, whose codes are not what they draw (Symbol's and Wingdings' dots, circles and squares),
 /// are looked up by font and code, and the ones without a bullet of their own (arrows, check marks,

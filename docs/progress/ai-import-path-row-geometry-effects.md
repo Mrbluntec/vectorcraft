@@ -8,6 +8,6 @@
 
 Saving such a path to `.ai` writes its drawn look, as before.
 
-Which effects open live and how the art is compared are VectorCraft's own rules.
+Which effects open live and how the art is compared are MOGA Vector's own rules.
 
 Tests are in `crates/eps-read/src/import/ai/tests.rs` (`a_path_whose_fills_have_their_own_offset_and_transform_opens_live`, `a_path_whose_look_lacks_a_copy_of_its_fill_keeps_the_look`) and `crates/eps-read/src/import/ai/style/tests.rs` (`a_path_takes_a_style_with_effects_that_reshape_its_fills`).

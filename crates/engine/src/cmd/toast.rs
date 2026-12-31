@@ -62,7 +62,7 @@ pub struct Toast {
     pub level: Level,
     /// How long it shows, in seconds.
     pub seconds: f64,
-    /// Whether the text is VectorCraft's own, in English, which the app shows in the interface
+    /// Whether the text is MOGA Vector's own, in English, which the app shows in the interface
     /// language. The text of `app.toast` shows as it was given.
     pub translated: bool,
 }
@@ -73,7 +73,7 @@ impl Toast {
         Toast { message: message.into(), level, seconds: DEFAULT_SECONDS, translated: false }
     }
 
-    /// A message of VectorCraft's own, in English: [`Self::new`], shown in the interface language.
+    /// A message of MOGA Vector's own, in English: [`Self::new`], shown in the interface language.
     pub fn own(message: impl Into<String>, level: Level) -> Toast {
         Toast { translated: true, ..Toast::new(message, level) }
     }

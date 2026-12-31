@@ -14,7 +14,7 @@
 //!   (`sprmCSymbol`) is placed as symbols are anywhere.
 //! - The numbers have the format, the starting number and the restarts the document gives them
 //!   ([`super::numbers`]). Only the notes whose references are placed are counted, also a note whose
-//!   own text is blank or hidden, which is VectorCraft's own rule.
+//!   own text is blank or hidden, which is MOGA Vector's own rule.
 
 use vectorcraft_doc::text::NumberStyle;
 
@@ -25,7 +25,7 @@ use super::{Char, Fib, Piece, Result, main_text, past, text, too_long, u16_at, u
 
 /// The FibRgFcLcb97 pairs of the footnotes' and the endnotes' references and text.
 const PLCS: [(usize, usize); 2] = [(2, 3), (46, 47)];
-/// The first three numbers of the kinds in the style that replaces a format VectorCraft doesn't have.
+/// The first three numbers of the kinds in the style that replaces a format MOGA Vector doesn't have.
 const REPLACEMENTS: [&str; 2] = ["1, 2, 3", "i, ii, iii"];
 /// The sizes of a CP and of an aFtnIdx or aEndIdx.
 const CP: usize = 4;
@@ -66,7 +66,7 @@ pub(super) struct Notes {
     section: usize,
     /// An automatic number doesn't follow the one before it.
     broken: bool,
-    /// Notes were numbered in place of a format VectorCraft doesn't have, and by section where the
+    /// Notes were numbered in place of a format MOGA Vector doesn't have, and by section where the
     /// numbers restart on each page.
     replaced: bool,
     paged: bool,
@@ -109,7 +109,7 @@ impl Notes {
         let (Some(name), Some(numbers), Some(_)) = (NOTE_NAMES.get(kind), REPLACEMENTS.get(kind), self.last) else { return vec![] };
         let mut out = vec![];
         if self.replaced {
-            out.push(format!("the Word document's {name} in a number format VectorCraft doesn't have were numbered {numbers}"));
+            out.push(format!("the Word document's {name} in a number format MOGA Vector doesn't have were numbered {numbers}"));
         }
         if self.paged {
             out.push(format!("the Word document's {name} that restart their numbers on each page were numbered through each section instead"));

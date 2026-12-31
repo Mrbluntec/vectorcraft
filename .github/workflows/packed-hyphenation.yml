@@ -75,7 +75,7 @@ jobs:
       env: |
         CRAFT_I18N_REQUIRED=1
         VECTORCRAFT_EXPECT_PROOF_PATTERNS=1
-      # Validation only. This doesn't pin data in VectorCraft's release builds.
+      # Validation only. This doesn't pin data in MOGA Vector's release builds.
       # The data goes in `craft-i18n`, whose commit the gate records with the cache entry. The gate
       # resets source mtimes before this command runs, so when the restored entry recorded the same
       # commit, this gives the fresh checkout the old mtime the gate gives its own external

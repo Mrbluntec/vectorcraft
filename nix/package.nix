@@ -1,4 +1,4 @@
-# VectorCraft — the desktop app (`vectorcraft`) and the CLI/MCP server (`vectorcraft-cli`), built from this
+# MOGA Vector — the desktop app (`vectorcraft`) and the CLI/MCP server (`vectorcraft-cli`), built from this
 # repository:
 #
 #   nix build          # → ./result/bin/vectorcraft, ./result/bin/vectorcraft-cli
@@ -8,7 +8,7 @@
 #     sources (craft-libs, egui, winit, ...) are fetched at the revision it pins
 #     (`allowBuiltinFetchGit`);
 #   * the desktop file, hicolor icons, MIME types and AppStream metadata are the same files the
-#     .deb/.rpm ship (packaging/linux/), so `apt` and NixOS users see one identical VectorCraft;
+#     .deb/.rpm ship (packaging/linux/), so `apt` and NixOS users see one identical MOGA Vector;
 #   * `CRAFT_FONTS_DIR` with `VECTORCRAFT_EMBED_FONTS=1` compiles the fonts from storytold/craft-fonts
 #     (the `craft-fonts` flake input, pinned to the revision the release workflow uses) into the
 #     binaries; without the input everything builds and runs, but some scripts (e.g. Japanese,
@@ -68,7 +68,7 @@ let
   isLinux = stdenv.hostPlatform.isLinux;
 
   # AppStream id: also the desktop file name, and the icon name in share/icons/hicolor.
-  appId = "ai.storyteller.vectorcraft";
+  appId = "ec.moga.vector";
 
   # Libraries the binaries open at run time with dlopen(): nothing links them, so no RPATH points at
   # them. winit loads libwayland-client, libxkbcommon(-x11) and the X11 libraries; wgpu loads the
@@ -224,7 +224,7 @@ rustPlatform.buildRustPackage {
   meta = {
     description = "Vector illustration application";
     longDescription = ''
-      VectorCraft is a vector illustration application: paths, shapes, gradients, type and
+      MOGA Vector is a vector illustration application: paths, shapes, gradients, type and
       artboards, with SVG, PDF and AI interchange. It ships with vectorcraft-cli, a headless command
       runner and MCP server for AI agents.
     '';

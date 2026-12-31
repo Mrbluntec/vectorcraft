@@ -3,14 +3,14 @@ More effects in `.ai` editing data open live instead of as their stored look:
 - A stroked path or compound path with a Warp or Twist on the whole object. The stored look can be made from the bounds of the path with its strokes, so the import compares both and sets the new `strokeBounds` parameter of Warp and Twist where the bounds with the strokes are closer. The effect then has to draw as the stored look, as before.
 - A stroked path or compound path with a Transform that scales or turns and makes copies, where the copies draw as the stored look.
 - Zig Zag on a closed path whose stored look has its last ridge almost flat.
-- Drop Shadow and Outer Glow without a color, which are black, and Inner Glow without one, which is white. An Inner Glow without a color on a stroked object keeps its stored look, because VectorCraft's glow stays inside the outline.
+- Drop Shadow and Outer Glow without a color, which are black, and Inner Glow without one, which is white. An Inner Glow without a color on a stroked object keeps its stored look, because MOGA Vector's glow stays inside the outline.
 - Crop Marks with the plain marks, and Rasterize in the document's color mode with a transparent background, as the object's only effect: with an effect on one of its fills or strokes too, the stored look stays. So does the stored look of a Rasterize effect on a stroke with a brush, because the brush can draw past the pixel limits.
 
 `strokeBounds` is off by default, so new and existing effects draw as before. An effect that is on one fill or stroke uses that stroke alone. The strokes count at the size that Transform effects before the Warp or Twist leave them, also before a 3D effect; copies that a Transform effect makes in one outline count with the original's strokes. The fill of clipping type is bent in the same bounds as the region that the type clips to. A saved file has no setting for it; the import finds it again from the stored look.
 
 Roughen and a Tweak that moves points keep the stored look, because their result is random and the file holds no seed. A stroked path with a Twist is still saved as its drawn look.
 
-[Distort and transform effects](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/distort-and-transform-effects-in-illustrator.html) describes the effects. The comparison is VectorCraft's own rule.
+[Distort and transform effects](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/distort-and-transform-effects-in-illustrator.html) describes the effects. The comparison is MOGA Vector's own rule.
 
 Tests in `crates/eps-read/src/import/ai/tests.rs`
 

@@ -389,7 +389,7 @@ fn the_preview_of_a_file_saved_without_its_pdf_part_outlines_its_type_when_asked
     }
 }
 
-/// A file whose pages are only a placeholder and that carries a VectorCraft document gives that
+/// A file whose pages are only a placeholder and that carries a MOGA Vector document gives that
 /// document's type as `textAs` asks, read with the password given.
 #[test]
 fn a_placeholder_file_with_a_vectorcraft_document_gives_its_type_as_asked() {
@@ -457,7 +457,7 @@ fn check_places_outlines_of(doc: Document, shown: &Document, frames: [NodeId; 2]
     }
 }
 
-/// Threaded type of a VectorCraft document that a file carries, set in a font the document keeps,
+/// Threaded type of a MOGA Vector document that a file carries, set in a font the document keeps,
 /// places as outlines in that font. Text its first frame has no room for shows in the next one.
 #[test]
 fn a_vectorcraft_documents_threaded_type_places_as_outlines_in_its_carried_font() {

@@ -12,7 +12,7 @@ Pages that the output device separates skip the preview warning.
 When the Output settings of a PDF export convert colors to RGB, a gradient or gradient mesh that mixes a spot color with CMYK colors
 keeps those colors in CMYK, so each ink keeps its plate. The export now warns about it. The process plates that a spot stop prints with its tint
 stay in CMYK too, with the same warning. Gray stops and Registration stops do not cause the warning, because the export does not convert a gray or a
-Registration color to RGB anywhere. These are VectorCraft's own rules.
+Registration color to RGB anywhere. These are MOGA Vector's own rules.
 
 EPS tests in `crates/eps/src` cover the per-stretch rule, the warning count, and the process-named swatch's plates.
 

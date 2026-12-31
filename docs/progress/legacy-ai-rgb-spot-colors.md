@@ -4,6 +4,6 @@ A legacy version 7 `.ai` file of an RGB document keeps a spot color as an RGB cu
 
 The [File Format Specification, version 7.0](https://web.archive.org/web/2020/http://mercator.elte.hu/~saman/hu/okt/AI7FileFormat.pdf) has these colors in §5.4.1 (`red green blue name tint 1 Xx`, and `XX` for a stroke), §3.5.2 (color stop style 4) and §2.1 (`%%RGBCustomColor`).
 
-The color stays a CMYK custom color (`x`, `X`, stop style 3, `%%CMYKCustomColor`) in a CMYK document, and when it is defined in CMYK or gray, or in Lab while the Spot Colors options use CMYK values. The choice between the two kinds is VectorCraft's own rule.
+The color stays a CMYK custom color (`x`, `X`, stop style 3, `%%CMYKCustomColor`) in a CMYK document, and when it is defined in CMYK or gray, or in Lab while the Spot Colors options use CMYK values. The choice between the two kinds is MOGA Vector's own rule.
 
 Tests: `crates/eps/src/legacy_ai/tests.rs`.

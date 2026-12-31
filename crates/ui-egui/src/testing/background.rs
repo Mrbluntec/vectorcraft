@@ -47,7 +47,7 @@ pub fn with_jobs(app: &mut VectorcraftApp, jobs: Arc<dyn craft::host::Jobs>) {
 
 /// Installs a window host over `jobs` in `ctx`.
 fn install_jobs(ctx: &egui::Context, jobs: Arc<dyn craft::host::Jobs>) {
-    craft::host::Host::builder(craft::host::AppInfo { id: "vectorcraft", name: "VectorCraft", version: env!("CARGO_PKG_VERSION") })
+    craft::host::Host::builder(craft::host::AppInfo { id: "vectorcraft", name: "MOGA Vector", version: env!("CARGO_PKG_VERSION") })
         .jobs(jobs)
         .install(ctx);
 }

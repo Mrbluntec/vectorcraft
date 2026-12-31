@@ -17,7 +17,7 @@ embedded in it, so a taskbar pin made from one does not depend on the MSI's Prod
 every update changes.
 Windows takes a pin off the taskbar when the shortcut that it was made from is deleted. An update
 leaves the old version's shortcuts and replaces them, so the pin stays. An uninstall deletes them.
-VectorCraft has to be pinned again in two cases:
+MOGA Vector has to be pinned again in two cases:
 
 - After the first update from 0.27.0 or older. Those releases delete their shortcuts during an update.
 - After the app's own updater moves a per-user copy to an install for everyone. The move uninstalls
@@ -34,18 +34,18 @@ Windows Installer puts the old version and its shortcuts back.
 
 ## File types
 
-The package registers VectorCraft for its own file types, under `HKCU` in an installation for one
+The package registers MOGA Vector for its own file types, under `HKCU` in an installation for one
 account and under `HKLM` in one for everyone:
 
 | Key under `Software` | Use |
 |---|---|
-| `Classes\VectorCraft.Document` (`.vectorcraft`, `.drawcraft`), `Classes\VectorCraft.Template` (`.vctemplate`) | The name of the file type, its icon and its open command. |
+| `Classes\MOGA Vector.Document` (`.vectorcraft`, `.drawcraft`), `Classes\MOGA Vector.Template` (`.vctemplate`) | The name of the file type, its icon and its open command. |
 | `Classes\<extension>`, default value | The program that a double-click opens while the user has not chosen another one. |
-| `Classes\<extension>\OpenWithProgids` | VectorCraft in the Open with menu of the extension. |
-| `Classes\Applications\vectorcraft.exe` | The name, icon and open command of the program itself under Open with. It has no `SupportedTypes` key, which would take VectorCraft out of the Open with window for the formats that the key does not list. |
-| `RegisteredApplications` and `Classes\Applications\vectorcraft.exe\Capabilities` | VectorCraft on the Default apps page of Windows Settings. |
+| `Classes\<extension>\OpenWithProgids` | MOGA Vector in the Open with menu of the extension. |
+| `Classes\Applications\vectorcraft.exe` | The name, icon and open command of the program itself under Open with. It has no `SupportedTypes` key, which would take MOGA Vector out of the Open with window for the formats that the key does not list. |
+| `RegisteredApplications` and `Classes\Applications\vectorcraft.exe\Capabilities` | MOGA Vector on the Default apps page of Windows Settings. |
 
-It does not register `.ai` or any other format that VectorCraft opens but does not own.
+It does not register `.ai` or any other format that MOGA Vector opens but does not own.
 
 An uninstall removes these values, except the default value of each extension. Another program may
 have replaced that value, and Windows Installer does not compare a value before it removes it.
@@ -56,7 +56,7 @@ An installation for one account replaces what an older copy left in
 installation for everyone writes `HKLM` only, and a value for the same key in `HKCU` has priority over
 it. Neither changes the record of the default app that a user chose in Windows, nor a type that Windows
 made itself for a program picked by hand, such as `vectorcraft_auto_file`. If a file still opens an old
-copy, choose VectorCraft again with Open with > Choose another app.
+copy, choose MOGA Vector again with Open with > Choose another app.
 
 Every copy whose program is named `vectorcraft.exe`, a portable or nightly one included, shares the
 entry `Applications\vectorcraft.exe`. If a user chose such a copy by hand for a format, an installation

@@ -1,4 +1,4 @@
-//! `cargo xtask bundle`: build the release app and wrap it as `dist/VectorCraft.app` (macOS), with the
+//! `cargo xtask bundle`: build the release app and wrap it as `dist/MOGA Vector.app` (macOS), with the
 //! committed app icon `assets/app-icon/vectorcraft.icns` (regenerate it with `packaging/icons.sh`)
 //! the font folder in `Contents/Resources/fonts` (`cargo xtask font-folder`) and the AppleScript
 //! dictionary (`packaging/macos/scripting.sh`).
@@ -17,16 +17,16 @@ pub fn run(root: &Path) -> Result<(), String> {
         return Err("release build failed".into());
     }
     let target = std::env::var("CARGO_TARGET_DIR").map(std::path::PathBuf::from).unwrap_or_else(|_| root.join("target"));
-    let bundle = root.join("dist/VectorCraft.app");
+    let bundle = root.join("dist/MOGA Vector.app");
     let app = bundle.join("Contents");
     let _ = std::fs::remove_dir_all(&bundle);
     std::fs::create_dir_all(app.join("MacOS")).map_err(|e| e.to_string())?;
     std::fs::create_dir_all(app.join("Resources")).map_err(|e| e.to_string())?;
-    let gui = app.join("MacOS/VectorCraft");
+    let gui = app.join("MacOS/MOGA Vector");
     let cli = app.join("MacOS/vectorcraft-cli");
     std::fs::copy(target.join("release/vectorcraft"), &gui).map_err(|e| format!("copy app: {e}"))?;
     std::fs::copy(target.join("release/vectorcraft-cli"), &cli).map_err(|e| format!("copy cli: {e}"))?;
-    std::fs::copy(root.join("assets/app-icon/vectorcraft.icns"), app.join("Resources/VectorCraft.icns")).map_err(|e| format!("copy icon: {e}"))?;
+    std::fs::copy(root.join("assets/app-icon/vectorcraft.icns"), app.join("Resources/MOGA Vector.icns")).map_err(|e| format!("copy icon: {e}"))?;
     crate::font_folder::write_from_env(root, &app.join("Resources/fonts"), &[&gui, &cli], false).map_err(|e| format!("font folder: {e}"))?;
     let sha = std::env::var("VECTORCRAFT_BUILD_SHA").unwrap_or_else(|_| "unknown".into());
     std::fs::write(app.join("Info.plist"), info_plist(env!("CARGO_PKG_VERSION"), &sha)).map_err(|e| e.to_string())?;
@@ -111,8 +111,8 @@ mod tests {
         let read = |p: &str| std::fs::read_to_string(crate::root().join(p)).unwrap();
         let plist = read("packaging/macos/Info.plist.in");
         assert!(plist.contains("<array><string>vectorcraft</string><string>drawcraft</string></array>"), "native format extensions");
-        assert!(read("packaging/linux/ai.storyteller.vectorcraft.desktop").contains("Categories=Graphics;2DGraphics;VectorGraphics;"));
-        assert!(read("packaging/linux/ai.storyteller.vectorcraft.metainfo.xml.in").contains("<category>VectorGraphics</category>"));
+        assert!(read("packaging/linux/ec.moga.vector.desktop").contains("Categories=Graphics;2DGraphics;VectorGraphics;"));
+        assert!(read("packaging/linux/ec.moga.vector.metainfo.xml.in").contains("<category>VectorGraphics</category>"));
     }
 
     #[test]

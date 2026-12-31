@@ -57,7 +57,7 @@ impl<'a> Reader<'a> {
 
     // ---- comments --------------------------------------------------------------------------
 
-    /// Takes the header comment `c` when it is one that says how VectorCraft wrote the data.
+    /// Takes the header comment `c` when it is one that says how MOGA Vector wrote the data.
     fn header_mark(&mut self, c: &[u8]) -> bool {
         use crate::ai_editing::{PATTERN_RASTER_CANVAS, SCRIBBLE_ANGLES, TEMPLATE_LAYERS_FLAGGED};
         let marks = [
@@ -113,7 +113,7 @@ impl<'a> Reader<'a> {
             if let Some(v) = bytes.strip_prefix(b"%Creator:") {
                 let creator = v.trim_ascii();
                 self.symbols_own_size = crate::ai_editing::own_creator(creator);
-                self.type_state.own_file |= creator.starts_with(b"VectorCraft ");
+                self.type_state.own_file |= creator.starts_with(b"MOGA Vector ");
                 self.crops_are_artboards = super::document::crops_are_artboards(creator);
                 // `Adobe Illustrator(R) 24.0` and the like.
                 const ILLUSTRATOR: &[u8] = b"Adobe Illustrator"; // brand-ok: the creator line the files have
@@ -412,7 +412,7 @@ impl<'a> Reader<'a> {
     }
 
     /// The scale [`Self::finish`] draws symbols' art at: a Large Canvas copy's, except in data
-    /// VectorCraft wrote.
+    /// MOGA Vector wrote.
     pub(super) fn symbol_scale(&self) -> Option<f64> {
         self.large_canvas.filter(|s| *s != 1.0 && !self.symbols_own_size)
     }
@@ -1462,7 +1462,7 @@ impl<'a> Reader<'a> {
     /// characters, the swatch names of gradient mesh points and what geometry effects make for the comparisons with
     /// drawn looks ([`Reader::take_back_budgets`] takes back what is left; only a kept definition
     /// commits its mesh link bytes), with the scale to compare the outlines at and the patterns and spot
-    /// inks kept from placed PDFs, the room for objects, whether VectorCraft wrote the file's type, and
+    /// inks kept from placed PDFs, the room for objects, whether MOGA Vector wrote the file's type, and
     /// the encodings and fonts that legacy type is read with ([`super::legacy_text::TypeState::lend`]).
     /// What it reads is finished with what this reader reads.
     fn lend_budgets(&mut self, sub: &mut Reader<'_>) {
@@ -2781,7 +2781,7 @@ mod tests {
 
     /// A Feather in a Large Canvas file's symbol is scaled with the symbol's art, so one past 1000 pt
     /// then keeps its drawn look. One in a pattern keeps the length it has in the file, and so does
-    /// one in a symbol of data VectorCraft wrote.
+    /// one in a symbol of data MOGA Vector wrote.
     #[test]
     fn effect_lengths_in_a_large_canvas_files_definitions_are_checked_at_the_size_they_draw() {
         fn feathers(n: &Node) -> bool {
@@ -2811,7 +2811,7 @@ mod tests {
     /// Outlines in the definitions of a Large Canvas file, which are read at the file's size, are
     /// compared at the size the document draws them: a look 0.1 pt from what its Zig Zag draws is
     /// 1 pt away in a file at 1/10 scale, so it stays, and the exact look is live there. The
-    /// symbols of data VectorCraft wrote are drawn at the size they have in the file.
+    /// symbols of data MOGA Vector wrote are drawn at the size they have in the file.
     #[test]
     fn outlines_in_a_large_canvas_files_definitions_are_checked_at_the_documents_scale() {
         // GUARDS: the outlines in definitions were compared at the file's size, so an object there

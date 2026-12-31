@@ -60,7 +60,7 @@ pub(crate) const FORMATS: [(&str, &str, Option<u8>, bool); 22] = [
     ("PDF Print", "pdf", None, true),
     ("EPS", "eps", None, false),
     ("AI", "ai", None, false),
-    ("VectorCraft", "vectorcraft", None, false),
+    ("MOGA Vector", "vectorcraft", None, false),
     ("DXF", "dxf", None, false),
     ("DWG", "dwg", None, false),
     ("PLT", "hpgl", None, false),

@@ -14,7 +14,7 @@
 //! - A field in the results of [`MAX_FIELDS`] others is left out with its result. One that its story doesn't
 //!   end hides only its instructions, and is not one of the others.
 //!
-//! What a deleted character does to a field, and how many fields nest, are VectorCraft's own rules.
+//! What a deleted character does to a field, and how many fields nest, are MOGA Vector's own rules.
 //!
 //! - <https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/751b09bb-72f0-45ef-8e87-666dea68219f>
 

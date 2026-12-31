@@ -162,7 +162,7 @@ fn editable_eps_matches_visible_or_print_only_pages_by_their_writer() {
     let options = opts(&doc);
     let (editing, _) = eps_editing_data(&doc, &AiEditingOptions::default(), options.region).unwrap();
     let printed = export(&printed, &EpsOptions { editing: Some(editing), ..options }, None, None).unwrap();
-    let third_party = text(&printed).replacen(concat!("%%Creator: VectorCraft ", env!("CARGO_PKG_VERSION")), "%%Creator: Print-to-file fixture", 1);
+    let third_party = text(&printed).replacen(concat!("%%Creator: MOGA Vector ", env!("CARGO_PKG_VERSION")), "%%Creator: Print-to-file fixture", 1);
     let read = import_with(third_party.as_bytes(), true).unwrap();
     for name in ["Nonprinting layer", "Nonprinting sublayer"] {
         let (id, shown, children) = layer(&read.document, name);
@@ -191,7 +191,7 @@ fn page_art_goes_on_nonprinting_layers_only_where_the_page_draws_them() {
     let mut printed = doc.clone();
     printed.node_mut(notes).unwrap().visible = false;
 
-    let creator = concat!("%%Creator: VectorCraft ", env!("CARGO_PKG_VERSION"));
+    let creator = concat!("%%Creator: MOGA Vector ", env!("CARGO_PKG_VERSION"));
     for (page, writer, on_notes) in [(&doc, creator, 1), (&printed, "%%Creator: Print-to-file fixture", 0)] {
         let options = opts(page);
         let (editing, _) = eps_editing_data(&edited, &AiEditingOptions::default(), options.region).unwrap();
@@ -388,7 +388,7 @@ fn the_header_follows_dsc_and_the_file_ends_with_eof() {
     let out = export(&d, &EpsOptions { title: "Poster (draft)".into(), created: Some(0), ..opts(&d) }, None, None).unwrap();
     let ps = text(&out);
     assert!(ps.starts_with("%!PS-Adobe-3.0 EPSF-3.0\n"), "{ps}");
-    assert!(dsc(&ps, "Creator").unwrap().starts_with("VectorCraft"));
+    assert!(dsc(&ps, "Creator").unwrap().starts_with("MOGA Vector"));
     assert_eq!(dsc(&ps, "Title").as_deref(), Some("(Poster \\(draft\\))"));
     assert_eq!(dsc(&ps, "CreationDate").as_deref(), Some("(1970-01-01 00:00:00 UTC)"));
     assert_eq!(dsc(&ps, "LanguageLevel").as_deref(), Some("3"));

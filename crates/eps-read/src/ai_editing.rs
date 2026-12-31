@@ -1,4 +1,4 @@
-//! What the `.ai` reader knows editing data VectorCraft wrote by, and the entries of its own that
+//! What the `.ai` reader knows editing data MOGA Vector wrote by, and the entries of its own that
 //! data holds. The writer is `vectorcraft-eps`'s `ai_editing`.
 
 /// Private Boolean key in an AI9_Mask dictionary whose unlinked art uses the layer's units.
@@ -16,40 +16,40 @@ pub const LAYER_DIM_ALL_ART_KEY: &str = "VectorCraftLayerDimAllArt";
 /// art: the settings that only layers have, as JSON (`[color, template, print, preview, dim images]`).
 pub const SUBLAYER_KEY: &str = "VectorCraftSublayer";
 
-/// `%%Creator`: the creator line VectorCraft writes in the header of the editing data. It names
-/// VectorCraft and the format's app, and holds no version number; the version is written on its
+/// `%%Creator`: the creator line MOGA Vector writes in the header of the editing data. It names
+/// MOGA Vector and the format's app, and holds no version number; the version is written on its
 /// own in `%%AI8_CreatorVersion`. In an older version's data the version number
 /// follows it. The reader reads the symbols of data with this creator at their own
 /// size, as the writer writes them on a large canvas.
-pub const CREATOR_TEXT: &str = "VectorCraft, editing data for Illustrator"; // brand-ok: the creator line VectorCraft writes
+pub const CREATOR_TEXT: &str = "MOGA Vector, editing data for Illustrator"; // brand-ok: the creator line MOGA Vector writes
 
-/// Is `creator` the creator line of data VectorCraft wrote: [`CREATOR_TEXT`], or it and a version
+/// Is `creator` the creator line of data MOGA Vector wrote: [`CREATOR_TEXT`], or it and a version
 /// number?
 pub(crate) fn own_creator(creator: &[u8]) -> bool {
     creator.strip_prefix(CREATOR_TEXT.as_bytes()).is_some_and(|rest| matches!(rest, [] | [b' ', ..]))
 }
 
-/// The header comment (after the `%` the reader's lexer takes off) that marks VectorCraft's data
+/// The header comment (after the `%` the reader's lexer takes off) that marks MOGA Vector's data
 /// whose pattern tiles' images are written about the canvas point of art space's origin, as
-/// Illustrator writes them. Data VectorCraft wrote without it has them in the tile's own space.
+/// Illustrator writes them. Data MOGA Vector wrote without it has them in the tile's own space.
 pub const PATTERN_RASTER_CANVAS: &str = "%VectorCraftPatternRasterSpace: CanvasOrigin";
 
 /// The header comment (after the `%` the reader's lexer takes off) that marks an EPS's data whose
-/// template layers have the template flag. Data VectorCraft wrote without it can have them as dimmed
+/// template layers have the template flag. Data MOGA Vector wrote without it can have them as dimmed
 /// layers that don't print.
 pub const TEMPLATE_LAYERS_FLAGGED: &str = "%VectorCraftTemplateLayers: Flagged";
 
 /// Private integer key, 1, beside the ICC profile of the `/Document` dictionary: the samples of all
-/// the RGB images are numbers in that profile. VectorCraft's data with a profile and without this
+/// the RGB images are numbers in that profile. MOGA Vector's data with a profile and without this
 /// key can have images in sRGB.
 pub const IMAGES_IN_PROFILE: &str = "VectorCraftImagesInProfile";
 
 /// The header comment (after its first `%`) that marks data whose right-to-left paragraphs have the
 /// left and right of a justified paragraph's last line as each other's, as Illustrator writes them.
-/// Data VectorCraft wrote without it has them the other way round.
+/// Data MOGA Vector wrote without it has them the other way round.
 pub const LAST_LINES_BY_DIRECTION: &str = "%VectorCraftLastLines: Direction";
 
-/// Is the editing data `data` VectorCraft's without [`LAST_LINES_BY_DIRECTION`] in its header?
+/// Is the editing data `data` MOGA Vector's without [`LAST_LINES_BY_DIRECTION`] in its header?
 pub(crate) fn last_lines_by_page(data: &[u8]) -> bool {
     let mut own = false;
     for line in data.split(|b| matches!(b, b'\r' | b'\n')).map(<[u8]>::trim_ascii).filter(|line| !line.is_empty()) {
@@ -64,9 +64,9 @@ pub(crate) fn last_lines_by_page(data: &[u8]) -> bool {
     own
 }
 
-/// The header comment (after the `%` the reader's lexer takes off) that marks VectorCraft's data
+/// The header comment (after the `%` the reader's lexer takes off) that marks MOGA Vector's data
 /// whose Scribble effects have their `Angle` counterclockwise, as Illustrator writes it. Data
-/// VectorCraft wrote without it has the angle clockwise.
+/// MOGA Vector wrote without it has the angle clockwise.
 pub const SCRIBBLE_ANGLES: &str = "%VectorCraftScribbleAngles: Counterclockwise";
 
 /// The entry in an ink image's dictionary that marks it opaque ([`Node::colorize_opaque`]): 1, or 2

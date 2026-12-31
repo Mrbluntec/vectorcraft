@@ -33,7 +33,7 @@ pub(crate) const PREFERENCES_LABEL: &str = tl_later!("Preferences");
 
 /// Title Bar choices and their existing shortcut keys. Each shortcut alternates its choice with Automatic.
 const TITLE_BAR_SHORTCUTS: [(&str, &str, &str); 2] =
-    [("systemTitleBar", "system", tl_later!("Title Bar (System)")), ("appTitleBar", "app", tl_later!("Title Bar (VectorCraft)"))];
+    [("systemTitleBar", "system", tl_later!("Title Bar (System)")), ("appTitleBar", "app", tl_later!("Title Bar (MOGA Vector)"))];
 
 /// A view command whose setting a held key can invert.
 #[derive(Debug)]

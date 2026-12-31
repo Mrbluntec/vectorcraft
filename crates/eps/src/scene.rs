@@ -146,7 +146,7 @@ impl ImageCode {
 
     /// The image with `Interpolate false` in its dictionary, for one marked pixelated
     /// ([`vectorcraft_doc::NodeExtras::pixelated`]). PostScript prints an image without the entry
-    /// the same; the PostScript reader takes a file VectorCraft wrote without it as smoothed.
+    /// the same; the PostScript reader takes a file MOGA Vector wrote without it as smoothed.
     fn pixelated(mut self) -> Self {
         const HARD: &str = " /Interpolate false";
         self.dict.push_str(HARD);

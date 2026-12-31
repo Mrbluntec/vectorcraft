@@ -1668,7 +1668,7 @@ impl Interp<'_> {
             return Ok(());
         };
         // A coarse image is drawn with hard pixels, and so is its mask, each by its own samples
-        // and `Interpolate`. A file VectorCraft wrote says `Interpolate false` for its pixelated
+        // and `Interpolate`. A file MOGA Vector wrote says `Interpolate false` for its pixelated
         // images, whatever their size, and nothing for the others.
         let (drawn, own) = (self.out.cell * xf, self.own_writer);
         let mut hard = |interpolate: Option<bool>, samples: Affine| match interpolate {

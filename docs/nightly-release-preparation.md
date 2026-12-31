@@ -51,7 +51,7 @@ switch between `release` and `nightly-signer`, so the switch happens before the 
 
 **Registry admission.** The signer requires the protected policy's `platforms` map to equal the
 run app's admitted targets in craft-common-actions' `nightly-apps.json`, and it refuses rather
-than sign a subset. VectorCraft's row admits `linux-x86_64`, `windows-x86_64` and `macos-aarch64`, with
+than sign a subset. MOGA Vector's row admits `linux-x86_64`, `windows-x86_64` and `macos-aarch64`, with
 each target's entrypoint and asset pattern, since craft-common-actions #370 (in the pin). `macos-x86_64`
 has no row of its own: when the producer lists it, the shared `macos_registry` step copies the
 reviewed `macos-aarch64` target with the architecture set to `x86_64`.
@@ -88,7 +88,7 @@ The signer reads the policy from `nightly-signer`, so a candidate is admitted on
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `VectorCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `MOGA Vector unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level registration on `nightly-signer`, enabled for manual dispatch,
   and only ever fast-forwards to reviewed main commits. It rejects wrong repository/event/actual branch,
@@ -160,7 +160,7 @@ help or the Launcher's own `--launch-profile` invocation straight through. The p
 `vectorcraft` is craft-common-actions' shared template instead
 (`packaging/linux/nightly-tar-launch.sh`, #363 rendered for this app): it adds its own tokens unless the first argument is already a `--launch-profile` pair,
 execs `vectorcraft-bin` beside it with
-`--profile-root <${XDG_DATA_HOME:-~/.local/share}/ai.storyteller.vectorcraft.nightly> --`, and asks a
+`--profile-root <${XDG_DATA_HOME:-~/.local/share}/ec.moga.vector.nightly> --`, and asks a
 bare `--version`/`-V` in the Launcher's form. The
 Nightly tar therefore holds `vectorcraft` (launcher), `vectorcraft-bin` (GUI), `vectorcraft.png`
 (the Nightly art) and the notices.
@@ -173,8 +173,8 @@ to cargo. A nightly build without that identity refuses to build.
 
 The executable answers `--version`, `-V` and the Launcher's `--launch-profile nightly-v1
 --profile-root <abs> --version` before root validation, logging, IPC or any window, with exactly
-`VectorCraft <version> (nightly-v1)`. A nightly without a profile is refused (exit 2) with the
-message to open VectorCraft Nightly from ArtCraft Launcher; a stable build refuses the profile. That
+`MOGA Vector <version> (nightly-v1)`. A nightly without a profile is refused (exit 2) with the
+message to open MOGA Vector Nightly from ArtCraft Launcher; a stable build refuses the profile. That
 refusal goes to standard error, which a Launcher launch records: a release build has no console, so
 a Nightly started outside the Launcher exits 2 without a dialog. A native message box would need a
 new dependency (the workspace denies `unsafe_code`, and a cross-platform dialog crate would change

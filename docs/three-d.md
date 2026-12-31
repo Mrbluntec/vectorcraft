@@ -59,7 +59,7 @@ pages describe it.
   object's effect is in wireframe mode, and choosing it turns the mode on or off for every selected Extrude & Bevel,
   Revolve, Inflate and Rotate (`effect.setParams` with `render: {mode}`), as one undo step. The effect stays live:
   each edit to its settings redraws the edges. The edges are the ones Expand as Wireframes gives with its
-  single-line strokes preference off, whatever that preference is, each once, with a 0.5 pt black stroke, round joins and no fill (VectorCraft's own choice). Geometry effects after the 3D effect
+  single-line strokes preference off, whatever that preference is, each once, with a 0.5 pt black stroke, round joins and no fill (MOGA Vector's own choice). Geometry effects after the 3D effect
   reshape the drawn edges, as they reshape shaded art. Expand as Wireframes reshapes each face before it joins the
   edges, so with such an effect its paths can differ from the drawn ones. The mesh shows every edge whatever the
   opacity, blending mode or opacity mask of the fills, strokes and group members, as Expand as Wireframes does;
@@ -77,11 +77,11 @@ pages describe it.
   over an earlier one;
   every light lights it with its color and intensity, with the Roughness and Metallic of the material. With
   [Shadows](#shadows) on, every light with an Intensity above 0 casts shadows, on the solid itself and on the plane
-  the effect's Position, Distance and Shadow Bounds place, where they show in black at 50% (VectorCraft's own value);
+  the effect's Position, Distance and Shadow Bounds place, where they show in black at 50% (MOGA Vector's own value);
   the public
   [Create 3D vector artwork](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/create-3d-vector-artwork.html)
   page describes the shadows of all the lights appearing in a full render, while the preview shows one. With Shadows
-  off, no light casts a shadow. Low takes one sample a pixel, Medium 2 × 2 and High 3 × 3 (VectorCraft's own
+  off, no light casts a shadow. Low takes one sample a pixel, Medium 2 × 2 and High 3 × 3 (MOGA Vector's own
   values), at the effect's `resolution` or, without one, at Document Raster Effects Settings › Resolution. While a
   3D and Materials panel control is dragged and its preview differs from the document the drag began from, the canvas
   draws the Rendered 3D effects of that document at Low quality (one sample a pixel and draft shadow maps). A pattern
@@ -128,7 +128,7 @@ pages describe it.
   its image in that opacity and blending mode, as the shaded faces draw its surface. An object or group whose solids
   are all opaque in Normal blending draws one image with its shadows. When any solid is see-through or blended, each
   solid draws an image of its own, in the order of the fills and strokes, lit and shadowed as in the one image, and
-  with Shadows and Shading on, a light above 0% intensity, and the bounds of the solids' shadows (widened by the shadow's blur plus 5% of the solids' largest size, VectorCraft's own value) falling on the plane,
+  with Shadows and Shading on, a light above 0% intensity, and the bounds of the solids' shadows (widened by the shadow's blur plus 5% of the solids' largest size, MOGA Vector's own value) falling on the plane,
   the shadow plane draws first, in an image for each run of solids in the same opacity and blending mode, as the shaded
   faces draw the shadow. With Shading off, every light at 0% intensity, or those bounds missing the plane, no shadow
   plane is drawn. An effect on one fill or stroke under the same conditions draws the shadow plane in images of its own,
@@ -137,7 +137,7 @@ pages describe it.
   no shadow, and is left out of the image's mesh budget and choice between one image and several. In Extrude & Bevel and Inflate its faces still count toward the object's face limit. Its mesh points do not
   set the image's extent, but its shape still counts in the shared bounds the effect's projection uses, so it can
   change the image's size. The images of one
-  effect share the 16,777,216-pixel limit, and past 16 images (VectorCraft's own value) that effect draws its shaded
+  effect share the 16,777,216-pixel limit, and past 16 images (MOGA Vector's own value) that effect draws its shaded
   faces. An effect on each fill or stroke counts its own images and limits. With
   `background: white` and more than one image, one white rectangle goes behind them all. On one fill or stroke,
   the rectangle stays at that paint's position, followed by the plane images and solids' images. Revolve on a group draws
@@ -171,9 +171,9 @@ pages describe it.
   by another face gives its whole outline. Faces turned away from the viewer are included where the effect draws
   them (Draw Hidden Faces and the Wireframe surface of Extrude & Bevel (Classic)). Geometry effects after a 3D
   effect, on the object or on a fill or stroke, reshape the edges as they reshape the drawn art. Shadows are not
-  part of the wireframe. The paths have a 0.5 pt black stroke with round joins and no fill, which is VectorCraft's
+  part of the wireframe. The paths have a 0.5 pt black stroke with round joins and no fill, which is MOGA Vector's
   own choice. Rotate, Extrude & Bevel, their 3D (Classic) forms and Inflate outline a stroke before they turn or
-  extrude it, so a stroked shape gives the edges of both sides of its stroke. With VectorCraft's own option Trace
+  extrude it, so a stroked shape gives the edges of both sides of its stroke. With MOGA Vector's own option Trace
   Strokes as Single Lines beside the button (`wireframesTraceStrokesAsLines`, off by default),
   Rotate gives a stroked shape's own path, once and without arrowheads, and Extrude & Bevel and Inflate give the edges
   of the solid inside the path, so a stroked box gives the same nine edges as a filled one. An Extrude & Bevel or
@@ -185,7 +185,7 @@ pages describe it.
   when no selected object has a visible 3D effect.
 - **Export 3D Object** is a button in the panel, as the public
   [Export 3D vector artwork](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/export-3d-vector-artwork.html)
-  page describes; VectorCraft places it at the bottom of the panel. It adds each selected object that has a visible
+  page describes; MOGA Vector places it at the bottom of the panel. It adds each selected object that has a visible
   3D effect to Asset Export as a 3D asset, the same as
   Asset Export's own Export 3D Object (`assets.add3D` on the selection), selects their assets in the Asset
   Export panel and shows that panel, where the Format row and Export write the mesh files
@@ -212,7 +212,7 @@ normals and triangles, a mesh carries:
   flat toward the front or back; caps, walls and the edges between a bevel and a cap or wall stay hard. On Inflate's
   puffed front and back each corner takes the surface's own normal. The bevel settings shape its profile into a
   rounded curve or an ornamental one ([the help page](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/3d-materials-panel-options.html));
-  the smoothing rule and the 60° crease are VectorCraft's own.
+  the smoothing rule and the 60° crease are MOGA Vector's own.
 - **Texture coordinates** for every corner, each from 0 to 1, u to the right and v down, as glTF 2.0 places
   `TEXCOORD_0` (<https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html>). Caps, Rotate's plane and Inflate's
   front and back take each corner's art point, before any twist or taper, in the bounds of the whole object, which all
@@ -220,7 +220,7 @@ normals and triangles, a mesh carries:
   first point, as the distance over the contour's length, so the seam at the first point has corners at both 0 and 1,
   and v across the side from the front cap's edge to the back cap's. Revolve's side takes u around the sweep from its
   start and v along each contour of the profile; its end caps span the disk they close, and its cut sides take each
-  corner's profile point in the profile's bounds. An axis with no extent takes 0.5. These layouts are VectorCraft's
+  corner's profile point in the profile's bounds. An axis with no extent takes 0.5. These layouts are MOGA Vector's
   own.
 - **A part for each triangle**: `Front` (a front cap, Rotate's plane, Inflate's front), `Back`, `Side` (walls and
   Revolve's swept side), `FrontBevel`, `BackBevel`, `Cap` (Revolve's end caps) and `Cut` (the flat sides of a Revolve
@@ -266,8 +266,8 @@ bevel height. Other outlines can still fold where a bevel is wider than a narrow
 
 The public [Add custom bevel paths](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/add-custom-bevel-paths.html)
 page describes a custom bevel as one open path saved as a symbol in a bevels document, then listed in the Bevel menu.
-VectorCraft keeps its custom bevels in `Bevels.vectorcraft`, a native document next to the preferences (none on the
-web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is VectorCraft's own.
+MOGA Vector keeps its custom bevels in `Bevels.vectorcraft`, a native document next to the preferences (none on the
+web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is MOGA Vector's own.
 
 - **Edit Bevels…** under Bevel Shape in the 3D and Materials panel (`threeD.bevels.edit`) opens the file, and first
   creates it with one example bevel when it is missing.
@@ -277,7 +277,7 @@ web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is VectorCraft's o
   the bevel's width and down the page is along its height, whichever way the path is drawn. Points past its ends are
   held to them, curves are cut into straight lines, and a path is simplified to at most 64 points.
 - A custom bevel takes Width, Height, Repeat, Space, Bevel Inside and Bevel both sides like the built-in shapes.
-- The file is read when the app starts and again each time VectorCraft saves it; `threeD.bevels.reload` reads it
+- The file is read when the app starts and again each time MOGA Vector saves it; `threeD.bevels.reload` reads it
   again. A file larger than 64 MB is not read, at most 256 symbols are read, and a symbol that is not one open path,
   has more than 4,096 anchors, is cut into more than 8,192 straight lines, has ends that are not apart both across and down, or repeats an earlier name is listed
   in `skipped` by `threeD.bevels.list`.
@@ -322,12 +322,12 @@ How a facet carries its seam depends on the lights and the paint:
   or background shows there. Compared with the same art drawn at 3x and averaged down, away from the surface's outline
   and from places where the light changes sharply, a pixel drawn at 1:1 is opaque where the 3x art is opaque, and
   otherwise its alpha is within 3 levels. Inflate seen straight on with an opaque fill also has each color channel
-  within 3 levels (VectorCraft's own measure).
+  within 3 levels (MOGA Vector's own measure).
   In the composite, a facet that is one closed polygon whose edges do not cross is drawn over the underlay as one
   filled path, the facet and the outline of its round seam together, so a pixel at its edge is covered once and not
   by a fill and then by a stroke of the same color. Other facets keep a fill and a seam stroke. Turned to X 50°,
   Y 35° in an opaque fill, at most one color channel sample is more than 3 levels off the 3x art, and by at most 4
-  (VectorCraft's own measure).
+  (MOGA Vector's own measure).
 - Extrude & Bevel (Classic), Rotate (Classic) and Revolve (Classic): a path and a seam for every face; gradient and
   pattern faces seam only the base paint, and the shading and highlight layers cover the face alone. The Wireframe
   surface draws edges only, with no seam.
@@ -339,7 +339,7 @@ How a facet carries its seam depends on the lights and the paint:
   shared depth order takes its own underlay, and a face with a part of a mapped graphic keeps that part right after
   it. Faces in a gradient with transparent stops carry its opacity mask and are drawn without an underlay. At 1:1,
   away from the surface's outline, a pixel is opaque where the same art drawn at 3x and averaged down is opaque
-  (VectorCraft's own measure).
+  (MOGA Vector's own measure).
 
 A facet seen almost edge-on is a sliver, and a seam with mitered joins would reach past the solid as a thorn; a round
 one reaches no more than half its width past its facet. So where a facet has no neighbor (Rotate's plane, every
@@ -370,7 +370,7 @@ The rest is our reading:
   face outside it gives up its own face that comes first in the order of their depths, and the faces left are
   looked at afresh, as they may be a smaller ring or none. A face that is only in front of a face of a ring is
   still drawn after that face. Comparing the faces and looking for rings share one limit of 4,000,000 steps
-  (VectorCraft's own). Rings of a few faces take a few steps a face. A ring that is still a ring after it gives up
+  (MOGA Vector's own). Rings of a few faces take a few steps a face. A ring that is still a ring after it gives up
   a face is walked again, so a large ring can cost about the square of its faces (some 4,000 faces tangled at
   random reach the limit). The lists a ring is looked for in are made only when the steps left are at least a
   quarter of the pairs, so a solid whose comparing uses nearly all of the limit breaks its rings as before; and a
@@ -392,7 +392,7 @@ The rest is our reading:
 - A stroke whose outline takes more than 65,536 points, or whose solid takes more than 163,840 faces, is left out,
   and the fill's solid still draws.
 - The solids of one Extrude & Bevel or Inflate effect keep up to 163,840 faces together: the fill's and every
-  stroke's, and on a group or layer every member's (VectorCraft's own limit). The solids are built in order, and
+  stroke's, and on a group or layer every member's (MOGA Vector's own limit). The solids are built in order, and
   once their faces pass it no later solid is built: the object draws its source art, and applying or editing the
   effect, Export 3D Object and **Expand as Wireframes** report that the 3D surface is too complex. A stroke left
   out for its own limits does not count.
@@ -429,7 +429,7 @@ them all. The members stay editable: moving or editing one reshapes the solids. 
   meshes and the art of its placed documents, is refused.
 - An object with a 3D effect in a group or layer with geometry effects of its own draws its 3D art first, with its
   other effects in their listed order, and the effects of the group then reshape that art, its depth included. The
-  order is VectorCraft's own rule. The effects of the group run before the 3D effect when the group has a fill or
+  order is MOGA Vector's own rule. The effects of the group run before the 3D effect when the group has a fill or
   stroke of its own that paints, a Pathfinder effect, crop marks around its whole art (rather than around each copy
   that its Transform effect makes), a Vector Halftone or a 3D effect of its own, when it is a compound shape, when the
   3D art of its members would pass 262,144 objects, and when an effect of the group or of an object in it cannot be
@@ -445,7 +445,7 @@ group, a blend, an envelope, a repeat, a gradient mesh, an Intertwine, a placed 
 objects, groups or layers ([Apply and modify effects](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/apply-filter-effects/apply-and-modify-effects.html)),
 that a clipping mask hides everything outside its shape ([Clipping masks](https://helpx.adobe.com/illustrator/using/clipping-masks.html)),
 and that a blend is treated as one object ([Blending objects](https://helpx.adobe.com/illustrator/using/blending-objects.html)).
-How the solid is built from each is VectorCraft's own rule: it is built from what the object shows, as a group's
+How the solid is built from each is MOGA Vector's own rule: it is built from what the object shows, as a group's
 solids are ([Groups](#groups)), turned about one shared axis.
 
 - A clipping group (or a layer with a clipping mask) builds from its art inside the clipping path: each shape's fill
@@ -464,7 +464,7 @@ solids are ([Groups](#groups)), turned about one shared axis.
   is refused, and so is the group it expands into. When the effect does not take the mesh or the group it is in, such as
   a group that passes that limit with its other objects or holds a shape with too many points for a solid, the drawing
   stays flat, and the expanded pieces reach under their neighbors, as those of a mesh without a 3D effect do. These are
-  VectorCraft's own rules.
+  MOGA Vector's own rules.
 - An envelope builds from its bent art, and a repeat (grid, radial, mirror or Repeater) from its copies, cut to the
   boundary of a clipped Repeater. Expanding either leaves the effect on a group of that art, a clipping group for a
   clipped Repeater, which draws the same solid. Releasing either leaves the effect on a group of the source art, so the solid is that of the source.
@@ -474,7 +474,7 @@ solids are ([Groups](#groups)), turned about one shared axis.
   envelope or a repeat never does. The steps of a blend whose 3D effect builds nothing, for example because a key holds
   an image, knock each other out as the setting says too, and Expand and Release keep the setting. When a visible
   geometry effect such as Transform also reshapes such a blend, its steps don't knock each other out, and Expand and
-  Release turn Knockout Group off. A setting of Off stays Off. This is VectorCraft's own rule.
+  Release turn Knockout Group off. A setting of Off stays Off. This is MOGA Vector's own rule.
 - A symbol instance builds from its symbol's art where the instance places it. Redefining the symbol reshapes the
   solid. An instance of a symbol that is not in the document, a symbol that holds an instance of itself, or art
   nested more than 64 levels deep is refused.
@@ -502,7 +502,7 @@ solids are ([Groups](#groups)), turned about one shared axis.
   own and neither the image nor a group holding it inside the clipping group has effects. A clipping path hides
   everything outside its shape ([the help page](https://helpx.adobe.com/illustrator/using/clipping-masks.html)). An
   image that the clips show any part of is refused. Resolving one effect's art cuts image frames to clipping paths at
-  most 1,024 times (VectorCraft's own limit); past that, the art is refused.
+  most 1,024 times (MOGA Vector's own limit); past that, the art is refused.
 
 ## Rotate
 
@@ -546,7 +546,7 @@ Untouched axes retain their original precision; only a changed axis is rounded t
 and Page Down change Z while preserving fractional X and Y values.
 In the 3D and Materials panel, a drag is one undo step when the pointer is released, and the cube is off while the
 selected effects hold different rotations. The cube's 0.5° per point of drag, Escape during a drag and its keyboard
-steps are VectorCraft's own.
+steps are MOGA Vector's own.
 
 ## Perspective
 
@@ -574,7 +574,7 @@ remain available; the list shows **Custom** whenever the effective lighting matc
 presets, including when there is more than one light. An equivalent explicit single light is
 recognized too. Reset all returns to Standard. Preview, Cancel and Undo work as for other options.
 
-These are original VectorCraft settings based on the public preset names and directions. Adobe's
+These are original MOGA Vector settings based on the public preset names and directions. Adobe's
 documentation does not publish numeric rigs; the values are not copied from its software or files
 and are not claimed to reproduce its presets exactly. Standard retains the existing default.
 
@@ -616,7 +616,7 @@ is drawn larger, above the others.
 
 The widget sends the same settings as the Rotation, Height and Light behind the object controls
 (`effect.setParams`); there is no command of its own. The sphere's look, the 0.1° rounding and the arrow keys
-are VectorCraft's own. The options dialogs of Extrude & Bevel, Revolve, Inflate and Rotate keep the light rings
+are MOGA Vector's own. The options dialogs of Extrude & Bevel, Revolve, Inflate and Rotate keep the light rings
 on the artboard instead.
 
 The Lighting tab of Extrude & Bevel (Classic), Revolve (Classic) and Rotate (Classic) has the same sphere, in
@@ -624,7 +624,7 @@ the options dialog as well as in the panel, while the surface is Diffuse or Plas
 [lighting options](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=272) of
 the classic 3D dialogs describe. Their lights have no color, so every sun is white. The light rings on the
 artboard stay available in the dialog. **Add Light** adds a light at the front center of the sphere (Rotation
-0°, Height 90°) with 80% Intensity, VectorCraft's own value, and **Delete Light** removes the selected light and
+0°, Height 90°) with 80% Intensity, MOGA Vector's own value, and **Delete Light** removes the selected light and
 is unavailable while one light is left.
 
 ### Light settings
@@ -653,7 +653,7 @@ shading is exactly as before.
 ### Environment
 
 Below Ambient Light, the Lighting tab of Revolve, Extrude & Bevel, Inflate and Rotate sets the surroundings the
-surface reflects. The environments, their names, the ranges and the defaults are VectorCraft's own. Every environment
+surface reflects. The environments, their names, the ranges and the defaults are MOGA Vector's own. Every environment
 is computed; none is an image file. In the 3D and Materials panel the three settings stand in a frame of their own.
 
 | Option | |
@@ -722,14 +722,14 @@ Our reading, for the shadow the shaded faces show (Render Settings › Rendered 
 
 The public [3D and Materials panel options](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/3d-materials-panel-options.html)
 page lists Properties on the Materials tab, which set how rough and how metallic a surface is, each from 0 to 1.
-In VectorCraft the Materials tab of the 3D and Materials panel shows them under **Properties** as two sliders,
+In MOGA Vector the Materials tab of the 3D and Materials panel shows them under **Properties** as two sliders,
 **Roughness** and **Metallic**, for Extrude & Bevel, Revolve, Inflate and the Plane type (Rotate). Each change is
 one undo step and applies to every selected 3D object. A Roughness or Metallic the selected objects hold with
 different values is shown blank with its reset dot filled, as the panel's other mixed numbers are. A typed or
 dragged value or a reset sets it on all of them, and each object keeps its own value of the other property.
 The 3D (Classic) effects have no material.
 
-These rules are VectorCraft's own:
+These rules are MOGA Vector's own:
 
 - The defaults are Roughness 1 and Metallic 0. With them and the default environment the surface is drawn exactly as
   before Roughness and Metallic existed.
@@ -797,7 +797,7 @@ warning: its surfaces show the material's own maps.
   an unlit material becomes emitted light, which the export result reports. A see-through material has
   `opacityMode` `presence`, so its opacity fades its highlights and emitted light too, as glTF's alpha does.
 - The base color picture, the roughness and metallic picture and a normal map made of a height map are at most 4096
-  pixels along a side; larger maps are scaled down with a warning, which is VectorCraft's own rule.
+  pixels along a side; larger maps are scaled down with a warning, which is MOGA Vector's own rule.
 - An unlit material keeps its roughness and metallic factors in glTF only. USD writes `inputs:metallic` as 1 and no
   roughness, so that the surface reflects no light, and the MTL file writes `illum 0` without `Pr` and `Pm`.
 - OBJ, USDA and USDZ leave out maps that have no effect on the surface, without a warning: every map of an unlit
@@ -811,14 +811,14 @@ warning: its surfaces show the material's own maps.
   strength are drawn into the pictures. A mirrored texture is drawn with its mirror image beside it, at most 4096 pixels
   along a side; a larger one is scaled down with a warning. An opacity map is a picture with a number of its own. The
   ambient occlusion map, and the edge pixels a clamped texture extends past its picture, are left out with a warning.
-  These are VectorCraft's own rules.
+  These are MOGA Vector's own rules.
 - glTF export is refused when a material whose alpha mode is Mask lies on art that is not opaque. OBJ, USDA and USDZ
   export it.
 - The pictures of one asset take at most 128 MiB, and so does a whole `.gltf` file, which holds them as base64.
   In OBJ, USDA and USDZ, materials with equal maps share their pictures, and a shared picture counts once. There the
   PNG maps prepared for the pictures also take at most 128 MiB, and the pictures hold at most 536,870,912 pixels; an OBJ
   has a base color picture for each color of the art. Drawing the pictures takes at most 2,147,483,648 pixels, which
-  count a picture again when another color or factor gives an equal one. These limits are VectorCraft's own. When an
+  count a picture again when another color or factor gives an equal one. These limits are MOGA Vector's own. When an
   asset passes one, an export that drew gradients or patterns without graphics, or laid them out under the graphics or
   the mapped art of a side, is made again with those in one color and a warning. A gradient or pattern under the
   graphics of a flat face is part of that face's picture, and the second export does not force it to one color. The export
@@ -843,7 +843,7 @@ when saved in the drawing or exported as a ZIP material package. No provider acc
 The public [Map artworks on 3D object](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/map-artwork-on-3d-objects.html)
 page describes graphics: art kept with the document and placed on single surfaces of a 3D object, and the
 [3D and Materials panel options](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/3d-materials-panel-options.html)
-page lists Graphics and Add Materials and Graphics on the Materials tab. VectorCraft maps graphics onto
+page lists Graphics and Add Materials and Graphics on the Materials tab. MOGA Vector maps graphics onto
 Extrude & Bevel's front and back caps and its side (its walls and bevels), the plane of the Plane type (Rotate),
 the swept side of Revolve, which the public page's example of a label on a bottle describes, and Inflate's puffed
 front and back.
@@ -872,7 +872,7 @@ front and back.
   and while a geometry effect (such as Transform) comes after the 3D effect. A press on the canvas while its
   context menu is open only closes the menu and does not grab a handle.
 
-These rules are VectorCraft's own:
+These rules are MOGA Vector's own:
 
 - A graphic is drawn on the visible face of each of the object's solids (a fill's, and a stroke's outline),
   turned, foreshortened by the perspective and twisted and tapered with the face, and clipped to it. It is shaded
@@ -1009,7 +1009,7 @@ nearer the cap.
 
 Revolve (Classic) has a surface for each part of the profile between corner anchors; smooth anchors do not divide a
 part ([Mapping artwork to 3D objects](https://ptgmedia.pearsoncmg.com/images/9780321713063/appendix/99_RWILLOCS5_appxC_v2_lores.pdf#page=35)).
-The order, the seam and the sizes below are VectorCraft's own:
+The order, the seam and the sizes below are MOGA Vector's own:
 
 - The parts are numbered along the path from its first anchor, contour by contour, and the members of a group follow in
   turn. After Reverse Path Direction, an open path's profile surfaces are listed in reverse order. For a closed path,
@@ -1053,7 +1053,7 @@ The order, the seam and the sizes below are VectorCraft's own:
   into straight pieces, may also take at most 400,000 points together, and commands refuse art past it. Export 3D Object
   counts them apart: 400,000 path elements for the maps on the caps together, 400,000 points for the maps on walls,
   bevels and Revolve's side together, and 400,000 path elements for each map there. The limits and the shading of the
-  mapped art are VectorCraft's own.
+  mapped art are MOGA Vector's own.
 
 ## Parameters (`effect.apply`, `effect.setParams`)
 
@@ -1100,7 +1100,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
   above 0 ([3D and Materials panel](#3d-and-materials-panel)).
   Graphics map onto planar faces, Extrude & Bevel's side as one surface unrolled flat, and Revolve's side and
   Inflate's puffed front and back only ([Graphics](#graphics)).
-- The bevel shapes and their names are our own. Custom bevels come from VectorCraft's own bevels file
+- The bevel shapes and their names are our own. Custom bevels come from MOGA Vector's own bevels file
   ([Custom bevels](#custom-bevels)) and are cut into straight lines.
 - Shaded vector faces are drawn with a painter's algorithm. This covers Rendered too when it falls back to shaded
   faces; a Rendered image is drawn with a depth buffer. Faces of a closed solid turned away are left out, and the
@@ -1117,7 +1117,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
 - Curves are followed within 1/2000 of the shape's size (at least 0.05 pt), so a small curve takes a few points
   and a large one up to 32. Extrude & Bevel and Inflate take up to 65,536 outline points and 163,840 faces for each
   solid (a stroke's outline is counted on its own), and Rotate (which only turns the outline) takes 65,536 points.
-  These limits are VectorCraft's own values. Before any point is sampled, Extrude & Bevel counts the faces its walls,
+  These limits are MOGA Vector's own values. Before any point is sampled, Extrude & Bevel counts the faces its walls,
   bevels and caps need, and Inflate counts the faces of its sides; when they do not fit, every curve of the shape
   takes fewer pieces, down to 4 (a curve that needs fewer takes fewer). A shape that does not fit at 4 pieces a
   curve is refused because the 3D surface is too complex. Inflate counts the faces of its front and back as it
@@ -1136,7 +1136,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
   side walls and of its front and puffed back where they meet the outline, within the sampling tolerance there;
   the inside of a puffed surface stays flat facets. A piece of curve that does not fit after 8 halvings, the
   curves past 1,048,576 for one solid, and the cells' edges left once Inflate has looked at 4,194,304 edges of
-  the outline to find them, stay straight. The tolerances and limits are VectorCraft's own values.
+  the outline to find them, stay straight. The tolerances and limits are MOGA Vector's own values.
 - Inflate also limits the work of filling its grid, which grows with the outline's points times the grid cells its
   outline crosses. An outline of tens of thousands of points that crosses nearly every cell (a comb of 4,000 teeth
   across the shape) is refused because the 3D surface is too complex; a closed path of 65,536 points round a
@@ -1150,7 +1150,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
   face that darkens gets black over it, multiplied and overprinting, so a spot color stays on its own plate. The
   checkbox is unavailable while Shading Color is Custom
   ([Preserve Spot Color](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=260)); how
-  the faces are shaded with it is VectorCraft's own. The Black Overprint shading color keeps each face's paint and
+  the faces are shaded with it is MOGA Vector's own. The Black Overprint shading color keeps each face's paint and
   draws the shading over it as overprinting black, without the highlight. The shading is on the black plate in
   Separations Preview and PDF output. Their Rotation tab has the track cube
   ([Track cube](#track-cube)). Extrude & Bevel (Classic) and Revolve (Classic) take Map Art

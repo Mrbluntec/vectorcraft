@@ -83,7 +83,7 @@ struct WindowsClipboardFocus;
 #[cfg(any(windows, test))]
 impl egui::plugin::Plugin for WindowsClipboardFocus {
     fn debug_name(&self) -> &'static str {
-        "VectorCraft clipboard focus"
+        "MOGA Vector clipboard focus"
     }
 
     fn on_end_pass(&mut self, ui: &mut egui::Ui) {

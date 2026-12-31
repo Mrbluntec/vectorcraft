@@ -92,7 +92,7 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     };
     // Learn follows the presets, which stand right under New and Open as in production 0.24.1.
     let start = StartScreen::column_with_recent_views(&mut app.ui.home_view, &recent)
-        .title(tl!("Welcome to VectorCraft"))
+        .title(tl!("Welcome to MOGA Vector"))
         .subtitle(tl!("Vector illustration — fast, open, scriptable."))
         .new_label(tl!("New file"))
         .open_label(tl!("Open"))
@@ -116,7 +116,7 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     }
 }
 
-/// VectorCraft's heading for the Home screen's recent files, "Recent Files", over the framework's "Recent". Outside
+/// MOGA Vector's heading for the Home screen's recent files, "Recent Files", over the framework's "Recent". Outside
 /// English, a language whose catalog does not translate it keeps the framework's translation.
 // Workaround for craft-libs#4890: once the craft-libs pin includes it, the start screen's `recent_title` heads the
 // list, and this word row is removed.

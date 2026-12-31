@@ -27,7 +27,7 @@ pub(crate) struct BandForm {
     pub width: f64,
     /// How many bands there are: one for each run of points between blank cells that aren't all in one place.
     pub count: usize,
-    /// Whether VectorCraft draws a run as a thin line without a band: two or more points that are all in one place, or
+    /// Whether MOGA Vector draws a run as a thin line without a band: two or more points that are all in one place, or
     /// any run of a graph with too many points for bands ([`GraphSpec::draws_filled_lines`]), which `count` still counts
     /// for the art of other files.
     pub thin_line: bool,

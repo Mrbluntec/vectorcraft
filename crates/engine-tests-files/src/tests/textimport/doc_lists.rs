@@ -163,7 +163,7 @@ fn doc_list_overrides_count_on_and_take_their_own_starts_and_levels() {
 }
 
 /// `fLegal` writes the numbers in Arabic digits except those in two digits, and `fNoRestart` with a limit of
-/// 0 keeps a level counting. A marker that no VectorCraft list has is text, with a tab after it.
+/// 0 keeps a level counting. A marker that no MOGA Vector list has is text, with a tab after it.
 #[test]
 fn doc_list_levels_can_be_legal_and_go_on_counting() {
     let levels = vec![

@@ -1,5 +1,5 @@
 # Release pipeline: every push to `release` builds signed installers for every platform and
-# creates or updates the draft GitHub Release "VectorCraft v<version>". See docs/releasing.md.
+# creates or updates the draft GitHub Release "MOGA Vector v<version>". See docs/releasing.md.
 name: Release
 
 on:
@@ -142,7 +142,7 @@ jobs:
       # Build and sign the Flatpak OCI layout, but push it only from the flatpak-oci job below.
       stage-flatpak-oci: true
       app-name: vectorcraft
-      app-title: VectorCraft
+      app-title: MOGA Vector
       macos-runner: macos-15
       macos-split-build: true
       craft-fonts-ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c

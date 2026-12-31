@@ -5,9 +5,9 @@ Art from before draws the same lines, with the angle's sign changed in the dialo
 - Documents, templates, libraries, the clipboard and recovery files: document version 5. An earlier document's angles are negated when it opens, in its layers, symbols, patterns, graph designs, opacity masks, Shaper edits, type paths, Repeaters, graphic styles and brushes.
 - Graphic style libraries (`.vcstyles`): file version 4.
 - Actions in action set files and the preferences: a step that applies a Scribble is saved with its angle clockwise, as earlier versions play it, and negated when it is read. An `effect.setParams` step from before gets `scribbleAngle: "clockwise"`, which turns the angle when the effect it changes is a Scribble.
-- `.ai` and EPS editing data: the file's angle now counts the same way as the effect, so 30° there opens as 30° and is saved as 30°. Data VectorCraft wrote without the `%%VectorCraftScribbleAngles` comment has the angle clockwise and opens with it negated.
+- `.ai` and EPS editing data: the file's angle now counts the same way as the effect, so 30° there opens as 30° and is saved as 30°. Data MOGA Vector wrote without the `%%VectorCraftScribbleAngles` comment has the angle clockwise and opens with it negated.
 
-A file saved as file version 4 or earlier holds the angle clockwise. An earlier VectorCraft that reads a version 5 or 6 file or a `.vcstyles` file saved here, or plays an `effect.setParams` step saved here that sets a Scribble's angle, slopes the lines the other way.
+A file saved as file version 4 or earlier holds the angle clockwise. An earlier MOGA Vector that reads a version 5 or 6 file or a `.vcstyles` file saved here, or plays an `effect.setParams` step saved here that sets a Scribble's angle, slopes the lines the other way.
 
 Tests
 

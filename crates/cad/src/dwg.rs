@@ -4,7 +4,7 @@
 //!
 //! Each conversion runs in a child process once the program has called [`use_own_worker`] (and
 //! [`serve_if_asked`] first thing in `main`), so a damaged file that makes the DWG reader abort
-//! ends that process, not VectorCraft. Without a worker the conversion is refused, unless
+//! ends that process, not MOGA Vector. Without a worker the conversion is refused, unless
 //! [`allow_in_process`] was called (tests). Web builds answer that DWG can't be read or written
 //! there.
 
@@ -174,7 +174,7 @@ pub fn unreadable(bytes: &[u8]) -> Option<String> {
         }
     };
     Some(format!(
-        "this drawing is {named}, a DWG version VectorCraft can't read: save it from the CAD app as a DXF, or as a DWG from R10 to 2018, and open that"
+        "this drawing is {named}, a DWG version MOGA Vector can't read: save it from the CAD app as a DXF, or as a DWG from R10 to 2018, and open that"
     ))
 }
 
@@ -468,11 +468,11 @@ pub fn left_out_warning(left_out: &craft_dwg::Unwritten, files: usize) -> Option
     })
 }
 
-/// craft-dwg's message or note on reading a DWG, in VectorCraft's words.
+/// craft-dwg's message or note on reading a DWG, in MOGA Vector's words.
 fn worded(message: &str) -> String {
     message
-        .replace("accepted by this bridge", "VectorCraft opens")
-        .replace("types this bridge can't preserve", "types VectorCraft can't read")
+        .replace("accepted by this bridge", "MOGA Vector opens")
+        .replace("types this bridge can't preserve", "types MOGA Vector can't read")
         .replace("; saving over the original file would lose them", "")
 }
 
@@ -832,9 +832,9 @@ mod tests {
     #[test]
     fn messages_name_what_vectorcraft_does() {
         let m = worded("DWG: the file is 9.9 MB, larger than the 1.0 MB accepted by this bridge");
-        assert_eq!(m, "DWG: the file is 9.9 MB, larger than the 1.0 MB VectorCraft opens");
+        assert_eq!(m, "DWG: the file is 9.9 MB, larger than the 1.0 MB MOGA Vector opens");
         let n = worded("DWG: 2 objects of types this bridge can't preserve were left out (X × 2); saving over the original file would lose them");
-        assert_eq!(n, "DWG: 2 objects of types VectorCraft can't read were left out (X × 2)");
+        assert_eq!(n, "DWG: 2 objects of types MOGA Vector can't read were left out (X × 2)");
     }
 
     #[test]

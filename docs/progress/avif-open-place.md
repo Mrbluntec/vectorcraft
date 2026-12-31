@@ -2,7 +2,7 @@
 
 AVIF images open and place from `.avif`, linked or embedded, as the [supported file formats](https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats-in-illustrator.html) page lists AV1 Image for Open and Place. AV1-coded single pictures and grids at 8 to 12 bits are read, with an alpha image, and the container's crop, rotation and mirror are applied. craft-image-codecs decodes them in the engine's default `avif` feature.
 
-VectorCraft's own rules:
+MOGA Vector's own rules:
 
 - An RGB ICC profile is converted to sRGB with the relative colorimetric intent, or with its perceptual table when it has none for that intent. A grid without color information takes its first tile's profile. Without a profile that converts, the `nclx` box's BT.709, linear or sRGB curve and its Display P3 or BT.2020 primaries are converted.
 - PQ and HLG images are clipped at SDR reference white, and their ICC profile is not applied.

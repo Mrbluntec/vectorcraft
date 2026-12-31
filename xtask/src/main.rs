@@ -108,7 +108,7 @@ commands:
                   show where test corpora live; --download fetches PngSuite into corpus/pngsuite,
                   --affinity the pinned public Affinity documents into corpus/affinity, --scripts
                   the pinned public scripts of xtask/script-corpus.txt into corpus/scripts
-  bundle          build dist/VectorCraft.app (macOS) with assets/app-icon/vectorcraft.icns
+  bundle          build dist/MOGA Vector.app (macOS) with assets/app-icon/vectorcraft.icns
   font-folder [--packaged] <dest> [<program>...]
                   write the font folder desktop packages install beside the program into <dest>:
                   the assets/fonts faces other than Source Sans 3 Regular, and the faces of the
@@ -1370,7 +1370,7 @@ mod tests {
 
     /// Creates a workspace of path-only crates and returns it with its `cargo metadata`.
     /// The binary-only `app` depends on `lib`, and both depend on `shared`. Only `app` enables
-    /// `shared`'s `extra` feature, as VectorCraft's apps do for the crates they share with the libraries.
+    /// `shared`'s `extra` feature, as MOGA Vector's apps do for the crates they share with the libraries.
     /// Only the `cdylib` crate `plugin` enables `shared`'s `plug` feature. Omitting either `app` or
     /// `plugin` from the doctest command changes `shared`'s features and forces a rebuild.
     fn doctest_workspace() -> (tempfile::TempDir, serde_json::Value) {

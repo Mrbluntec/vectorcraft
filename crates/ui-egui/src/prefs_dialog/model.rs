@@ -218,7 +218,7 @@ fn agents_page(live: &mut Live<'_>, ui: &mut egui::Ui) -> bool {
 
 /// The framework's Agents page over the agent settings in the draft. With the suite's `AI-MCP` flag the ArtCraft
 /// Launcher's switch decides and the page shows the link, the folders and the closed-app choice. Without it, Let AI
-/// agents use this window ([`crate::agents::CONNECT_AGENTS`], VectorCraft's own consent) comes first, under a line that
+/// agents use this window ([`crate::agents::CONNECT_AGENTS`], MOGA Vector's own consent) comes first, under a line that
 /// says what it does, then the page's Allow Agent Control (a veto either way) and Control Port. A pass driven by the
 /// agent link or the control channel (a simulated click or key) changes none of them: an agent can't grant itself
 /// access. Returns whether the draft changed.
@@ -232,7 +232,7 @@ fn agent_settings(live: &mut Live<'_>, ui: &mut egui::Ui) -> bool {
     let mut changed = false;
     if !mcp_flag {
         Text::new(tl!(
-            "While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/VectorCraft."
+            "While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/MOGA Vector."
         ))
         .shade(Shade::Muted)
         .show(ui);
@@ -302,7 +302,7 @@ const UNREAD: [&str; 4] = ["scratchPrimary", "scratchSecondary", "copyAicb", "ai
 
 /// The note under a setting the desktop app reads once, when it starts.
 fn applies_at_start() -> String {
-    tl!("Applies the next time VectorCraft starts.").to_string()
+    tl!("Applies the next time MOGA Vector starts.").to_string()
 }
 
 /// The search text of the row `key` labeled `english`: the label, the key, its section's title in the interface's
@@ -503,7 +503,7 @@ impl Live<'_> {
                 let automatic = if self.app.desktop_keeps_frame {
                     tl!("On this desktop, Automatic uses the desktop's title bar.")
                 } else {
-                    tl!("On this desktop, Automatic uses VectorCraft's title bar.")
+                    tl!("On this desktop, Automatic uses MOGA Vector's title bar.")
                 };
                 vec![automatic.to_string(), applies_at_start()]
             }

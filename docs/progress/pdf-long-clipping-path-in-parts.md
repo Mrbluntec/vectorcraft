@@ -2,7 +2,7 @@
 
 Some PDF renderers draw a path within a limit of about four million pixels along its outline and drop the end of a longer one. At high resolutions, such a renderer leaves out whole areas of a long fill or stroke, and of the art under a long clipping path. A detailed trace or a hatch can have such a path, and so can the image that Flatten Transparency makes of a detailed page.
 
-PDF export and File › Print write a path whose outline is longer than 125,000 pt, counted across and down the page where the page shows the path, in several parts. Each part is within the limit up to 2400 dpi. Neighboring parts overlap, by at least 4 pt for fills and clipping paths, so no paper shows between them. Within the overlap, a viewer that antialiases draws the edges of the path a fraction of a pixel heavier. The lengths are VectorCraft's own.
+PDF export and File › Print write a path whose outline is longer than 125,000 pt, counted across and down the page where the page shows the path, in several parts. Each part is within the limit up to 2400 dpi. Neighboring parts overlap, by at least 4 pt for fills and clipping paths, so no paper shows between them. Within the overlap, a viewer that antialiases draws the edges of the path a fraction of a pixel heavier. The lengths are MOGA Vector's own.
 
 - A fill with an opaque color, or an opaque linear or radial gradient, is painted once for each part.
 - A stroke with such a paint is painted as several strokes. The outline of a stroke goes along both sides of its path. A contour that is too long for one stroke is cut into pieces that run over each other, and the joins, caps and dashes stay where they are.

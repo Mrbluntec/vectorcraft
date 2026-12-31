@@ -4,7 +4,7 @@ Such a compound path now comes in as the drawn looks of all its parts. Paths tha
 
 A compound path that is a clipping path is read as before.
 
-[Compound paths](https://helpx.adobe.com/illustrator/using/combining-objects.html) describes how the paths of a compound path share one appearance. Which looks are joined is VectorCraft's own rule.
+[Compound paths](https://helpx.adobe.com/illustrator/using/combining-objects.html) describes how the paths of a compound path share one appearance. Which looks are joined is MOGA Vector's own rule.
 
 Tests in `crates/eps-read/src/import/ai`
 

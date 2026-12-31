@@ -14,7 +14,7 @@ reviewed by a native speaker (25 on 2026-12-08, 6 on 2026-12-19).
   @newsbaba24x7 with AI assistance, plus 145 rows whose
   English the other Tamil Craft catalogs already translate.
 - The other 4,285 rows (mostly status and error messages) are AI-assisted translations from
-  the plain meaning of the English, clean room, using VectorCraft's source to tell what each
+  the plain meaning of the English, clean room, using MOGA Vector's source to tell what each
   string means on screen. No other product's localisation or string table was consulted.
 - Radhika and Mohan Raj, native speakers, reviewed the catalog in the running app (2026-11-15);
   coverage tests alone do not establish translation quality.

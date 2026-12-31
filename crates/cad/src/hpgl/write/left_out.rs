@@ -102,7 +102,7 @@ pub(super) fn draws(doc: &Document, brushes: &BrushLookup, n: &Node, nest: u32, 
 }
 
 /// How many objects of symbol art one plot copies to see what instances with changes of their own draw.
-/// An instance whose art goes past that counts as drawing nothing. It is VectorCraft's own limit.
+/// An instance whose art goes past that counts as drawing nothing. It is MOGA Vector's own limit.
 pub(super) const MAX_INSTANCE_COPIES: usize = if cfg!(test) { 1_000 } else { 100_000 };
 
 /// The symbol art that the search of one plot, all of one document, has looked at and can still copy.

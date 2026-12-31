@@ -6,17 +6,17 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python3 - <<'PYEOF'
 import yaml
 manifests = []
-for name in ("ai.storyteller.vectorcraft.yml", "ai.storyteller.vectorcraft.bundle.yml"):
+for name in ("ec.moga.vector.yml", "ec.moga.vector.bundle.yml"):
     with open("packaging/linux/flatpak/" + name) as source:
         manifest = yaml.safe_load(source)
-    assert manifest["id"] == "ai.storyteller.vectorcraft" and manifest["command"] == "vectorcraft", name
+    assert manifest["id"] == "ec.moga.vector" and manifest["command"] == "vectorcraft", name
     manifests.append(manifest)
 for key in ("runtime", "runtime-version", "sdk", "finish-args"):
     assert manifests[0][key] == manifests[1][key], f"Flatpak manifests disagree on {key}"
 # `vectorcraft-cli mcp` opens the closed app through the host, then reaches its loopback port from its own sandbox.
 for permission in ("--talk-name=org.freedesktop.Flatpak", "--share=network"):
     assert permission in manifests[0]["finish-args"], f"Flatpak manifests lack {permission}"
-print("VectorCraft package identity ok")
+print("MOGA Vector package identity ok")
 
 # The macOS bundle's AppleScript dictionary. scripting.sh checks it in the bundle against the system's DTD.
 import plistlib
@@ -27,7 +27,7 @@ assert plist.get("NSAppleScriptEnabled") is True, "Info.plist.in does not turn A
 dictionary = plist["OSAScriptingDefinition"]
 root = xml.etree.ElementTree.parse("crates/ui-egui/src/apple_events/" + dictionary).getroot()
 assert root.tag == "dictionary" and root.find("suite/command") is not None, f"{dictionary} has no commands"
-print("VectorCraft scripting dictionary ok")
+print("MOGA Vector scripting dictionary ok")
 
 # A pull request's tests start only through start-ci.yml, which waits for the review threads. A new workflow either
 # uses it or, when it is a check of a minute or two that builds no part of the app, goes on this list.

@@ -2,7 +2,7 @@
 
 With `textAs: "outlines"`, a symbol whose type has neither a fill nor a stroke keeps its definition and its instances, unless an instance or a group around the type paints it. Such type draws nothing on the page, so its instances no longer become page art. Tests: `a_symbol_whose_type_has_no_paint_stays_with_type_asked_for_as_outlines`, `a_slots_type_has_its_characters_paints_unless_something_else_paints_it`.
 
-The opaque drawn look that stays beside hidden or locked type is hidden and locked with it, also when the file writes that state after the look. This is VectorCraft's own rule, the same one it has for a look with transparency. A Visibility variable bound to the type is bound to that look too, so a data set shows and hides both. Tests: `the_opaque_look_beside_hidden_locked_type_is_hidden_and_locked`, `variable_bindings_take_objects_of_their_kind`.
+The opaque drawn look that stays beside hidden or locked type is hidden and locked with it, also when the file writes that state after the look. This is MOGA Vector's own rule, the same one it has for a look with transparency. A Visibility variable bound to the type is bound to that look too, so a data set shows and hides both. Tests: `the_opaque_look_beside_hidden_locked_type_is_hidden_and_locked`, `variable_bindings_take_objects_of_their_kind`.
 
 An instance of a dynamic symbol leaves out, with a warning, a change to type whose opaque drawn look shows beside it, as the look would show without the change. Test: `an_instance_leaves_out_a_change_to_type_with_its_drawn_look_beside_it`.
 

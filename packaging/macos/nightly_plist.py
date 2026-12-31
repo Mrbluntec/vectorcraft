@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.vectorcraft.nightly"
+IDENTIFIER = "ec.moga.vector.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 # The ArtCraft Launcher accepts no scripting dictionary in the Nightly bundle, so its plist names none.
 SCRIPTING = ("NSAppleScriptEnabled", "OSAScriptingDefinition")
@@ -35,10 +35,10 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS + SCRIPTING:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="VectorCraft Nightly",
-        CFBundleName="VectorCraft Nightly",
+        CFBundleDisplayName="MOGA Vector Nightly",
+        CFBundleName="MOGA Vector Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="VectorCraft",
+        CFBundleExecutable="MOGA Vector",
         CFBundleIconFile="vectorcraft-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],

@@ -10,7 +10,7 @@
 //!
 //! A shape that does not read level is tried at the turns its straight edges give ([`turns`]), first
 //! along the longer side of its box and then across it if still unread.
-//! These rules are VectorCraft's own.
+//! These rules are MOGA Vector's own.
 
 use std::cell::LazyCell;
 use std::collections::hash_map::Entry;

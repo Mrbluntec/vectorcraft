@@ -8,13 +8,13 @@
 //!   down when their left and right boundaries are nearly identical, and differ by at most 3
 //!   (<https://download.microsoft.com/download/0/b/e/0be8bdd7-e5e8-422a-abfd-4342ed7ad886/word97-2007binaryfileformat(doc)specification.pdf>).
 //!   All cells of a set are compared with its first one. The RTF specification names no such distance, and
-//!   that an RTF file has the same one is VectorCraft's own rule.
+//!   that an RTF file has the same one is MOGA Vector's own rule.
 //! - A cell that continues no set keeps its contents, and the cells after it can continue the set that it
 //!   starts.
 //! - A deleted cell starts no set: the cell after it starts the rest of a set merged across. The first cell
 //!   of a set merged across that the set above covers, with the edges of all its cells, stays in it when it
 //!   is deleted, so that the set goes on below. A row whose cells are all deleted is no row of its table:
-//!   the cells above and below it are next to each other. These are VectorCraft's own rules.
+//!   the cells above and below it are next to each other. These are MOGA Vector's own rules.
 
 /// The most twips between the edges of cells that are merged down.
 const NEAR: i32 = 3;

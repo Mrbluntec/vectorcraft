@@ -462,7 +462,7 @@ mod tests {
             with_free(Some(SPARE_MEMORY), None, || {
                 assert!(b.node(&n, Affine::IDENTITY, &mut Vec::new(), false, 0).is_none());
             });
-            assert!(b.warnings.iter().any(|w| w.contains("objects beyond the document range VectorCraft supports")));
+            assert!(b.warnings.iter().any(|w| w.contains("objects beyond the document range MOGA Vector supports")));
             assert!(b.finish().is_ok());
             with_free(Some(SPARE_MEMORY + MIB), None, || {
                 assert!(b.node(&group, Affine::IDENTITY, &mut Vec::new(), false, 0).is_some());

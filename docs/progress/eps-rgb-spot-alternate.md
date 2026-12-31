@@ -6,6 +6,6 @@ At Level 3, a gradient that mixes a spot color with CMYK or gray stops, or with 
 
 A Classic gradient of spot colors that all have an RGB alternate shows two neighboring inks printed over each other at both levels, as the canvas and PDF export do. At Level 2 the bands have those colors in RGB. Halfway from RGB 0, 0, 0.3 to RGB 0, 0.3, 0 the color is 0.25, 0.325, 0.325. A Classic gradient that EPS writes without its spot inks shows the overlap of two neighboring spot colors in CMYK too, when either is defined in CMYK. A DeviceN space with a CMYK alternate mixes the ink amounts of its stops evenly.
 
-The alternate stays CMYK in a CMYK document, in an export that writes RGB colors as CMYK (the default of `document.exportEps`), and for a spot color named Cyan, Magenta, Yellow or Black, which prints on that process plate. These rules are VectorCraft's own.
+The alternate stays CMYK in a CMYK document, in an export that writes RGB colors as CMYK (the default of `document.exportEps`), and for a spot color named Cyan, Magenta, Yellow or Black, which prints on that process plate. These rules are MOGA Vector's own.
 
 Tests: `crates/eps/src/tests.rs`.

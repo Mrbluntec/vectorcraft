@@ -2,14 +2,14 @@
 
 > **Last reviewed:** 2026-12-23 · **Last updated:** 2026-12-23 · **Change:** minor (3D and depth figures from the scored pass of 2026-12-23; previously: 3D summary: what's left names base and Substance materials and shadows from lights after the first, and no longer lists angular cut caps, which Revolve's Cap closes, #8312; scores and estimates unchanged; previously: Twist: a strongly twisted path joins its pieces without kinks, #7069; scores and estimates unchanged; previously: Extrude & Bevel, Inflate and Rotate seams have round joins under a white light and in the 3D (Classic) effects too, no longer reaching past the solid as thorns; previously: Effect Gallery: a thumbnail for each filter and an in-dialog preview on an original drawing; the 1–2 h for those is done; Extrude & Bevel, Inflate and Rotate merge contours that cross, touch or overlap, as type often draws a glyph, before building a solid; previously: Extrude & Bevel, Inflate and Rotate apply to groups and layers, their objects turning about one shared axis (#4506); the Transform effect's copies of a path with a fill and a stroke (or several fills and strokes, an even-odd fill, or a partly transparent one) are drawn each above the one before, as Expand Appearance makes them (#5920); Expand Appearance makes each copy of a path's Transform effect an object of its own (#5612); previously: Pixelate › Color Halftone: Max Radius in pixels of the Document Raster Effects resolution, 4–127 px, with older documents converted on opening and radii written back in points for older app versions (#3260); Effect dialogs clamp bounded length inputs immediately on commit and flash rejection on invalid input (#4638); previously: Drop Shadow Darkness uses fixed RGB subtraction and CMYK black addition; scores unchanged; Pathfinder › Trap: the Pathfinder panel's Trap… and Effect › Pathfinder › Trap… add an overprinting strip of the lighter colour where two solid colours meet; recounted with Hard Mix (#3061) and Soft Mix already in the catalogue: Pathfinder 13/13, Illustrator effects 49/50) · **Target:** Adobe Illustrator 2026 (30.x)
 
-Every entry of Illustrator's Effect menu, by its public feature name, against VectorCraft's effects catalogue
+Every entry of Illustrator's Effect menu, by its public feature name, against MOGA Vector's effects catalogue
 (`effect_catalog()` in `crates/effects/src/lib.rs`) and the Effect menu built from it
 (`crates/ui-egui/src/menus.rs`). Counts are **measured** from the catalogue; "depth" notes are estimated.
 Part of [target-app-parity.md](target-app-parity.md); open work is in [gaps.md](gaps.md).
 
 ## Summary
 
-| Group | Illustrator | VectorCraft | % | Remaining (h) |
+| Group | Illustrator | MOGA Vector | % | Remaining (h) |
 |---|---:|---:|---:|---:|
 | Illustrator effects (vector and stylize) | 50 | 50 | 100% | — |
 | Photoshop effects (raster, Effect Gallery) | 57 | 57 | 100% | — |
@@ -38,10 +38,10 @@ The catalogue counts above describe named menu entries. By depth, in the scored 
 | Crop Marks | Crop Marks | 1/1 | — |
 | Distort & Transform | Free Distort, Pucker & Bloat, Roughen, Transform, Tweak, Twist, Zig Zag | 7/7 | Free Distort's dialog has a handle on each corner of the object's bounds, moved by dragging or with the arrow keys; Zig Zag's ridges are evenly spaced along each segment (#1558), the ridge on a corner between straight sides stands square to the line between the points one step before and after it (a curved side counts with its direction at the corner), and Smooth points make a continuous wave whose peaks and valleys have handles along the path (#2343), half a step long on straight segments; Roughen with Smooth keeps turn-backs smooth instead of cusps that draw as spikes (#1646); Expand Appearance of a path whose Transform effect makes copies gives a group of one object per copy, each painted as the path, and a second Transform effect's copies nest in a group per copy of the first (#5612); drawn, by default (`stackOrder: "below"`) each copy of a path with a fill and a stroke (or several, an even-odd fill or a partly transparent one) paints below the one before, the fills above covering the strokes of the copies below, instead of one path of every copy (#5920), and a group's copies each hold all its members except guides, the original group on top (#6316), while `stackOrder: "above"` stacks each copy on top of the one before with the original at the bottom (#16357); a clipping group, a group with a fill or stroke of its own, a group whose type is kept as type, and a group with a member that carries a geometry, Pathfinder or 3D effect copy each member in its place; Twist's handles follow the rotation's derivative, so a strongly twisted path is a smooth spiral without kinks where its pieces join (#7069, `twist_joins_its_pieces_smoothly`). |
 | Path | Offset Path, Outline Object, Outline Stroke | 3/3 | — |
-| Pathfinder | Add, Intersect, Exclude, Subtract, Minus Back, Divide, Trim, Merge, Crop, Outline, Hard Mix, Soft Mix, Trap | 13/13 | Trap traps solid, gradient and pattern fills (freeform and contour gradients hide what is below them but don't trap) and spreads each colour's visible area as a whole; the public page gives no default values, so Trap's 0.25 pt, 100% and 40% are VectorCraft's own; Trim, Merge and Crop remove the members' strokes, and Merge joins members with the same fill, as the Pathfinder panel does ([Pathfinder panel overview](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html)); Hard Mix and Soft Mix mix in the color model of the members' fills, by VectorCraft's own formula for Mixing Rate; each of the other Pathfinder effects keeps its own Precision, Remove Redundant Points and Divide and Outline Will Remove Unpainted Artwork, taken from Pathfinder Options when applied and edited in Pathfinder Options opened from its Appearance panel row ([Pathfinder effects](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/combine-objects-using-pathfinder-effects.html)) |
+| Pathfinder | Add, Intersect, Exclude, Subtract, Minus Back, Divide, Trim, Merge, Crop, Outline, Hard Mix, Soft Mix, Trap | 13/13 | Trap traps solid, gradient and pattern fills (freeform and contour gradients hide what is below them but don't trap) and spreads each colour's visible area as a whole; the public page gives no default values, so Trap's 0.25 pt, 100% and 40% are MOGA Vector's own; Trim, Merge and Crop remove the members' strokes, and Merge joins members with the same fill, as the Pathfinder panel does ([Pathfinder panel overview](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html)); Hard Mix and Soft Mix mix in the color model of the members' fills, by MOGA Vector's own formula for Mixing Rate; each of the other Pathfinder effects keeps its own Precision, Remove Redundant Points and Divide and Outline Will Remove Unpainted Artwork, taken from Pathfinder Options when applied and edited in Pathfinder Options opened from its Appearance panel row ([Pathfinder effects](https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/combine-objects-using-pathfinder-effects.html)) |
 | Rasterize | Rasterize… (as a live effect) | 1/1 | — |
 | Stylize | Drop Shadow, Feather, Inner Glow, Outer Glow, Round Corners, Scribble | 6/6 | Wide Feather keeps art with an outline sharp and fades corners and narrow parts more than straight sides, matching the drawn look in `.ai` files. A new Feather has `wide` off. The `.ai`, PDF, and EPS editing data stores only the radius, so Feather read from that data has `wide` on. SVG export approximates the wide fade with a filter that fades less than the canvas does around holes or gaps narrower than the radius. When read from SVG markup, the exported wide fade opens as a Feather with `wide` on. An embedded native document restores Feather with its saved `wide` setting. |
-| SVG Filters | Apply SVG Filter… and the filter list | 1/1 | The submenu lists 14 default filters and then the document's own; the public page names no default set, so the set, names and values are VectorCraft's own, and a default is copied into the document when it is applied or edited. A filter that is the object's last effect is written to SVG as a `<filter>` element; otherwise SVG export draws the object as an image. A filter on a turned, skewed or unevenly scaled object in an imported SVG is kept and runs in that object's user space, and SVG export writes it back under the same transform. A blur or drop shadow that blurs more in one direction than another in the document (two different standard deviations, or one in a skewed or unevenly scaled user space) is kept as this effect rather than opened as an even Gaussian Blur or Drop Shadow |
+| SVG Filters | Apply SVG Filter… and the filter list | 1/1 | The submenu lists 14 default filters and then the document's own; the public page names no default set, so the set, names and values are MOGA Vector's own, and a default is copied into the document when it is applied or edited. A filter that is the object's last effect is written to SVG as a `<filter>` element; otherwise SVG export draws the object as an image. A filter on a turned, skewed or unevenly scaled object in an imported SVG is kept and runs in that object's user space, and SVG export writes it back under the same transform. A blur or drop shadow that blurs more in one direction than another in the document (two different standard deviations, or one in a skewed or unevenly scaled user space) is kept as this effect rather than opened as an even Gaussian Blur or Drop Shadow |
 | Warp | Arc, Arc Lower, Arc Upper, Arch, Bulge, Shell Lower, Shell Upper, Flag, Wave, Fish, Rise, Fisheye, Inflate, Squeeze, Twist | 15/15 | each style bends the bounds as one Bézier patch (`version` 1), so Arc's edges are cubic curves close to concentric arcs; warps saved without a version keep the earlier map, where Arc is a circular arc in the object's own proportions (#1578); `strokeBounds` measures a path with its strokes, for Twist too, and `.ai` import sets it where the stored look was made that way |
 
 Document Raster Effects Settings exists. When the 64 million pixel cap on an effect image, or the
@@ -84,7 +84,7 @@ raster of all of it unless Intensity is 0. Command exports bake it to an image i
 approximation based on [Illustrator's public effects reference](https://helpx.adobe.com/illustrator/using/summary-effects.html)
 and the [public Artistic filters guide](https://helpx.adobe.com/photoshop-elements/using/artistic-filters.html),
 not a pixel-identical proprietary implementation. The parameter
-ranges and defaults are chosen for VectorCraft, not asserted as measured proprietary defaults.
+ranges and defaults are chosen for MOGA Vector, not asserted as measured proprietary defaults.
 Tests: `pixel::tests::film_grain_*`, `pixel::tests_artistic::*`, `tests_rasterfilters`,
 `tests_adjust::film_grain_dialog_*` and `tests_labels::effect_menu_lists_the_artistic_filters_*`.
 
@@ -103,14 +103,14 @@ along a straight edge can remain as a line a point wide. In a CMYK document the 
 colors and the result is separated, so all the plates hold the same shapes, and black ink alone can come out as a
 mix of inks. Cutout keeps coverage and uses the generic effect dialog with live preview. Art below about 6% opacity
 stays as it is only where it does not run on from more opaque art.
-Ranges and defaults are chosen for VectorCraft. Evidence: `crates/effects/src/pixel/cutout.rs`,
+Ranges and defaults are chosen for MOGA Vector. Evidence: `crates/effects/src/pixel/cutout.rs`,
 the `artistic_*` and `cutout_*` tests in `crates/effects/src/pixel/tests.rs`, and
 `artistic_settings_survive_a_save_and_open` in `crates/engine-tests-paint/src/tests/rasterfilters.rs`.
 
 Colored Pencil, Neon Glow, Plastic Wrap, Poster Edges, Rough Pastels and Underpainting (`artistic.coloredPencil`,
 `artistic.neonGlow`, `artistic.plasticWrap`, `artistic.posterEdges`, `artistic.roughPastels`,
 `artistic.underpainting`) draw the object again from its tones and edges, with original algorithms and ranges and
-defaults chosen for VectorCraft. They keep coverage, paint nothing outside the object, and work in document units
+defaults chosen for MOGA Vector. They keep coverage, paint nothing outside the object, and work in document units
 at any Document Raster Effects resolution.
 - Colored Pencil (Pencil Width 1–24, default 4; Stroke Pressure 0–15, default 8; Paper Brightness 0–50, default
   25): crossed diagonal lines on the dark side of edges and in busy areas. Strokes are left out over colors that are
@@ -144,7 +144,7 @@ Tests: `pixel::tests_drawn::*` and `tests_rasterfilters`.
 
 Dry Brush, Fresco, Paint Daubs and Palette Knife (`artistic.dryBrush`, `artistic.fresco`,
 `artistic.paintDaubs`, `artistic.paletteKnife`) repaint the object in flat patches, with original
-algorithms and ranges and defaults chosen for VectorCraft. They keep coverage and read only pixels the object
+algorithms and ranges and defaults chosen for MOGA Vector. They keep coverage and read only pixels the object
 covers. Art below about 6% opacity is too faint to repaint and stays as it is, unless other art lies beside it;
 only the bristle marks and specks of Paint Daubs are drawn on it.
 The tone of a color is its largest channel, so Fresco and Watercolor draw no dark border between white and a
@@ -176,7 +176,7 @@ Effect › Artistic, are original visual approximations from the public descript
 [public Artistic filters guide](https://helpx.adobe.com/photoshop-elements/using/artistic-filters.html), not
 pixel-identical copies. Each has live preview, appearance editing, document-unit patterns that follow the
 object, bounded work per pixel and kept coverage (they paint nothing outside the object), and bakes to an
-image in SVG and PDF. Ranges and defaults are chosen for VectorCraft, not asserted as measured.
+image in SVG and PDF. Ranges and defaults are chosen for MOGA Vector, not asserted as measured.
 - Smudge Stick (Stroke Length 0–10, Highlight Area 0–20, default 0, Intensity 0–10): the darker tones smudged
   into the lighter ones along short strokes that fall to the right, each pixel in its own hue once specks finer than the strokes are cleared. Intensity lightens the lightest tones of the
   object, and Highlight Area widens the range of tones it lightens, as in Film Grain.
@@ -208,7 +208,7 @@ is dark. Sizes are in document points at any Document Raster Effects resolution.
 visual approximations based on
 [Illustrator's public effects reference](https://helpx.adobe.com/illustrator/using/summary-effects.html)
 and the [public Sketch filters guide](https://helpx.adobe.com/photoshop-elements/using/sketch-filters.html),
-which give no numbers for the ranges and defaults; those are VectorCraft's own. Tests:
+which give no numbers for the ranges and defaults; those are MOGA Vector's own. Tests:
 `pixel::tests_relief::*`.
 
 Charcoal, Photocopy and Stamp (`sketch.charcoal`, `sketch.photocopy`,
@@ -226,7 +226,7 @@ live. Behaviour is an original visual approximation based on
 [Illustrator's public effects reference](https://helpx.adobe.com/illustrator/using/summary-effects.html)
 and the [public Sketch filters guide](https://helpx.adobe.com/photoshop-elements/using/sketch-filters.html),
 not a pixel-identical proprietary implementation; the parameter ranges and defaults are chosen for
-VectorCraft, not asserted as measured proprietary defaults. Tests: `pixel::tests_sketch::*`,
+MOGA Vector, not asserted as measured proprietary defaults. Tests: `pixel::tests_sketch::*`,
 `pixel::tests_ink::*`, `tests_rasterfilters`, `command_sweep`, `dialogs::tests::raster_filter_dialogs_preview_and_apply` and
 `tests_labels::effect_menu_lists_the_sketch_filters_*`.
 
@@ -242,15 +242,15 @@ Water Paper blends the object's colors into each other, and the white of what it
 into them, farther along its horizontal and vertical fibers than across them. The dark ones creep farthest along two
 rows of fibers in four, which leaves a regular grid of threads. Sizes are in document
 points at any Document Raster Effects resolution. The filters are original visual approximations guided by
-the same public pages; the ranges and defaults are VectorCraft's own. Tests: `pixel::tests_ink::*`.
+the same public pages; the ranges and defaults are MOGA Vector's own. Tests: `pixel::tests_ink::*`.
 
 Effect › Sketch › Halftone Pattern (`sketch.halftonePattern`) redraws the object in grays under a soft
 screen of dots, lines or rings, with its darkest tones black and its lightest white (what it leaves open within
 its bounds counts as white; an object of nearly even tones keeps them); the marks repeat every 4 × Size + 2 points and Contrast 50 draws pure black and white. It is an original filter guided by [Illustrator's public Sketch effects summary](https://helpx.adobe.com/illustrator/using/summary-effects.html)
 and [effects overview](https://helpx.adobe.com/illustrator/using/effects.html) (at any Document Raster Effects resolution).
-The public help pages name each control but publish no numeric defaults or slider limits; VectorCraft's ranges
+The public help pages name each control but publish no numeric defaults or slider limits; MOGA Vector's ranges
 follow those control names and the halftone behaviour described there, while dialog defaults are chosen
-for VectorCraft and are not verified against proprietary defaults. Evidence: `crates/effects/src/pixel/sketch.rs`,
+for MOGA Vector and are not verified against proprietary defaults. Evidence: `crates/effects/src/pixel/sketch.rs`,
 `halftone_*` in `crates/effects/src/pixel/tests.rs`, `SKETCH` and
 `halftone_pattern_settings_survive_a_save_and_open` in `crates/engine-tests-paint/src/tests/rasterfilters.rs`, and
 `tests_labels::effect_menu_lists_the_sketch_filters_between_sharpen_and_stylize`.
@@ -265,7 +265,7 @@ black crayon where it is dark and a pure white crayon where it is light, on mid-
 each crayon reaches into the midtones; Texture (Brick, Burlap, Canvas, Sandstone, the surfaces Texturizer
 draws), Scaling, Relief, Light Direction and Invert make the paper's tooth: the slopes facing the light take
 more white and those behind them more black, in long marks across the light. The public pages publish no
-slider ranges or defaults, so those are VectorCraft's own; an original approximation. Tests:
+slider ranges or defaults, so those are MOGA Vector's own; an original approximation. Tests:
 `pixel::tests_sketch::conte_crayon_*`, `pixel::tests_ink::*`, `tests_rasterfilters`, `command_sweep`,
 `dialogs::tests::raster_filter_dialogs_preview_and_apply` and
 `tests_labels::effect_menu_lists_the_sketch_filters_between_sharpen_and_stylize`.
@@ -305,10 +305,10 @@ Turntable is counted with the generative AI features. In the shaded view, only t
 | 2026-10-22 | minor | The Transform effect has Transform Objects, Transform Patterns and Scale Strokes & Effects, with visible checkboxes (#885); on a fill's or stroke's own Transform effect the last two are still missing. Counts unchanged. |
 | 2026-10-22 | minor | G2: the Effect Gallery shipped (#2883): Effect › Effect Gallery… browses the Artistic, Brush Strokes, Distort, Sketch, Stylize and Texture filters, edits each filter's settings, builds an ordered stack (add, reorder, hide, remove) with a live canvas preview, and OK applies it as separate appearance effects in one undo step; remaining: filter thumbnails and a preview area inside the dialog; G2 estimate 4–6 → 1–2 h; Raster effects 82% → 85% (power-user view 49% → 52%), estimated, a modest move because the named missing dialog landed without thumbnails or an in-dialog preview. |
 | 2026-10-22 | minor | Stacked geometry effects make at most 2 million anchors of a path (of a type, symbol or image art's paths together) and about 8 million lines to draw: Roughen spaces its points further apart, Zig Zag makes fewer ridges a segment, Free Distort, Twist and the warps split into longer pieces, a result drawn with too many lines is built again with fewer points, and an effect that would still pass either is left out (#3578). Scores unchanged (estimated) |
-| 2026-10-22 | minor | G2: Effect › Sketch › Conté Crayon (Foreground Level, Background Level, Texture, Scaling, Relief, Light Direction, Invert; a black crayon in the dark areas and a white one in the light areas on textured mid-grey paper; ranges and defaults unverified VectorCraft choices); measured Photoshop-style filters 57/57, the Effect Gallery remains (4–6 h); Sketch 14/14. |
+| 2026-10-22 | minor | G2: Effect › Sketch › Conté Crayon (Foreground Level, Background Level, Texture, Scaling, Relief, Light Direction, Invert; a black crayon in the dark areas and a white one in the light areas on textured mid-grey paper; ranges and defaults unverified MOGA Vector choices); measured Photoshop-style filters 57/57, the Effect Gallery remains (4–6 h); Sketch 14/14. |
 | 2026-10-21 | minor | 3D: original Standard, Diffuse, Top Left and Right lighting presets; command access, effective-setting recognition and preview/history; scores and estimates unchanged |
 | 2026-10-20 | minor | G2: Effect › Sketch › Water Paper (Fiber Length, Brightness, Contrast; colours flow on damp fibrous paper, defaults unverified, #2955); measured Photoshop filters 47/57, Sketch 12/14. |
-| 2026-10-20 | minor | G2: Effect › Sketch › Note Paper (Image Balance, Graininess, Relief; embossed tones on fibrous paper); Halftone Pattern and Note Paper parameter ranges follow public control names, numeric defaults are unverified VectorCraft choices (public help gives no numbers); measured Photoshop filters 46/57, Sketch 11/14. |
+| 2026-10-20 | minor | G2: Effect › Sketch › Note Paper (Image Balance, Graininess, Relief; embossed tones on fibrous paper); Halftone Pattern and Note Paper parameter ranges follow public control names, numeric defaults are unverified MOGA Vector choices (public help gives no numbers); measured Photoshop filters 46/57, Sketch 11/14. |
 | 2026-10-19 | minor | Sketch › Chalk & Charcoal, Graphic Pen and Reticulation and Artistic › Plastic Wrap landed (#2972, #2967, #2976, #3034): 36/57 Photoshop effects (estimated; defaults unverified) |
 | 2026-10-16 | minor | Zig Zag with Smooth points draws a continuous wave: every peak and valley is a smooth point with handles along the path, a third of the way to the next ridge, so each span follows a half cosine through the path instead of a straight diagonal with rounded tips, also at the ends of open paths and for ridges much taller than they are apart (#2343); score unchanged (estimated) |
 | 2026-10-16 | minor | G2: Effect › Artistic › Smudge Stick, Sponge and Watercolor (live, with their documented options; original approximations); measured Photoshop filters 36/57 with Cutout, Neon Glow and Poster Edges, 21 remaining (19–31 h). |

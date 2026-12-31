@@ -162,7 +162,7 @@ fn reach_in_turns(mut along: (f64, f64), mut across: (f64, f64), copies: i32) ->
     longest
 }
 
-/// Does VectorCraft draw each Gaussian Blur, shadow, glow and Feather of `appearance` on `object`, an
+/// Does MOGA Vector draw each Gaussian Blur, shadow, glow and Feather of `appearance` on `object`, an
 /// image, moved, turned and scaled with the art by the Transforms listed after it, as the file does? It
 /// doesn't for a blur before a Transform that makes copies when the image has a linked opacity mask, one
 /// that is turned off too, as it then blurs the copies together, each by the same radius, or for an effect

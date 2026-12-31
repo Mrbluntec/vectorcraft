@@ -354,7 +354,7 @@ pub(crate) struct PluginDialog {
 /// Settings by hosted dialog and preset name.
 pub type SavedPresets = BTreeMap<String, BTreeMap<String, Map<String, Value>>>;
 
-/// The dialog's own parameter schema and its key in VectorCraft's preferences.
+/// The dialog's own parameter schema and its key in MOGA Vector's preferences.
 struct PresetTarget {
     key: String,
     manifest: Manifest,

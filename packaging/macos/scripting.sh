@@ -8,7 +8,7 @@
 # bundle has none: the ArtCraft Launcher accepts no other file in its Resources (nightly_plist.py).
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dictionary="$here/../../crates/ui-egui/src/apple_events/VectorCraft.sdef"
+dictionary="$here/../../crates/ui-egui/src/apple_events/MOGA Vector.sdef"
 # The system's grammar of these files.
 dtd=/System/Library/DTDs/sdef.dtd
 

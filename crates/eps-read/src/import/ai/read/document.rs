@@ -1231,7 +1231,7 @@ pub struct Symbols {
 /// black in the color mode the header gives, or else in that of `visible`. `names` reads their names and keeps
 /// the notes on those it brings in. `scale`: how many times as large their art is to be drawn, from the data's declared large canvas scale (1 when it
 /// declares none); their blends that would then make another number of steps are their drawn steps,
-/// or the steps they make now where those weren't kept. It isn't asked for data VectorCraft wrote, whose
+/// or the steps they make now where those weren't kept. It isn't asked for data MOGA Vector wrote, whose
 /// symbols are at their own size.
 pub fn symbols(data: &[u8], visible: &Document, names: &mut obj::Names, scale: impl FnOnce(f64) -> Option<f64>) -> Option<Symbols> {
     crate::import::ai::find(data, b"BeginSymbol")?;
@@ -1770,7 +1770,7 @@ impl<'a> Reader<'a> {
         }
     }
 
-    /// VectorCraft's own entries in a group's dictionary `o`, which say what the group stands for
+    /// MOGA Vector's own entries in a group's dictionary `o`, which say what the group stands for
     /// ([`LayerMark`]). One that isn't on a group, or that can't be read, says nothing. A group that the
     /// file refers to, by its XML id or from an asset, isn't only a layer's art: it stays in the document
     /// ([`Self::layer_mask`]). A group can have several dictionaries, and any of them can refer to it.
@@ -1806,7 +1806,7 @@ impl<'a> Reader<'a> {
     }
 
     /// What the dictionary after a symbol's art says of the symbol: its registration point, its options,
-    /// and the settings that VectorCraft writes.
+    /// and the settings that MOGA Vector writes.
     fn symbol_dictionary(&mut self, o: &Obj) {
         if self.frames.len() == 1
             && let Some(head) = self.symbol.as_mut()
@@ -1844,7 +1844,7 @@ impl<'a> Reader<'a> {
 
     /// Set the object's text wrap options and record its outline the first time it gets options.
     fn object_wrap(&mut self, o: &Obj) -> Result<(), String> {
-        // A symbol's art is scaled whole ([`Self::symbol_scale`]), and VectorCraft writes the offsets in
+        // A symbol's art is scaled whole ([`Self::symbol_scale`]), and MOGA Vector writes the offsets in
         // opacity masks at their own size.
         let own_size = self.symbol.is_some() || (self.symbols_own_size && self.in_mask());
         if let Some(wrap) = text_wrap(o, self.large_canvas.filter(|_| !own_size).unwrap_or(1.0))
@@ -1902,7 +1902,7 @@ impl<'a> Reader<'a> {
         {
             n.extras_mut().symbol_overrides = list.into_iter().filter(|s| !s.is_empty()).collect();
         }
-        // Another app that changes an instance VectorCraft wrote may keep that entry as it was: its
+        // Another app that changes an instance MOGA Vector wrote may keep that entry as it was: its
         // own changes go over those.
         self.instance_changes(o);
         if let Some(kind) = o.nums(crate::ai_editing::OPAQUE_INK_KEY).first().copied().filter(|v| *v == 1.0 || *v == 2.0)
@@ -2224,7 +2224,7 @@ impl<'a> Reader<'a> {
     /// The artboard of a file without artboards or crop marks: its size around the template
     /// box's center (half a point off the grid). The program of a `.ai` of versions 3 and 4
     /// ([`Reader::legacy_ai`], no `%AI5_FileFormat`), which don't record the artboard's size, has
-    /// VectorCraft's own default there, a US Letter artboard (612 × 792 pt); an EPS, or a newer
+    /// MOGA Vector's own default there, a US Letter artboard (612 × 792 pt); an EPS, or a newer
     /// file without `%AI5_ArtSize`, has none (its page is its bounding box).
     fn sized_board(&self) -> Option<Rect> {
         let (cx, cy) = self.template_center?;
@@ -2381,7 +2381,7 @@ impl<'a> Reader<'a> {
     /// The swatches of the palette, `[None]` first, in its order, and its color groups; a gradient
     /// swatch only when its gradient was read, and a pattern swatch only for a pattern of the file's
     /// that was read (in `own`), or, where the file doesn't define it, one of the page's, `page`,
-    /// placed as the palette has it in data VectorCraft wrote ([`swatch_xf`](super::ops::swatch_xf)).
+    /// placed as the palette has it in data MOGA Vector wrote ([`swatch_xf`](super::ops::swatch_xf)).
     /// `name_notes`, when given, collects the name-note keys of retained labels and inherited gradient
     /// names. Returns `None` when the palette is empty.
     fn palette_swatches(
@@ -2919,7 +2919,7 @@ impl<'a> Reader<'a> {
     ) -> Option<String> {
         let untagged = self.profile.tag(doc);
         // Without the entry that says they are in the profile, the samples of the images in data
-        // VectorCraft wrote may be sRGB numbers: those images stay untagged.
+        // MOGA Vector wrote may be sRGB numbers: those images stay untagged.
         let images = if self.symbols_own_size && !self.profile.images { Default::default() } else { std::mem::take(&mut self.rgb_rasters) };
         let (groups, tiles) = (std::mem::take(&mut self.foreign_groups), std::mem::take(&mut self.foreign_tiles));
         let Some(into) = IntoProfile::new(doc, &images, &groups, self.node_room.chunks) else { return untagged };
@@ -3091,7 +3091,7 @@ impl<'a> Reader<'a> {
         self.read_arrowheads(true);
         let mut doc = std::mem::replace(&mut self.doc, Document::new(1.0, 1.0));
         // A Large Canvas copy's symbols are at its art's scale too ([`Self::ensure_space`]), except
-        // in data VectorCraft wrote. The importer makes the type in them at the same scale.
+        // in data MOGA Vector wrote. The importer makes the type in them at the same scale.
         let symbol_scale = self.symbol_scale();
         if let Some(s) = symbol_scale {
             self.scale_symbols(&mut doc, s);
@@ -4215,7 +4215,7 @@ fn read_variable_sets(sets: &Obj) -> VariableRead {
     match walk.children(sets) {
         Some(children) => {
             let (sets, other): (Vec<&Obj>, Vec<&Obj>) = children.into_iter().filter(|c| !is_node(c, 3.0)).partition(|c| is_element(c, "variableSet"));
-            // A node that isn't a variable set, and a second set (VectorCraft keeps one set of
+            // A node that isn't a variable set, and a second set (MOGA Vector keeps one set of
             // variables), are left out.
             walk.skipped += other.len() + sets.len().saturating_sub(1);
             if let Some(first) = sets.first() {

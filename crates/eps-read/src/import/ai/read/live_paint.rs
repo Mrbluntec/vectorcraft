@@ -33,7 +33,7 @@ const LENGTH: &str = "Adobe Planar Map Gap Length 2"; // brand-ok: the key's nam
 /// The planar map's units in a point.
 const UNITS: f64 = 100.0;
 /// The note for a Live Paint group that keeps its drawn art.
-pub(super) const DRAWN: &str = "a Live Paint group VectorCraft couldn't read as live paint comes in as its drawn art, with its original paths hidden";
+pub(super) const DRAWN: &str = "a Live Paint group MOGA Vector couldn't read as live paint comes in as its drawn art, with its original paths hidden";
 
 /// How far, in points, a drawn path may lie from the face or edge it paints.
 const NEAR: f64 = 0.05;

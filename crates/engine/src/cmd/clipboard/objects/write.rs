@@ -38,7 +38,7 @@ const MAX_DISTORTED_IMAGES: usize = 16;
 /// The most stops a copy adds to its gradients. An object whose gradients need more gets a fallback.
 const MAX_ADDED_STOPS: usize = 1 << 19;
 
-/// The features of VectorCraft objects the format's core can't carry. A node that has one lists
+/// The features of MOGA Vector objects the format's core can't carry. A node that has one lists
 /// it in `requires`; no reader knows these names, so every reader draws the node's fallback.
 pub(super) mod needs {
     pub const EFFECTS: &str = "vectorcraft_effects";
@@ -155,7 +155,7 @@ pub(super) struct Writer<'a> {
 
 impl<'a> Writer<'a> {
     pub(super) fn new(clip: &'a Clipboard, offer_limit: usize) -> Self {
-        let generator = Generator { app: "VectorCraft".into(), version: env!("CARGO_PKG_VERSION").into() };
+        let generator = Generator { app: "MOGA Vector".into(), version: env!("CARGO_PKG_VERSION").into() };
         // Colors convert through [`Self::color_spaces`], not through the profiles assigned to it.
         let mut doc = clip.shown_document();
         doc.color_profiles = Default::default();
@@ -618,7 +618,7 @@ impl<'a> Writer<'a> {
     }
 
     /// The fills and strokes of `a`, in its order where the core can keep it (fills below
-    /// strokes). Gradients fitted to the object get the place VectorCraft draws them at.
+    /// strokes). Gradients fitted to the object get the place MOGA Vector draws them at.
     pub(super) fn appearance(&mut self, a: &Appearance, bounds: Option<Rect>, own: &mut Vec<&'static str>) -> (Vec<CoPaint>, Vec<Stroke>) {
         let pinned;
         let a = match bounds {
@@ -805,7 +805,7 @@ impl<'a> Writer<'a> {
         let (space, components, profile) = match *c {
             Color::Rgb { r, g, b } => (ColourSpace::Rgb, vec![r, g, b], self.profiles[0]),
             Color::Cmyk { c, m, y, k } => (ColourSpace::Cmyk, vec![c, m, y, k], self.profiles[1]),
-            // VectorCraft's gray is ink (0 white); the format's is lightness (0 black).
+            // MOGA Vector's gray is ink (0 white); the format's is lightness (0 black).
             Color::Gray { k } => (ColourSpace::Gray, vec![1.0 - k], None),
             Color::Lab { l, a, b } => (ColourSpace::Lab, vec![l, a, b], None),
         };
@@ -1547,18 +1547,18 @@ pub(super) fn invertible(xf: Affine) -> bool {
     d.is_finite() && d.abs() > 1e-12 && xf.as_coeffs().iter().all(|v| v.is_finite())
 }
 
-/// The map from the pixels of image `asset` to those of VectorCraft image `img`: the asset may be
+/// The map from the pixels of image `asset` to those of MOGA Vector image `img`: the asset may be
 /// a linked image's smaller preview.
 fn asset_scale(img: &vectorcraft_doc::ImageObject, asset: &co::Image) -> Affine {
     let ratio = |of: u32, to: u32| if of == 0 || to == 0 || of == to { 1.0 } else { f64::from(of) / f64::from(to) };
     Affine::scale_non_uniform(ratio(img.width, asset.width), ratio(img.height, asset.height))
 }
 
-/// The width of VectorCraft's arrowheads at 100 % in stroke widths (four units of the head's
+/// The width of MOGA Vector's arrowheads at 100 % in stroke widths (four units of the head's
 /// weight); a craft-objects arrowhead at scale 1 is one stroke width wide.
 pub(super) const ARROWHEAD_WIDTHS: f64 = 4.0;
 
-/// The shared shape VectorCraft's arrowhead `a` draws; `None` for one the shared list lacks.
+/// The shared shape MOGA Vector's arrowhead `a` draws; `None` for one the shared list lacks.
 fn arrowhead(a: &vectorcraft_doc::appearance::Arrowhead) -> Option<ArrowheadShape> {
     use vectorcraft_doc::appearance::Arrowhead as A;
     Some(match a {
@@ -1596,7 +1596,7 @@ pub(super) fn blend(b: BlendMode) -> co::BlendMode {
     }
 }
 
-/// An image VectorCraft keeps in an encoding other than PNG and JPEG, as a PNG; a CMYK one in the
+/// An image MOGA Vector keeps in an encoding other than PNG and JPEG, as a PNG; a CMYK one in the
 /// colors the canvas shows, through the profile it embeds with `embedded`. `None` when there isn't
 /// enough memory for its inks.
 fn repng(blob: &vectorcraft_doc::ImageBlob, embedded: bool) -> Option<Vec<u8>> {

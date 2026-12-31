@@ -31,7 +31,7 @@ pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 3] {
     let url = |k: &str| l[k].as_str().unwrap_or("").to_string();
     [
         (tl!("ArtCraft website"), url("website")),
-        (tl!("VectorCraft on getartcraft.com"), url("appPage")),
+        (tl!("MOGA Vector on getartcraft.com"), url("appPage")),
         (tl!("Source code on GitHub"), url("github")),
     ]
 }

@@ -3,7 +3,7 @@ name = "vectorcraft-testkit-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft test helpers that do not need the engine: documents, hand-written files, render comparison, geometry assertions"
+description = "MOGA Vector test helpers that do not need the engine: documents, hand-written files, render comparison, geometry assertions"
 publish = false
 
 [lints]

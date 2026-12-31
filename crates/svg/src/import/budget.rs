@@ -117,27 +117,27 @@ const MAX_CONVERTED: u64 = MAX_NODES as u64;
 
 /// Most elements usvg may read in the patterns, masks, clip paths, filters and markers of an SVG
 /// and the SVG images it shows, all together, each at every use, with what counts as reading
-/// elements (`circles`): VectorCraft's own limit, the same as [`MAX_SELECTOR_TESTS`].
+/// elements (`circles`): MOGA Vector's own limit, the same as [`MAX_SELECTOR_TESTS`].
 pub(super) const MAX_WALKED: u64 = MAX_SELECTOR_TESTS;
 
 /// Most bytes of style values usvg may copy into the elements of an SVG and the SVG images it
-/// shows, all together: VectorCraft's own limit.
+/// shows, all together: MOGA Vector's own limit.
 pub(crate) const MAX_COPIED_STYLES: u64 = 64 << 20;
 
 /// Most tests in the step part an SVG and the SVG images it shows may take, all together:
-/// VectorCraft's own limit. It counts each step to a parent or sibling, found or not (the
+/// MOGA Vector's own limit. It counts each step to a parent or sibling, found or not (the
 /// `:first-child` lookup included), the tests of the elements stepped to, the tests past the first
 /// of each scan of attributes or a value on any element, and the import's own cascade's tests.
 pub(crate) const MAX_SELECTOR_TESTS: u64 = 50_000_000;
 
 /// Most tests of style sheet rules against the elements they are tested on, each rule against each
 /// element and copy as usvg tests them, an SVG and the SVG images it shows may take, all together:
-/// VectorCraft's own limit. They grow with the rules times the elements: 100,000 paths tested
+/// MOGA Vector's own limit. They grow with the rules times the elements: 100,000 paths tested
 /// against 3,000 one-class rules take about 900,000,000.
 pub(crate) const MAX_RULE_TESTS: u64 = 1_000_000_000;
 
 /// The tests toward [`MAX_RULE_TESTS`] that a rule counts as each time it is put in order again
-/// ([`rules_moved`]): VectorCraft's own value, with which 100,000,000 come to the limit.
+/// ([`rules_moved`]): MOGA Vector's own value, with which 100,000,000 come to the limit.
 const MOVED_RULE_TESTS: u64 = 10;
 
 /// What usvg keeps for each value it copies besides its bytes (the count and length of a shared
@@ -764,7 +764,7 @@ enum Past {
 
 /// Most parts ([`sheet_parts`]) the style sheets of an SVG may have in all, most parts
 /// ([`attribute_parts`]) a `style` attribute may have, and most declarations the style sheets may have,
-/// each counted for every selector of its rule: VectorCraft's own limit, for each chunk of the drawing being
+/// each counted for every selector of its rule: MOGA Vector's own limit, for each chunk of the drawing being
 /// imported ([`max_style_parts`]). An SVG image is counted alone: what is kept for the styles of one goes
 /// before the next is read.
 pub(super) const MAX_STYLE_PARTS: usize = 4_000_000;

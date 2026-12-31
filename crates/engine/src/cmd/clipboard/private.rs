@@ -1,4 +1,4 @@
-//! VectorCraft's private clipboard flavour: a copy as bytes another VectorCraft process pastes
+//! MOGA Vector's private clipboard flavour: a copy as bytes another MOGA Vector process pastes
 //! exactly.
 //!
 //! Layout: [`MAGIC`], the format version (`u32`), the side record's length and the document's
@@ -43,10 +43,10 @@ const MAX_DOCUMENT: u64 = 128 << 20;
 const CMD: &str = "clipboard.private";
 /// What Copy says when the art is more than this format or the clipboard takes.
 const TOO_MUCH_FOR_PRIVATE: &str =
-    "The art is too large to copy in VectorCraft's own format: a paste in another VectorCraft window may not be the same as the art";
+    "The art is too large to copy in MOGA Vector's own format: a paste in another MOGA Vector window may not be the same as the art";
 /// What Copy says when this format could not be written for a reason other than the size of the art.
 const NOT_MADE_PRIVATE: &str =
-    "The art could not be copied in VectorCraft's own format: a paste in another VectorCraft window may not be the same as the art";
+    "The art could not be copied in MOGA Vector's own format: a paste in another MOGA Vector window may not be the same as the art";
 
 /// What a copy holds besides the document [`Clipboard::own_document`] makes.
 #[derive(Serialize, Deserialize)]
@@ -246,7 +246,7 @@ impl Clipboard {
         match write_private(&mut out, &side, &d, &options, (max_bytes, max_document)) {
             Ok(()) => Ok(out.bytes),
             Err(e) => {
-                log::warn!("clipboard VectorCraft copy: {e}");
+                log::warn!("clipboard MOGA Vector copy: {e}");
                 Err(private_note(out.full, &e))
             }
         }
@@ -256,11 +256,11 @@ impl Clipboard {
     /// a newer version, or unpack to more than the clipboard carries. A copy from another process
     /// has no source document here.
     pub fn from_private(bytes: &[u8]) -> Result<Self> {
-        let rest = bytes.strip_prefix(MAGIC).ok_or_else(|| bad(CMD, "not a VectorCraft copy"))?;
+        let rest = bytes.strip_prefix(MAGIC).ok_or_else(|| bad(CMD, "not a MOGA Vector copy"))?;
         let (version, rest) = rest.split_first_chunk::<4>().ok_or_else(|| bad(CMD, "the copy is cut short"))?;
         let version = u32::from_le_bytes(*version);
         if version > VERSION {
-            return Err(bad(CMD, format!("the copy comes from a newer VectorCraft (version {version})")));
+            return Err(bad(CMD, format!("the copy comes from a newer MOGA Vector (version {version})")));
         }
         let (side_len, rest) = rest.split_first_chunk::<8>().ok_or_else(|| bad(CMD, "the copy is cut short"))?;
         let (doc_len, rest) = rest.split_first_chunk::<8>().ok_or_else(|| bad(CMD, "the copy is cut short"))?;
@@ -347,7 +347,7 @@ impl Clipboard {
     }
 
     /// The clipboard a copy of type `mime` (one of [`COPIES`](super::COPIES)) holds, and what the
-    /// paste drops or replaces (nothing for VectorCraft's own copy). An error when `bytes` don't
+    /// paste drops or replaces (nothing for MOGA Vector's own copy). An error when `bytes` don't
     /// decode within the format's limits, or hold no objects or artboards this app can paste: the
     /// paste then takes the next type on offer.
     pub fn from_copy(mime: &str, bytes: &[u8]) -> Result<(Self, Report)> {

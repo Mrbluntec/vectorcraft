@@ -133,7 +133,7 @@ fn publish(dir: &Path, port: u16) {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(&token_file, std::fs::Permissions::from_mode(0o600)).unwrap();
     }
-    write_connection(dir, &Connection::new(port, token_file, "VectorCraft test")).unwrap();
+    write_connection(dir, &Connection::new(port, token_file, "MOGA Vector test")).unwrap();
 }
 
 /// A port nothing listens on.
@@ -705,9 +705,9 @@ fn a_child_process_does_not_keep_a_dropped_connection_open() {
     assert_eq!(ended, Ok(String::new()), "the connection stayed open while a child process ran");
 }
 
-// Without the `AI-MCP` flag, VectorCraft's own consent decides, read from the settings folder on each
+// Without the `AI-MCP` flag, MOGA Vector's own consent decides, read from the settings folder on each
 // call: with it off and the app closed, plain `mcp` runs headless as before; with it on, the
-// closed-app choice applies (an error asking to open VectorCraft here). The open window is found
+// closed-app choice applies (an error asking to open MOGA Vector here). The open window is found
 // through its connection file either way: the app only publishes one while agents may use it.
 #[test]
 fn without_the_flag_connect_agents_decides_what_plain_mcp_does() {

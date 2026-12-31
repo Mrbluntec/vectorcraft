@@ -783,7 +783,7 @@ fn untranslated_report_checks_the_apps() {
         "Could not list clipboard publication formats",
         "Changes to the preferences are not being saved: {why}",
         "The preferences file was damaged, so it is kept as {names}",
-        "The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}",
+        "The graphics processor tried first couldn't show the window, so MOGA Vector started again on {summary}",
         "The printer {name} is not installed",
         "can't show {path}: {e}",
         "the spooler accepted no bytes",
@@ -807,11 +807,11 @@ fn untranslated_report_checks_import_and_export_warnings() {
         ("engine", vectorcraft_engine::cmd::bristle_strokes::WARNING),
         ("engine", "the CMYK profile the image embeds can't be used ({why}), so its colors were not converted"),
         ("engine", "the RGB profile the image embeds can't be used ({why}), so its colors were not converted"),
-        ("eps-read", "an image VectorCraft can't read was left out"),
-        ("eps-read", "art in a part of the file that VectorCraft doesn't know (`{ty}`) was left out"),
+        ("eps-read", "an image MOGA Vector can't read was left out"),
+        ("eps-read", "art in a part of the file that MOGA Vector doesn't know (`{ty}`) was left out"),
         ("eps-read", "it decompresses to more than {_1} MB"),
-        ("eps-read", "it has {_1}, which VectorCraft doesn't read from it yet"),
-        ("eps-read", "non-native art (a placed PDF's content) that VectorCraft can't read is left out ({e})"),
+        ("eps-read", "it has {_1}, which MOGA Vector doesn't read from it yet"),
+        ("eps-read", "non-native art (a placed PDF's content) that MOGA Vector can't read is left out ({e})"),
         ("eps-read", "small kana take the spacing of hiragana"),
         (
             "eps-read",
@@ -847,7 +847,7 @@ fn untranslated_report_checks_import_and_export_warnings() {
         ("engine", "{total} font(s) could not be loaded and were left out: {names} and {n} more"),
         ("engine", "blend modes were lost in the PSD layers: art in {what}; {n} more no longer blends with the layers below it"),
         ("eps-read", "hidden layers have art this can't read ({kinds}, {n} more), left out of them"),
-        ("eps-read", "art VectorCraft can't read from the file yet is left out ({kinds}, {n} more)"),
+        ("eps-read", "art MOGA Vector can't read from the file yet is left out ({kinds}, {n} more)"),
         ("eps-read", "symbols with type that wasn't made from the file's text document are left out ({names}, {n} more)"),
         ("import", "{n} adjustment layers were not applied"),
         ("import", "the profile the file embeds can't be used for its CMYK colors ({why}), so they show as those of a file without one"),
@@ -919,7 +919,7 @@ fn a_counted_row_keeps_names_whole_that_look_like_the_end_of_the_list() {
 fn message_shapes_cover_message_rows_and_plural_forms() {
     let shapes = message_shapes();
     let warnings = warning_literals_in(&["metafile"]);
-    for warning in ["{n} record of kinds VectorCraft doesn't read was skipped", "{n} records of kinds VectorCraft doesn't read were skipped"] {
+    for warning in ["{n} record of kinds MOGA Vector doesn't read was skipped", "{n} records of kinds MOGA Vector doesn't read were skipped"] {
         assert!(warnings.contains(warning), "{warning}");
         assert!(shapes["es"].contains(&message_shape(warning)), "{warning}");
     }

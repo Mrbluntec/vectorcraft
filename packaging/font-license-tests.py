@@ -112,7 +112,7 @@ class FontLicenses(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout)
 
     def test_the_nix_and_flatpak_packages_stop_without_a_built_in_license(self):
-        flatpak = (ROOT / "packaging/linux/flatpak/ai.storyteller.vectorcraft.yml").read_text(encoding="utf-8")
+        flatpak = (ROOT / "packaging/linux/flatpak/ec.moga.vector.yml").read_text(encoding="utf-8")
         nix = (ROOT / "nix/package.nix").read_text(encoding="utf-8")
         steps = {
             "flatpak": re.search(r"^ +- (.*copy_bundled_font_licences.*)$", flatpak, re.M)[1].replace("/app/", "$1/"),

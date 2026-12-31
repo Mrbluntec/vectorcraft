@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package VectorCraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package MOGA Vector for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
 #   $DIST/vectorcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
 #   $DIST/vectorcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -25,7 +25,7 @@ set -euo pipefail
 # shellcheck source=../build-stage.sh
 . "$ROOT/packaging/build-stage.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.vectorcraft
+APP_ID=ec.moga.vector
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -53,7 +53,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export VECTORCRAFT_MAINTAINER="${VECTORCRAFT_MAINTAINER:-VectorCraft maintainers <vectorcraft@storyteller.ai>}"
+export VECTORCRAFT_MAINTAINER="${VECTORCRAFT_MAINTAINER:-MOGA Vector maintainers <vectorcraft@storyteller.ai>}"
 IS_NIGHTLY=0
 if [[ "${VECTORCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
@@ -71,7 +71,7 @@ if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
   exit 2
 fi
 
-echo "==> VectorCraft $VERSION for Linux $ARCH ($FORMATS, channel=${VECTORCRAFT_BUILD_CHANNEL:-stable})"
+echo "==> MOGA Vector $VERSION for Linux $ARCH ($FORMATS, channel=${VECTORCRAFT_BUILD_CHANNEL:-stable})"
 
 # Nightly builds use Cargo.toml's nightly profile; stable releases keep the release profile.
 CARGO_PROFILE=release
@@ -103,7 +103,7 @@ if [[ "$IS_NIGHTLY" = 1 ]]; then
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
-  sed -e 's|^StartupWMClass=.*|StartupWMClass=ai.storyteller.vectorcraft.nightly-v1|' \
+  sed -e 's|^StartupWMClass=.*|StartupWMClass=ec.moga.vector.nightly-v1|' \
       "$STAGE/usr/share/applications/$APP_ID.desktop" >"$STAGE/usr/share/applications/$APP_ID.desktop.tmp"
   mv "$STAGE/usr/share/applications/$APP_ID.desktop.tmp" "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
@@ -188,12 +188,12 @@ CLI_WRAPPER
     sed -e "s#^Exec=vectorcraft\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
         -e "s|^TryExec=vectorcraft$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=VectorCraft$|Name=VectorCraft Nightly|" \
+        -e "s|^Name=MOGA Vector$|Name=MOGA Vector Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$NIGHTLY_DESK_ID</id>|g" \
-        -e "s|<name>VectorCraft</name>|<name>VectorCraft Nightly</name>|g" \
+        -e "s|<name>MOGA Vector</name>|<name>MOGA Vector Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
         -e "s|<binary>vectorcraft</binary>|<binary>$NFPM_BIN</binary>|g" \
@@ -253,7 +253,7 @@ if has appimage; then
     echo "no pinned AppImage runtime for $ARCH; build the AppImage on x86_64 or aarch64" >&2
     exit 2
   fi
-  APPDIR="$WORK/VectorCraft.AppDir"
+  APPDIR="$WORK/MOGA Vector.AppDir"
   cp -R "$STAGE" "$APPDIR"
   # AppRun starts usr/bin/vectorcraft-cli for a leading --cli or a vectorcraft-cli symlink, and
   # usr/bin/vectorcraft otherwise: the GUI, or in a Nightly the launcher every other format uses,
@@ -262,7 +262,7 @@ if has appimage; then
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     APPIMAGE_ID="$APP_ID.nightly-v1"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=VectorCraft$|Name=VectorCraft Nightly|" \
+        -e "s|^Name=MOGA Vector$|Name=MOGA Vector Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"

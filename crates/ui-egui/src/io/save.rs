@@ -3223,7 +3223,7 @@ fn acknowledging(p: &Value, files: impl IntoIterator<Item = String>) -> Value {
 }
 
 /// Writing `path` over a file the active document was read from, when reading it left things
-/// out (hidden text, art or layers VectorCraft can't read yet): asks first, and OK runs `command`
+/// out (hidden text, art or layers MOGA Vector can't read yet): asks first, and OK runs `command`
 /// with `params` and `acknowledgeLoss` → `{pending}` while it asks, `None` when nothing is lost.
 /// The OK is about that file alone: a save or an export asks about another one the document was read
 /// from, written beside `path`, with the files it would replace.
@@ -3282,7 +3282,7 @@ fn losing_question(path: &str, losses: &[String]) -> (String, String) {
     let name = fileio::file_name(path);
     let message = crate::i18n::fmt(tl!("Replace “{name}”, the file this document was opened from?"), &[("name", &name)]);
     let detail = crate::i18n::fmt(
-        tl!("Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."),
+        tl!("Opening it left out what MOGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."),
         &[("what", &losses_shown(losses))],
     );
     (message, detail)
@@ -3301,12 +3301,12 @@ fn losses_shown(losses: &[String]) -> String {
 
 /// The English text of [`losing_note`] for an export.
 const LOSING_EXPORT: &str = tl_later!(
-    "Opening “{name}” left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Export to another folder to keep it."
+    "Opening “{name}” left out what MOGA Vector can't read yet ({what}), so replacing it loses that for good. Export to another folder to keep it."
 );
 
 /// The English text of [`losing_note`] for a save.
 const LOSING_SAVE: &str = tl_later!(
-    "Opening “{name}” left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."
+    "Opening “{name}” left out what MOGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."
 );
 
 /// What replacing `file`, which a document was read from with these `losses`

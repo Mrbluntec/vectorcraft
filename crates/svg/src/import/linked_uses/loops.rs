@@ -6,11 +6,11 @@ use std::collections::HashSet;
 use crate::chunks;
 
 /// The most steps [`Graph::leading_back`] may take up from elements to those around them, for each chunk of the
-/// imported SVG: VectorCraft's own limit.
+/// imported SVG: MOGA Vector's own limit.
 pub(super) const MAX_STEPS: usize = 10_000_000;
 
 /// The most links a [`Graph`] may have for each chunk of the imported SVG, each of which takes about
-/// [`LINK_BYTES`]: VectorCraft's own limit.
+/// [`LINK_BYTES`]: MOGA Vector's own limit.
 const MAX_LINKS: usize = 4_000_000;
 
 /// About the most bytes that a link of a [`Graph`] takes while [`Graph::leading_back`] searches: in up to four graphs

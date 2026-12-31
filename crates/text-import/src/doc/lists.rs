@@ -15,7 +15,7 @@
 //!   properties say so or when the mark that ends its line ends a cell ([`Reader::line_in_cell`]).
 //!
 //! The markers are counted, written and placed as those of a `.docx` document are ([`Lists`]), and the same
-//! limits hold. These rules are VectorCraft's own: a level's picture bullet is placed as the character the
+//! limits hold. These rules are MOGA Vector's own: a level's picture bullet is placed as the character the
 //! level has for it, with a warning; a symbol font's bullet keeps its code at U+F000 to U+F0FF; the style that
 //! a list links to a level is applied only where the paragraph names it; and a paragraph whose list or level
 //! can't be read has no marker, with a warning.

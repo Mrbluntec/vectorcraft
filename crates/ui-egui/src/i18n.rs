@@ -703,7 +703,7 @@ fn message_whole(catalog: &I18n, lang: Lang, s: &str) -> String {
     })
 }
 
-/// The text a queued message shows in `lang`: VectorCraft's own is a [`message`], and the text of `app.toast` shows
+/// The text a queued message shows in `lang`: MOGA Vector's own is a [`message`], and the text of `app.toast` shows
 /// as it was given.
 pub(crate) fn toast_text(lang: Lang, toast: vectorcraft_engine::cmd::toast::Toast) -> String {
     toast_text_in(i18n(), lang, toast)
@@ -877,9 +877,9 @@ const UNREAD_KIND_CONTEXT: &str = "unread-kind";
 /// at: its error (`unread_error` in `crates/eps-read/src/import/ai.rs`), or a note on left-out art
 /// (`crates/eps-read/src/import/native/slots.rs`).
 fn lists_unread_kinds(english: &str) -> bool {
-    (english.starts_with("it has {") && english.ends_with("}, which VectorCraft doesn't read from it yet"))
+    (english.starts_with("it has {") && english.ends_with("}, which MOGA Vector doesn't read from it yet"))
         || english.starts_with("hidden layers have art this can't read ({")
-        || english.starts_with("art VectorCraft can't read from the file yet is left out ({")
+        || english.starts_with("art MOGA Vector can't read from the file yet is left out ({")
 }
 
 /// Translates a list of [`UNREAD_KINDS`] and operators in backticks, whose entries are separated by `, ` and, before the

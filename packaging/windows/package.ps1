@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build, sign and package VectorCraft for Windows.
+  Build, sign and package MOGA Vector for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
@@ -78,7 +78,7 @@ if (-not $Nightly) {
   if ($null -eq $env:VECTORCRAFT_PACKAGED) { $env:VECTORCRAFT_PACKAGED = '0' }
 }
 
-Write-Output "VectorCraft $Version for Windows $Arch ($Target)"
+Write-Output "MOGA Vector $Version for Windows $Arch ($Target)"
 
 if ($Nightly) {
   & (Join-Path $PSScriptRoot 'nightly.ps1') -Arch $Arch -Version $Version -Target $Target -TargetDir $TargetDir -Dist $Dist -SkipBuild:$SkipBuild -BuildOnly:$BuildOnly -BuildStage $BuildStage
@@ -116,12 +116,12 @@ $Bin = Join-Path $TargetDir "$Target\release"
 # A nightly executable can never be packaged as the stable app: its identity, its updates and its
 # data folder are the nightly ones, and the MSI would install it over the stable installation.
 $productName = (Get-Item -LiteralPath (Join-Path $Bin 'vectorcraft.exe')).VersionInfo.ProductName
-if ($productName -eq 'VectorCraft Nightly') {
-  throw 'a VectorCraft Nightly executable cannot be packaged as stable (use package.ps1 -Nightly)'
+if ($productName -eq 'MOGA Vector Nightly') {
+  throw 'a MOGA Vector Nightly executable cannot be packaged as stable (use package.ps1 -Nightly)'
 }
 # No VERSIONINFO at all reads as an empty name, and an executable built without the resource
 # compiler (or taken from another source with -SkipBuild) must not reach the stable MSI that way.
-if ($productName -cne 'VectorCraft') {
+if ($productName -cne 'MOGA Vector') {
   throw "the executable has no stable VERSIONINFO (ProductName '$productName'); rebuild with the resource compiler available"
 }
 
@@ -196,7 +196,7 @@ if (Test-Path (Join-Path $Root 'licenses')) {
 }
 
 # ---- MSI ---------------------------------------------------------------------------------------
-# The setup wizard's art, drawn here from the app icon so the MSI shows VectorCraft rather than
+# The setup wizard's art, drawn here from the app icon so the MSI shows MOGA Vector rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
 # over its left side, so that stays white) and a 493x312 backdrop for the Welcome and Finish pages
 # (their text sits on the right; the left 164 px are ours). Both must be 24-bit BMPs.
@@ -231,7 +231,7 @@ function New-InstallerArt([string] $IconPng, [string] $BannerOut, [string] $Dial
 }
 $Banner = Join-Path $Stage 'installer-banner.bmp'
 $Dialog = Join-Path $Stage 'installer-dialog.bmp'
-New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\ai.storyteller.vectorcraft.png') $Banner $Dialog
+New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\ec.moga.vector.png') $Banner $Dialog
 
 $Msi = Join-Path $Dist "vectorcraft-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {

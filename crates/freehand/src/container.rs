@@ -241,7 +241,7 @@ pub fn is_freehand(bytes: &[u8]) -> bool {
 
 fn unsupported(n: &str) -> Error {
     // The same sentence is returned as `Err(format!(...))` below so the i18n scan sees it.
-    format!("unsupported FreeHand version {n}: VectorCraft opens FreeHand 8 to MX (11); open it in a newer FreeHand and save, or export it as EPS, PDF or AI").into()
+    format!("unsupported FreeHand version {n}: MOGA Vector opens FreeHand 8 to MX (11); open it in a newer FreeHand and save, or export it as EPS, PDF or AI").into()
 }
 
 /// How many bytes a buffer that holds `held` grows by to take `n` more: it doubles, and from 256 MiB
@@ -431,7 +431,7 @@ fn header(head: &[u8], len: usize, limits: &Limits) -> Result<Header, Error> {
     let version = match classify(magic) {
         Some(Class::Supported(v)) => v,
         Some(Class::Unsupported(n)) => {
-            return Err(format!("unsupported FreeHand version {n}: VectorCraft opens FreeHand 8 to MX (11); open it in a newer FreeHand and save, or export it as EPS, PDF or AI").into());
+            return Err(format!("unsupported FreeHand version {n}: MOGA Vector opens FreeHand 8 to MX (11); open it in a newer FreeHand and save, or export it as EPS, PDF or AI").into());
         }
         None => return Err("not a FreeHand file".into()),
     };

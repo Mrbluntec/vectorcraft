@@ -58,7 +58,7 @@ pub struct Loaded {
     /// A PDF, or a `.ai` or `.ait` that holds a PDF, read through the editor's own copy of its art
     /// that it carries (its layers), not from its PDF part alone.
     pub editing_data: bool,
-    /// A PDF, `.ai` or `.ait` that carries the editor's own copy of its art or a VectorCraft
+    /// A PDF, `.ai` or `.ait` that carries the editor's own copy of its art or a MOGA Vector
     /// document ([`super::carries_copy`]), whether it was read or not: its text follows `textAs`
     /// only, not `textAsDefault`.
     pub editor_copy: bool,
@@ -237,7 +237,7 @@ fn detect_with(name: &str, bytes: &[u8], drawing: fn(&[u8]) -> bool) -> Option<&
 }
 
 /// Whether the file `name` is an HP-GL plot when it starts with plotter instructions: it is named as one or
-/// has an extension that no other format reads. Text, the formats VectorCraft names as unsupported and the
+/// has an extension that no other format reads. Text, the formats MOGA Vector names as unsupported and the
 /// files File › Open takes in other ways are other formats too.
 fn may_hold_plot(name: &str) -> bool {
     let ext = super::extension(name);
@@ -1277,7 +1277,7 @@ fn file_fonts_for_frame(t: &TextObject, fonts: &[ThreadFont]) -> Vec<FileFont> {
         .collect()
 }
 
-/// The VectorCraft document `doc` that a file carries, read with `notes`, as the source of the art to
+/// The MOGA Vector document `doc` that a file carries, read with `notes`, as the source of the art to
 /// place: its type measured, and as outlines of the text each frame shows when `opts` asks for them.
 fn restored_for_place(mut doc: Document, mut notes: Vec<String>, opts: &LoadOptions) -> (Document, Vec<String>) {
     let fonts = doc.composite_fonts.clone();
@@ -1415,9 +1415,9 @@ pub(super) fn bind_type_left_in_flow(doc: &mut Document, flowed: &[FlowedThread]
 /// Page `page_index` (0-based) read from a PDF or `.ai` (`read`, as [`super::page_document`] reads
 /// it) → (document, notes, false); for a `.ai` saved without PDF compatibility (its page only a
 /// placeholder), the file `name` read as `document.open` reads it with `opts`' password, legacy name
-/// encoding and `textAs`, from its editing copy alone → (document, notes, true). VectorCraft records
+/// encoding and `textAs`, from its editing copy alone → (document, notes, true). MOGA Vector records
 /// that option in the native attachment; its PDF pages can still draw backgrounds or marks. Either
-/// way the type of a VectorCraft document the file carries follows `textAs` too. `textAsDefault`
+/// way the type of a MOGA Vector document the file carries follows `textAs` too. `textAsDefault`
 /// never applies here. So too, read with `opts` but every page, for the first page of a `.ai` or PDF
 /// whose PDF part can't be read and whose editing copy reads; the error of any other page stays. A
 /// shared `file` is read again without a copy of it.
@@ -1446,7 +1446,7 @@ pub(crate) fn page_or_editing_data(
         Err(e) if is_placeholder(&e) => {
             let whole = LoadOptions { password: opts.password.clone(), legacy_names: opts.legacy_names, text_as: opts.text_as, ..Default::default() };
             let l = load_source_with(name, file.into(), &whole)?;
-            // Opening restores a VectorCraft document with its type; art taken from it follows `textAs`.
+            // Opening restores a MOGA Vector document with its type; art taken from it follows `textAs`.
             let (doc, notes) = if l.restored { restored_for_place(l.doc, l.warnings, opts) } else { (l.doc, l.warnings) };
             Ok((doc, notes, true))
         }
@@ -1773,14 +1773,14 @@ pub(super) fn picture_in(file: FileSource<'_>) -> Result<Option<(&'static Format
 }
 
 /// The format of the file `name` that [`load_through`] reads with `opts`, and the file as [`recognized`]
-/// gives it. An error for a file VectorCraft doesn't read, one only a plug-in reads, and a layer comp
+/// gives it. An error for a file MOGA Vector doesn't read, one only a plug-in reads, and a layer comp
 /// asked of a file that opens without its layers.
 fn readable<'a>(name: &str, file: FileSource<'a>, opts: &LoadOptions) -> Result<(&'static Format, FileSource<'a>)> {
     let (format, file) = recognized(name, file)?;
     let format = format.filter(|f| !matches!(f.reader, Reader::Plugin | Reader::ExportOnly));
     let format = format.ok_or_else(|| match super::unsupported(&super::extension(name)) {
         Some(u) => err(format!("can't open `{}`: {}", file_name(name), u.hint)),
-        None => err(format!("can't open `{name}`: not a format VectorCraft reads (see document.formats)")),
+        None => err(format!("can't open `{name}`: not a format MOGA Vector reads (see document.formats)")),
     })?;
     if opts.layer_comp.is_some() && !(matches!(format.id, "psd" | "psb") && opts.layers) {
         return Err(bad("document.open", LAYER_COMP_ONLY));
@@ -1789,7 +1789,7 @@ fn readable<'a>(name: &str, file: FileSource<'a>, opts: &LoadOptions) -> Result<
 }
 
 /// The format of the file `name`, and the file as that format's reader takes it: in memory, unless the
-/// reader takes the parts it needs of one on disk. `None` for a file VectorCraft doesn't read. File › Open
+/// reader takes the parts it needs of one on disk. `None` for a file MOGA Vector doesn't read. File › Open
 /// and File › Place both read a file as this gives it.
 pub(crate) fn recognized<'a>(name: &str, file: FileSource<'a>) -> Result<(Option<&'static Format>, FileSource<'a>)> {
     if let FileSource::File(open) = file {
@@ -2147,7 +2147,7 @@ fn loaded(
             editor_copy = opened.as_ref().is_ok_and(super::carries_copy);
             let recovery_opts = opts;
             // Without `textAs`, `textAsDefault` decides the text of a PDF that carries neither an
-            // editor's copy of its art nor a VectorCraft document ([`LoadOptions::text_as_for`]).
+            // editor's copy of its art nor a MOGA Vector document ([`LoadOptions::text_as_for`]).
             let with_default;
             let opts = match opts.text_as_for(format.id, editor_copy) {
                 t if t != opts.text_as => {
@@ -4327,7 +4327,7 @@ pub(crate) fn open_stored(s: &mut Session, title: &str, bytes: &[u8]) -> Result<
     let opts = LoadOptions::default();
     let mut loaded = load_with("Stored.vectorcraft", bytes, &opts)?;
     if loaded.format.id != "vectorcraft" {
-        return Err(err("not a VectorCraft document"));
+        return Err(err("not a MOGA Vector document"));
     }
     loaded.doc.template = false;
     loaded.doc.title = title.to_string();

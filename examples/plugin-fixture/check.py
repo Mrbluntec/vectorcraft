@@ -1,4 +1,4 @@
-"""Check VectorCraft's bundled Desaturate filter in fresh headless sessions."""
+"""Check MOGA Vector's bundled Desaturate filter in fresh headless sessions."""
 
 import argparse
 import json

@@ -674,7 +674,7 @@ enum Frame {
 pub const OFF_ARTBOARDS: &str = "some of the art is on no artboard: its files have the size of the art";
 
 /// The note on an export with Use Artboard Size to one of [`UNCUT_FORMATS`] of art that crosses the edge of its artboard.
-pub const PAST_ARTBOARD: &str = "DXF, DWG, WMF, PICT and VectorCraft files, and AI, EPS, PDF and SVG files with editing data, can keep whole objects and groups past the artboard";
+pub const PAST_ARTBOARD: &str = "DXF, DWG, WMF, PICT and MOGA Vector files, and AI, EPS, PDF and SVG files with editing data, can keep whole objects and groups past the artboard";
 
 /// The formats that write an object that crosses the edge of the page whole and have no note of their own on it.
 const UNCUT_FORMATS: [&str; 7] = ["dxf", "dwg", "wmf", "pict", "vectorcraft", "ai", "eps"];

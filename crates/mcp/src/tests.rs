@@ -363,11 +363,11 @@ fn headless_command_list_includes_ui_commands() {
     }
     let r = call(&mut s, 40, "command_run", json!({"id": "view.fitArtboard", "params": {}}));
     assert_eq!(r["isError"], true, "{r}");
-    assert!(text_of(&r).contains("needs the open VectorCraft window"), "{r}");
+    assert!(text_of(&r).contains("needs the open MOGA Vector window"), "{r}");
     for (n, id) in [(41, "type.addSessionFonts"), (42, "type.addedFonts")] {
         let r = call(&mut s, n, "command_run", json!({"id": id, "params": {}}));
         assert_eq!(r["isError"], true, "{r}");
-        assert!(text_of(&r).contains("available only in the VectorCraft web app"), "{r}");
+        assert!(text_of(&r).contains("available only in the MOGA Vector web app"), "{r}");
     }
 }
 
@@ -1255,7 +1255,7 @@ fn answer_dialog_needs_the_desktop_app() {
     let mut s = server();
     let r = call(&mut s, 1, "answer_dialog", json!({"action": "confirm"}));
     assert_eq!(r["isError"], true, "{r}");
-    assert!(text_of(&r).contains("needs the open VectorCraft window"), "{r}");
+    assert!(text_of(&r).contains("needs the open MOGA Vector window"), "{r}");
 }
 
 /// How long a fake app waits for [`Remote`] to connect or to send, and how long a test waits for

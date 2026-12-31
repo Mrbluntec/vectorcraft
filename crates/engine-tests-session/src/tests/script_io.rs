@@ -1716,11 +1716,11 @@ fn script_files_write_only_inside_the_automation_write_roots() {
 }
 
 /// The run's temporary folder is checked against the write roots by its own name: a write root named
-/// `VectorCraft Script` in the temporary folder does not take the run's folder beside it.
+/// `MOGA Vector Script` in the temporary folder does not take the run's folder beside it.
 #[test]
 fn script_temporary_folder_is_checked_by_its_own_name() {
     let base = folder("tempname");
-    let named = std::env::temp_dir().join("VectorCraft Script");
+    let named = std::env::temp_dir().join("MOGA Vector Script");
     let made = std::fs::create_dir(&named).is_ok();
     let roots = AutomationRoots::new(&[&base], &[&named]).unwrap();
     let mut s = with_data(&base);

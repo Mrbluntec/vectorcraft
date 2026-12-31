@@ -76,7 +76,7 @@ fn the_managers_need_a_window() {
 fn the_open_commands_accept_builtin_aliases() {
     for (open, key, alias, name) in [
         ("ui.printPresetsDialog", "printPresets", "default", "[Default]"),
-        ("ui.pdfPresetsDialog", "pdfPresets", "default", "VectorCraft Default"),
+        ("ui.pdfPresetsDialog", "pdfPresets", "default", "MOGA Vector Default"),
         ("ui.flattenerPresetsDialog", "flattenerPresets", "high", "High Resolution"),
         ("ui.flattenerPresetsDialog", "flattenerPresets", " MeDiUm ", "Medium Resolution"),
         ("ui.flattenerPresetsDialog", "flattenerPresets", "low", "Low Resolution"),

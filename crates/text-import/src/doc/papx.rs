@@ -13,7 +13,7 @@
 //!   (<https://download.microsoft.com/download/0/b/e/0be8bdd7-e5e8-422a-abfd-4342ed7ad886/word97-2007binaryfileformat(doc)specification.pdf>)
 //!   has 0x6645 for `sprmPHugePapx`, which is read as 0x6646 is.
 //!
-//! These rules are VectorCraft's own: a paragraph whose list can't be read, or is more than [`MAX_LISTS`]
+//! These rules are MOGA Vector's own: a paragraph whose list can't be read, or is more than [`MAX_LISTS`]
 //! lists away, has the formatting of style 0, with a warning.
 
 use std::borrow::Cow;

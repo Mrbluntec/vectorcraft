@@ -563,10 +563,10 @@ pub const UNREAD_KINDS: [&str; 13] = [
 
 /// The entry of [`unread_error`]'s list for the operators the reader doesn't know: `{ops}` is the operators, each in
 /// backticks, separated by commas.
-pub const UNKNOWN_OPERATORS: &str = "operators VectorCraft doesn't know ({ops})";
+pub const UNKNOWN_OPERATORS: &str = "operators MOGA Vector doesn't know ({ops})";
 
 /// The kind of art that is left out with its dictionary, whose type, `{type}`, the reader doesn't know.
-pub const UNKNOWN_PART: &str = "art in a part of the file that VectorCraft doesn't know (`{type}`)";
+pub const UNKNOWN_PART: &str = "art in a part of the file that MOGA Vector doesn't know (`{type}`)";
 
 /// Name the unread kinds that keep a file from opening without page art.
 pub(super) fn unread_error<'a>(unread: impl Iterator<Item = &'a String>) -> String {
@@ -579,5 +579,5 @@ pub(super) fn unread_error<'a>(unread: impl Iterator<Item = &'a String>) -> Stri
         list.insert(UNKNOWN_OPERATORS.replace("{ops}", &ops.join(", ")));
     }
     let list: Vec<&str> = list.iter().map(String::as_str).collect();
-    format!("it has {}, which VectorCraft doesn't read from it yet", join_and(&list))
+    format!("it has {}, which MOGA Vector doesn't read from it yet", join_and(&list))
 }

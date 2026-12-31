@@ -15,7 +15,7 @@ fn within_group(label: &'static str, id: &'static str) -> Node {
     Node::Item(Item::new(CommandRef::with_params(id, serde_json::Value::Null), label).alternate(group))
 }
 
-/// The in-window and native menu tree. The in-window bar skips the VectorCraft menu (see
+/// The in-window and native menu tree. The in-window bar skips the MOGA Vector menu (see
 /// `menu_bar`); the native Mac bar is composed from the whole tree (see `native_menu`).
 /// `english_names` is Preferences › Type › Show Font Names in English (the Type → Font labels
 /// follow it; tests use the default `true`).
@@ -79,7 +79,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
         (
             // The application menu, shown on macOS only: the layout merges it with the items the
             // other menus tag with a role (Settings, Quit). It stays first.
-            "VectorCraft",
+            "MOGA Vector",
             app_menu(),
         ),
         (
@@ -835,16 +835,16 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 Sep,
                 c("Join Our Discord", "help.discord"),
                 c("ArtCraft Website", "help.website"),
-                c("VectorCraft on getartcraft.com", "help.appPage"),
-                c("VectorCraft on GitHub", "help.github"),
+                c("MOGA Vector on getartcraft.com", "help.appPage"),
+                c("MOGA Vector on GitHub", "help.github"),
                 Sep,
-                c("VectorCraft Help…", "help.discover"),
+                c("MOGA Vector Help…", "help.discover"),
                 c("What's New…", "help.whatsNew"),
                 c("Safe Mode…", "help.safeMode"),
                 c("Copy Troubleshooting Info", "help.copyTroubleshootingInfo"),
                 Sep,
                 c("Check for Updates…", "help.checkForUpdates"),
-                c("About VectorCraft", "help.about").role(ItemRole::About).platforms(not_mac()),
+                c("About MOGA Vector", "help.about").role(ItemRole::About).platforms(not_mac()),
             ],
         ),
     ]
@@ -918,7 +918,7 @@ fn app_menu() -> Vec<Node> {
         crate::theme::Brightness::ALL.iter().map(|b| cp(b.label(), "window.brightness", json!({ "brightness": b.id() }))).collect();
     let mac = Platforms::MAC;
     vec![
-        c("About VectorCraft", "help.about").role(ItemRole::About).platforms(mac),
+        c("About MOGA Vector", "help.about").role(ItemRole::About).platforms(mac),
         c("Join Our Discord", "help.discord").platforms(mac),
         sub("Settings", settings).role(ItemRole::Settings).platforms(mac),
         sub("Language", language).role(ItemRole::Language).platforms(mac),

@@ -1311,7 +1311,7 @@ pub(in crate::canvas) fn live_paint_gap_overlays(app: &mut VectorcraftApp) -> Ve
 const COMB_SAMPLES: usize = 16;
 /// The comb's length at zoom 1, in screen points squared: a curve that bends with a radius of
 /// 100 screen points has teeth 20 screen points long at any zoom, before [`limited_tooth`].
-/// VectorCraft's own value.
+/// MOGA Vector's own value.
 const COMB_SCALE: f64 = 2000.0;
 /// The length in screen points that no tooth passes.
 const COMB_LONGEST: f64 = 60.0;

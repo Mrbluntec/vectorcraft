@@ -1,4 +1,4 @@
-//! VectorCraft desktop app.
+//! MOGA Vector desktop app.
 //!
 //! Usage: `vectorcraft [--control <port> [--automation-read-root <dir>]... [--automation-write-root <dir>]...]
 //! [--in-window-menus] [--new-instance] [--safe-mode] [--present-mode <mode>] [--frame-latency <frames>] [--] [files…]`,
@@ -7,7 +7,7 @@
 //! Any other argument starting with '-' (not `-` alone) is an error; after `--`, every argument is
 //! a file.
 //!
-//! Files given while VectorCraft already runs open in that window, unless `--new-instance` is given
+//! Files given while MOGA Vector already runs open in that window, unless `--new-instance` is given
 //! (Windows and Linux; `single_instance`).
 //!
 //! `--in-window-menus` (or `VECTORCRAFT_IN_WINDOW_MENUS=1`) keeps the menus inside the window on
@@ -218,12 +218,12 @@ fn home_monitor(window: &winit::window::Window, monitors: &[craft::behavior::Mon
 
 /// The window, Dock, taskbar and app-switcher icon (`assets/app-icon/`, see its README). macOS gets
 /// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
-/// `packaging/linux/ai.storyteller.vectorcraft.desktop` so Wayland docks find the launcher icon.
+/// `packaging/linux/ec.moga.vector.desktop` so Wayland docks find the launcher icon.
 fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
     let png: &[u8] = include_bytes!("../../../assets/app-icon/vectorcraft-macos-512.png");
     #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.vectorcraft.png");
+    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.vector.png");
     eframe::icon_data::from_png_bytes(png).unwrap_or_default()
 }
 
@@ -247,7 +247,7 @@ fn tell_opengl_start(app: &mut VectorcraftApp, gl: &eframe::glow::Context) {
     let summary = format!("OpenGL {}.{} ({})", version.major, version.minor, version.vendor_info.trim());
     log::info!("rendering with {summary}");
     app.status_first(format!(
-        "Metal found no graphics processor that could show the window, so VectorCraft started again with {summary}. Showing it through Metal needs a graphics processor that supports Metal"
+        "Metal found no graphics processor that could show the window, so MOGA Vector started again with {summary}. Showing it through Metal needs a graphics processor that supports Metal"
     ));
     app.graphics_adapter = Some(summary);
 }
@@ -260,25 +260,25 @@ fn tell_graphics_start(app: &mut VectorcraftApp, summary: &str, software: bool, 
     let notice = if software {
         // No graphics processor could show the window, so Mesa draws it on the CPU (#2654).
         format!(
-            "No graphics processor could show the window, so VectorCraft started again on {summary}, which draws on the CPU and is slower. Showing it on the graphics processor needs a driver with {}",
+            "No graphics processor could show the window, so MOGA Vector started again on {summary}, which draws on the CPU and is slower. Showing it on the graphics processor needs a driver with {}",
             gpu::NEEDS
         )
     } else if !skipped.is_empty() {
         // A processor chosen in Settings can be the one that can't show the window.
         if chosen_gpu {
             format!(
-                "The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)"
+                "The graphics processor tried first couldn't show the window, so MOGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)"
             )
         } else {
-            format!("The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}")
+            format!("The graphics processor tried first couldn't show the window, so MOGA Vector started again on {summary}")
         }
     } else {
         match crash {
             Some(gpu::Crash::Adapter { name, .. }) => format!(
-                "The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
+                "The last start of MOGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
             ),
             Some(gpu::Crash::Listing) => format!(
-                "The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
+                "The last start of MOGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
             ),
             None => return,
         }
@@ -405,7 +405,7 @@ struct App {
 const USAGE: &str = "\
 Usage: vectorcraft [options] [files…]
 
-Opens the VectorCraft desktop app with the given files.
+Opens the MOGA Vector desktop app with the given files.
 
 Options:
   --control <port>               Start the localhost JSON-lines control server on <port>
@@ -420,10 +420,10 @@ Options:
                                  (may be given more than once)
   --in-window-menus              Keep the menus inside the window on macOS
                                  (or VECTORCRAFT_IN_WINDOW_MENUS=1)
-  --new-instance                 Open the files in a new window even when VectorCraft
+  --new-instance                 Open the files in a new window even when MOGA Vector
                                  already runs (Windows and Linux)
   --safe-mode                    Start without plug-ins: none loads or runs until
-                                 VectorCraft starts normally (Help › Safe Mode); the
+                                 MOGA Vector starts normally (Help › Safe Mode); the
                                  files open in a new window, as with --new-instance
   --present-mode <mode>          How frames reach the display: fifo (vsync),
                                  autovsync (the default; relaxed vsync where the
@@ -547,7 +547,7 @@ fn read_command_line(
                 let line = match build_flavor::COMPILED {
                     build_flavor::BuildFlavor::Stable => format!("vectorcraft {}\n", vectorcraft_ui_egui::os_window::version()),
                     build_flavor::BuildFlavor::NightlyV1 => {
-                        format!("VectorCraft {}\n", build_flavor::version(build_flavor::COMPILED, vectorcraft_ui_egui::os_window::version()))
+                        format!("MOGA Vector {}\n", build_flavor::version(build_flavor::COMPILED, vectorcraft_ui_egui::os_window::version()))
                     }
                 };
                 let _ = std::io::Write::write_all(&mut std::io::stdout(), line.as_bytes());
@@ -665,12 +665,12 @@ fn channel_name() -> &'static str {
 /// app has no message box of its own before eframe starts (its dialogs are egui windows), so the
 /// text goes to standard error, which a Launcher launch records.
 fn report_launch_profile_error(error: &str) {
-    eprintln!("VectorCraft launch profile: {error}");
+    eprintln!("MOGA Vector launch profile: {error}");
 }
 
 fn write_nightly_version() {
     use std::io::Write as _;
-    let line = format!("VectorCraft {}\n", build_flavor::version(build_flavor::COMPILED, env!("VECTORCRAFT_BUILT_VERSION")));
+    let line = format!("MOGA Vector {}\n", build_flavor::version(build_flavor::COMPILED, env!("VECTORCRAFT_BUILT_VERSION")));
     let _ = std::io::stdout().write_all(line.as_bytes());
 }
 
@@ -725,7 +725,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
 }
 
 /// Agents in the open window (`vectorcraft_ui_egui::agents`): while the person lets agents use
-/// VectorCraft (“Let AI agents use this window”, or with the `AI-MCP` flag the ArtCraft Launcher's switch), the window serves agents on loopback and publishes the connection in its
+/// MOGA Vector (“Let AI agents use this window”, or with the `AI-MCP` flag the ArtCraft Launcher's switch), the window serves agents on loopback and publishes the connection in its
 /// settings folder, where `vectorcraft-cli mcp` finds it. A connection file a crashed run left is
 /// removed first. With `--control` (`control_port`, served by `launched`) that channel serves the
 /// whole run and the link stays off. A nightly and a run without preferences have no link.
@@ -743,7 +743,7 @@ fn agents_link(ctx: &egui::Context, control_port: Option<u16>, launched: Option<
         agent_settings::write_settings(&save_dir, settings, connect_agents)
             .map_err(|e| format!("couldn't save the agent settings in {}: {e}", save_dir.display()))
     });
-    let version = format!("VectorCraft {}", env!("VECTORCRAFT_BUILT_VERSION"));
+    let version = format!("MOGA Vector {}", env!("VECTORCRAFT_BUILT_VERSION"));
     // Settings and consent from one read of the file, read again whenever another window saves, so
     // a revoke there stops this window's link too.
     let ((settings, connect_agents), reload) = agent_settings::read_and_follow(&dir);
@@ -813,7 +813,7 @@ fn previous_nightly_session_was_unclean(nightly: bool) -> bool {
 
 /// The first log lines: the version and channel, then a nightly's profile root.
 fn log_startup(nightly: bool) {
-    log::info!("VectorCraft {} ({})", vectorcraft_ui_egui::os_window::version(), channel_name());
+    log::info!("MOGA Vector {} ({})", vectorcraft_ui_egui::os_window::version(), channel_name());
     if nightly {
         log::info!("nightly profile: {}", nightly_root().map(|root| root.display().to_string()).unwrap_or_default());
     }
@@ -852,7 +852,7 @@ fn queue_open_handoff() -> Option<String> {
 #[cfg(any(all(target_os = "macos", feature = "wgpu"), test))]
 fn tell_lost_files(app: &mut VectorcraftApp, error: Option<&str>) {
     if let Some(e) = error {
-        app.status_first(format!("VectorCraft started again, but the files it was asked to open were lost ({e}). Open them again"));
+        app.status_first(format!("MOGA Vector started again, but the files it was asked to open were lost ({e}). Open them again"));
     }
 }
 
@@ -902,7 +902,7 @@ fn main() -> std::process::ExitCode {
     // Before desktop services, so every start-up warning is recorded (`logging`).
     let logger = logging::install();
     log_startup(nightly);
-    // Files opened from the file manager while VectorCraft runs open in its window (#4892). Before
+    // Files opened from the file manager while MOGA Vector runs open in its window (#4892). Before
     // the log file is attached: a launch that hands its files over leaves the running app's log be.
     #[cfg(not(target_os = "macos"))]
     // A launch that sets the presentation runs as its own app: a running app keeps its own surface.
@@ -912,7 +912,7 @@ fn main() -> std::process::ExitCode {
     }
     #[cfg(target_os = "macos")]
     let _ = new_instance;
-    // Before any clipboard: every system clipboard of the process names VectorCraft's own copy alike.
+    // Before any clipboard: every system clipboard of the process names MOGA Vector's own copy alike.
     vectorcraft_ui_egui::sysclip::register_formats();
     // Before the first render: the cores the process may run on.
     #[cfg(windows)]
@@ -922,7 +922,7 @@ fn main() -> std::process::ExitCode {
     system_fonts::install();
     #[cfg(target_os = "macos")]
     mac_fonts::install();
-    // VectorCraft's own Fonts folder, which text.addFontFiles copies fonts into.
+    // MOGA Vector's own Fonts folder, which text.addFontFiles copies fonts into.
     prefs_dir::install_fonts();
     prefs_dir::install_saved_font_list("app");
     // Language packs: installs and index fetches run on their own threads, so the window keeps
@@ -943,7 +943,7 @@ fn main() -> std::process::ExitCode {
     if let Some(logger) = logger {
         match log_dir().filter(|_| prefs_enabled()) {
             Some(dir) => match logging::attach(logger, &dir) {
-                Ok(path) => log::info!("VectorCraft {}, log file {}", vectorcraft_ui_egui::os_window::version(), path.display()),
+                Ok(path) => log::info!("MOGA Vector {}, log file {}", vectorcraft_ui_egui::os_window::version(), path.display()),
                 // Standard error only by now (`attach_dir` gave up on the file); unlike `eprintln!`, never panics.
                 Err(e) => log::warn!("no log file: {e}"),
             },
@@ -1491,7 +1491,7 @@ fn main() -> std::process::ExitCode {
     match outcome {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
-            log::error!("VectorCraft stopped: {e}");
+            log::error!("MOGA Vector stopped: {e}");
             std::process::ExitCode::FAILURE
         }
     }

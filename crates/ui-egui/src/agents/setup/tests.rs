@@ -25,8 +25,8 @@ fn server(setup: &AgentSetup) -> Value {
 
 #[test]
 fn the_tool_beside_the_app_is_run_by_its_whole_path() {
-    let found = setup("/Applications/VectorCraft.app/Contents/MacOS/VectorCraft", &[]).unwrap();
-    let cli = Path::new("/Applications/VectorCraft.app/Contents/MacOS").join(format!("vectorcraft-cli{}", std::env::consts::EXE_SUFFIX));
+    let found = setup("/Applications/MOGA Vector.app/Contents/MacOS/MOGA Vector", &[]).unwrap();
+    let cli = Path::new("/Applications/MOGA Vector.app/Contents/MacOS").join(format!("vectorcraft-cli{}", std::env::consts::EXE_SUFFIX));
     assert_eq!(server(&found), json!({"command": cli.to_str().unwrap(), "args": ["mcp"]}));
 }
 
@@ -48,17 +48,17 @@ fn a_path_with_spaces_or_quotes_is_one_word_of_the_command() {
 
 #[test]
 fn a_flatpak_and_an_appimage_run_the_tool_through_the_package() {
-    let flatpak = [("FLATPAK_ID", "ai.storyteller.vectorcraft")];
+    let flatpak = [("FLATPAK_ID", "ec.moga.vector")];
     let found = setup("/app/bin/vectorcraft", &flatpak).unwrap();
     assert_eq!(
         found.command_for(Shell::Posix),
-        "claude mcp add --scope user vectorcraft -- flatpak run --command=vectorcraft-cli ai.storyteller.vectorcraft mcp"
+        "claude mcp add --scope user vectorcraft -- flatpak run --command=vectorcraft-cli ec.moga.vector mcp"
     );
-    let image = [("APPIMAGE", "/home/ann/VectorCraft.AppImage"), ("APPDIR", "/tmp/.mount_Vector")];
+    let image = [("APPIMAGE", "/home/ann/MOGA Vector.AppImage"), ("APPDIR", "/tmp/.mount_Vector")];
     assert!(!found.in_app_image());
     let found = setup("/tmp/.mount_Vector/usr/bin/vectorcraft", &image).unwrap();
     assert!(found.in_app_image());
-    assert_eq!(server(&found), json!({"command": "/home/ann/VectorCraft.AppImage", "args": ["--cli", "mcp"]}));
+    assert_eq!(server(&found), json!({"command": "/home/ann/MOGA Vector.AppImage", "args": ["--cli", "mcp"]}));
 }
 
 /// A program inherits the variables of the Flatpak or AppImage that started it, such as a terminal's.
@@ -81,8 +81,8 @@ fn the_settings_folder_the_window_was_started_with_is_passed_on() {
     );
     assert_eq!(server(&found)["env"], json!({"VECTORCRAFT_CONFIG_DIR": "/work/my settings"}));
 
-    let found = setup("/app/bin/vectorcraft", &[folder, ("FLATPAK_ID", "ai.storyteller.vectorcraft")]).unwrap();
-    let args = ["run", "--command=vectorcraft-cli", "--env=VECTORCRAFT_CONFIG_DIR=/work/my settings", "ai.storyteller.vectorcraft", "mcp"];
+    let found = setup("/app/bin/vectorcraft", &[folder, ("FLATPAK_ID", "ec.moga.vector")]).unwrap();
+    let args = ["run", "--command=vectorcraft-cli", "--env=VECTORCRAFT_CONFIG_DIR=/work/my settings", "ec.moga.vector", "mcp"];
     assert_eq!(server(&found), json!({"command": "flatpak", "args": args}));
 
     let empty = setup("/usr/bin/vectorcraft", &[("VECTORCRAFT_CONFIG_DIR", "")]).unwrap();
@@ -93,10 +93,10 @@ fn the_settings_folder_the_window_was_started_with_is_passed_on() {
 fn an_install_without_a_lasting_tool_has_no_command() {
     // A Flatpak built without the tool has none either.
     for exe in ["/opt/vectorcraft", "/app/bin/vectorcraft"] {
-        let missing = AgentSetup::of(Path::new(exe), |key| (key == "FLATPAK_ID").then(|| "ai.storyteller.vectorcraft".into()), |_| false);
+        let missing = AgentSetup::of(Path::new(exe), |key| (key == "FLATPAK_ID").then(|| "ec.moga.vector".into()), |_| false);
         assert_eq!(missing, Err(SetupProblem::NoCli), "{exe}");
     }
-    let moved = setup("/private/var/folders/x/T/AppTranslocation/1/d/VectorCraft.app/Contents/MacOS/VectorCraft", &[]);
+    let moved = setup("/private/var/folders/x/T/AppTranslocation/1/d/MOGA Vector.app/Contents/MacOS/MOGA Vector", &[]);
     assert_eq!(moved, Err(SetupProblem::TemporaryCopy));
 }
 
@@ -105,7 +105,7 @@ fn an_install_without_a_lasting_tool_has_no_command() {
 #[test]
 fn an_app_on_its_disk_image_has_no_command() {
     let volume = tempfile::tempdir().unwrap();
-    let exe = volume.path().join("VectorCraft.app/Contents/MacOS/VectorCraft");
+    let exe = volume.path().join("MOGA Vector.app/Contents/MacOS/MOGA Vector");
     let found = || AgentSetup::of(&exe, |_| None, |_| true);
     assert!(found().is_ok());
     std::os::unix::fs::symlink("/Applications", volume.path().join("Applications")).unwrap();
@@ -132,12 +132,12 @@ fn links_lead_to_the_install() {
     let mount = base.join("mount");
     std::os::unix::fs::symlink(&install, &mount).unwrap();
     let env = |key: &str| match key {
-        "APPIMAGE" => Some(OsString::from("/home/ann/VectorCraft.AppImage")),
+        "APPIMAGE" => Some(OsString::from("/home/ann/MOGA Vector.AppImage")),
         "APPDIR" => Some(mount.clone().into_os_string()),
         _ => None,
     };
     let found = AgentSetup::of(&exe, env, Path::is_file).unwrap();
-    assert_eq!(server(&found)["command"], "/home/ann/VectorCraft.AppImage");
+    assert_eq!(server(&found)["command"], "/home/ann/MOGA Vector.AppImage");
 }
 
 /// A client registered while agents can't reach the window would work outside the agent folders, so there is a command
@@ -149,7 +149,7 @@ fn the_command_is_given_only_while_agents_reach_the_window() {
     let agents = |switch: AgentSwitch, consent: bool, control: bool| {
         let mut settings = AgentSettings::default();
         settings.allow_agent_control = control;
-        Agents::new(None, "VectorCraft test".into(), switch, settings, Box::new(|_, _| Ok(())))
+        Agents::new(None, "MOGA Vector test".into(), switch, settings, Box::new(|_, _| Ok(())))
             .with_default_folder(None)
             .with_connect_agents(consent)
             .with_setup(Ok(running("/usr/bin/vectorcraft-cli")))

@@ -1,6 +1,6 @@
 {
   "id": "vectorcraft",
-  "name": "VectorCraft",
+  "name": "MOGA Vector",
   "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
   "sources": [
     "vectorcraft.wxs"
@@ -27,19 +27,19 @@
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\MOGA Vector",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\MOGA Vector",
       "DesktopShortcut",
       "#1"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\MOGA Vector",
       "StartMenuShortcut",
       "#1"
     ],
@@ -47,7 +47,7 @@
       "-1",
       "Software\\Classes\\CLSID\\{1971F5DA-D761-4655-AB25-6B3825BD1748}",
       "",
-      "VectorCraft document thumbnail handler"
+      "MOGA Vector document thumbnail handler"
     ],
     [
       "-1",
@@ -81,81 +81,81 @@
     ],
     [
       "-1",
-      "Software\\Classes\\VectorCraft.Document",
+      "Software\\Classes\\MOGA Vector.Document",
       "",
-      "VectorCraft Document"
+      "MOGA Vector Document"
     ],
     [
       "-1",
-      "Software\\Classes\\VectorCraft.Document\\DefaultIcon",
+      "Software\\Classes\\MOGA Vector.Document\\DefaultIcon",
       "",
       "[#VectorcraftExe],0"
     ],
     [
       "-1",
-      "Software\\Classes\\VectorCraft.Document\\shell\\open\\command",
+      "Software\\Classes\\MOGA Vector.Document\\shell\\open\\command",
       "",
       "\"[#VectorcraftExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\VectorCraft.Template",
+      "Software\\Classes\\MOGA Vector.Template",
       "",
-      "VectorCraft Template"
+      "MOGA Vector Template"
     ],
     [
       "-1",
-      "Software\\Classes\\VectorCraft.Template\\DefaultIcon",
+      "Software\\Classes\\MOGA Vector.Template\\DefaultIcon",
       "",
       "[#VectorcraftExe],0"
     ],
     [
       "-1",
-      "Software\\Classes\\VectorCraft.Template\\shell\\open\\command",
+      "Software\\Classes\\MOGA Vector.Template\\shell\\open\\command",
       "",
       "\"[#VectorcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.vectorcraft\\OpenWithProgids",
-      "VectorCraft.Document",
+      "MOGA Vector.Document",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.drawcraft\\OpenWithProgids",
-      "VectorCraft.Document",
+      "MOGA Vector.Document",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.vctemplate\\OpenWithProgids",
-      "VectorCraft.Template",
+      "MOGA Vector.Template",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.vectorcraft",
       "",
-      "VectorCraft.Document"
+      "MOGA Vector.Document"
     ],
     [
       "-1",
       "Software\\Classes\\.drawcraft",
       "",
-      "VectorCraft.Document"
+      "MOGA Vector.Document"
     ],
     [
       "-1",
       "Software\\Classes\\.vctemplate",
       "",
-      "VectorCraft.Template"
+      "MOGA Vector.Template"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe",
       "FriendlyAppName",
-      "VectorCraft"
+      "MOGA Vector"
     ],
     [
       "-1",
@@ -172,38 +172,38 @@
     [
       "-1",
       "Software\\RegisteredApplications",
-      "VectorCraft",
+      "MOGA Vector",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities",
       "ApplicationName",
-      "VectorCraft"
+      "MOGA Vector"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities",
       "ApplicationDescription",
-      "VectorCraft vector illustration app"
+      "MOGA Vector vector illustration app"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities\\FileAssociations",
       ".vectorcraft",
-      "VectorCraft.Document"
+      "MOGA Vector.Document"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities\\FileAssociations",
       ".drawcraft",
-      "VectorCraft.Document"
+      "MOGA Vector.Document"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities\\FileAssociations",
       ".vctemplate",
-      "VectorCraft.Template"
+      "MOGA Vector.Template"
     ]
   ],
   "fileTypes": [

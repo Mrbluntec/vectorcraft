@@ -9,7 +9,7 @@ use vectorcraft_doc::{Document, ImageBlob, MAX_RASTER_ALLOC};
 use super::{Found, Group, LinkPlace, Resolved, anchor_links, link_place, previewing, read_blob};
 
 /// Bytes that the linked files of a document may take in memory together as it is read, a limit of
-/// VectorCraft's own. A file past it is read only when the free memory is known and has room for it. The
+/// MOGA Vector's own. A file past it is read only when the free memory is known and has room for it. The
 /// size of a file on disk tells whether it has room, and what is kept of it counts once it is read: the last
 /// file read can go past the limit by its preview, or by the plates of a DCS file.
 const LINKED_BYTES: u64 = 2 * MAX_RASTER_ALLOC;

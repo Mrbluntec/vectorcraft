@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
-<dictionary title="VectorCraft Terminology">
+<dictionary title="MOGA Vector Terminology">
 	<suite name="Standard Suite" code="core" description="Documents and the commands that work on them.">
 		<enumeration name="save options" code="savo">
 			<enumerator name="yes" code="yes " description="Save the changes."/>
 			<enumerator name="no" code="no  " description="Discard the changes."/>
 			<enumerator name="ask" code="ask " description="Leave a document with unsaved changes open and report an error."/>
 		</enumeration>
-		<class name="application" code="capp" description="VectorCraft.">
+		<class name="application" code="capp" description="MOGA Vector.">
 			<property name="name" code="pnam" type="text" access="r" description="The name of the application."/>
 			<property name="version" code="vers" type="text" access="r" description="The version of the application."/>
 			<element type="document" access="r"/>
@@ -49,7 +49,7 @@
 			<parameter name="saving in" code="kfil" type="file" optional="yes" description="The file to save to before closing."/>
 		</command>
 	</suite>
-	<suite name="VectorCraft Suite" code="VCft" description="Commands of VectorCraft.">
+	<suite name="MOGA Vector Suite" code="VCft" description="Commands of MOGA Vector.">
 		<command name="open artwork" code="VCftopen" description="Open files that automation may read, and give their documents. AppleScript's own open opens files as the Finder does and gives none.">
 			<direct-parameter description="The file or files.">
 				<type type="file"/>

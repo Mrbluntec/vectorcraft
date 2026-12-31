@@ -35,7 +35,7 @@ are:
 At most six are kept, largest region first. They are fixed while the other colours are refitted around
 them, mixed-colour merging leaves them alone, and Noise removal keeps their regions of 4 pixels or more
 (smaller specks of them still go). This follows the idea of salient-colour preservation in palette
-reduction (Fukuda et al. 2019, doi:10.1117/12.2521607); the rule and its numbers are VectorCraft's own.
+reduction (Fukuda et al. 2019, doi:10.1117/12.2521607); the rule and its numbers are MOGA Vector's own.
 Full Tone, Limited and the continuous-tone route of Automatic are unchanged.
 
 Tests (code-drawn): `automatic_keeps_a_rare_distinct_stem_or_patch` (2, 3, 5 and 8 flat colours and a
@@ -84,7 +84,7 @@ between two other colors that mix to it, away from the strokes.
 
 A color needs at least eight joined pixels, and up to 0.1% of the picture as the image gets more
 uneven. The colors added this way never go past the Colors setting, which white is not counted in. The
-rules and their numbers are VectorCraft's own.
+rules and their numbers are MOGA Vector's own.
 
 Tests (code-drawn): `thin_rings_beside_solid_art_keep_their_colors`, `thin_rings_in_a_jpeg_keep_their_colors`,
 `edges_faint_strokes_and_jpeg_speckle_add_no_color`, `hairlines_gaps_and_subpixel_stems_add_no_color`,
@@ -216,7 +216,7 @@ sides of the crack) and `subpixel::tests` (the rule, and one decision for a whol
 within 2 px of it, so the middle of an edge blurred over more than about 4 px kept the palette's
 in-between tones and traced as rings of thin paths around the edge. In Color with a Limited palette of
 at most 16 colors and in Grayscale with at most 16 grays, `cut_edge::settled_wide` now does the work, by
-VectorCraft's own rule (RGB distances, 0 to 255 a channel; Grayscale reads each pixel as its gray). A
+MOGA Vector's own rule (RGB distances, 0 to 255 a channel; Grayscale reads each pixel as its gray). A
 blend pixel with no own pixel of its color within 4 px pairs the 8 own colors within 8 px that are nearest
 to its color. It takes the nearer side of the pair it is best a blend of when that pair explains it twice
 as well as its own color, or when it lies between the two and off the line between them by less than 0.15
@@ -247,7 +247,7 @@ and the outline kept a corner at every step. `subpixel::outline` now reads a run
 1 to 8 px (`STAIR_MAX`), each turning one way where it starts and the other where it ends, with no
 junction on it, as a staircase when the run's own cracks pass `subpixel::low_contrast`. A run is cut at
 any step whose own cracks show half of the step between the two colors or more. The 8 px limit and the
-one-half cut are VectorCraft's own values. The run's edges are then steps, as one-pixel steps already
+one-half cut are MOGA Vector's own values. The run's edges are then steps, as one-pixel steps already
 were: the outline has no corner where two of them meet, and each gives one point, its middle, moved by the
 mean of its cracks' shifts. Where a run meets an edge that is not a step, the corner between them stays,
 so a straight edge longer than 8 px next to a staircase stays straight. A straight edge of 8 px or less
@@ -345,7 +345,7 @@ Tests: `fit::sharp_corner_tests` and `logo::sharp::tests`.
 ## High Fidelity Photo in Full Tone
 High Fidelity Photo traces with Palette › Full Tone at Color detail 85 and Method › Abutting. It traced
 with a Limited palette of 64 colors, Overlapping, before. Paths, Corners and Noise stay 50, 50 and 5.
-These are VectorCraft's own values. Low Fidelity Photo keeps its Limited palette of 20 colors.
+These are MOGA Vector's own values. Low Fidelity Photo keeps its Limited palette of 20 colors.
 
 Palette › Full Tone splits its colors until none spans more than its width limit. Then, while it has
 fewer colors than Color detail's value (85 at 85), it splits the narrower ones too, where the image has
@@ -436,7 +436,7 @@ beside them blended with the transparent background. A single pixel whose longes
 between colors keeps the previous rule. The rule changes only which
 color a region joins, and higher Noise still continues the same merge sequence. It applies in Color
 and Grayscale: in Black and White a region has only one neighboring color. The values are
-VectorCraft's own. 6 Colors and 16 Colors move from Noise 15 to 8, and Black and White Logo from 25 to 5.
+MOGA Vector's own. 6 Colors and 16 Colors move from Noise 15 to 8, and Black and White Logo from 25 to 5.
 The new Noise values were chosen with the rule in place, and the measurements below include both
 changes.
 
@@ -1583,8 +1583,8 @@ The remaining spur/extra-junction target is not met by this graph-only change.
 
 ## Current implementation and performance (2026-12-22)
 
-The quality measurements above describe their dated VectorCraft implementation
-and inputs. VectorCraft currently builds `vectorcraft-trace` under `crates/trace`;
+The quality measurements above describe their dated MOGA Vector implementation
+and inputs. MOGA Vector currently builds `vectorcraft-trace` under `crates/trace`;
 the separate Craft Libs `craft-trace` crate has received recent logo contour,
 palette, smoothing and centerline performance work. Examples include merged
 [craft-libs#10303](https://github.com/storytold/craft-libs/pull/10303),
@@ -1596,11 +1596,11 @@ The shared work in [#10417](https://github.com/storytold/craft-libs/pull/10417),
 [#10420](https://github.com/storytold/craft-libs/pull/10420) was still open in this
 review.
 
-A Craft Libs pin update alone does not switch VectorCraft to the shared tracer.
+A Craft Libs pin update alone does not switch MOGA Vector to the shared tracer.
 Adoption is planned with comparison of existing presets, trace geometry and
 output quality. Until that integration is validated, the improvements belong
 to the shared crate's own output. The dated quality measurements and
-VectorCraft parity estimates have not been rerun or revised here.
+MOGA Vector parity estimates have not been rerun or revised here.
 
 ## Revision history
 

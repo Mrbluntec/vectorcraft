@@ -1,14 +1,14 @@
-# Releasing VectorCraft
+# Releasing MOGA Vector
 
 > **Last updated:** 2026-10-12 · **Change:** minor (RPM runtime capabilities and metadata checks, #1275)
 
 Every push to the `release` branch runs `.github/workflows/release.yml`. The workflow builds
 installers for macOS, Windows, Linux (including Flatpak bundles and a RISC-V tarball) and FreeBSD, plus the web build, and creates or updates a
-**draft** GitHub Release named `VectorCraft v<version>`. Nobody sees a draft until a maintainer
+**draft** GitHub Release named `MOGA Vector v<version>`. Nobody sees a draft until a maintainer
 publishes it.
 
-User-facing names say **VectorCraft**. Files, binaries and ids stay lowercase
-(`vectorcraft-<version>-<platform>-<arch>.<ext>`, `ai.storyteller.vectorcraft`).
+User-facing names say **MOGA Vector**. Files, binaries and ids stay lowercase
+(`vectorcraft-<version>-<platform>-<arch>.<ext>`, `ec.moga.vector`).
 
 ## Cutting a release
 
@@ -37,10 +37,10 @@ User-facing names say **VectorCraft**. Files, binaries and ids stay lowercase
 
    `version set` prints a reminder when What's New is for another release. Commit the change
    (`Cargo.toml` + `Cargo.lock`) through the normal review flow, as a
-   `Release: VectorCraft v0.4.0` commit whose message says what changed for users.
+   `Release: MOGA Vector v0.4.0` commit whose message says what changed for users.
 3. **Merge `main` into `release`** (or fast-forward it) and push. The workflow starts by itself.
 4. **Wait for the draft.** When every job is done (macOS notarization is the slow part), the
-   Releases page has a draft `VectorCraft v0.4.0`, targeting the pushed commit, with every
+   Releases page has a draft `MOGA Vector v0.4.0`, targeting the pushed commit, with every
    artifact and `SHA256SUMS.txt`. The notes are generated from the merged pull requests.
 5. **Check it.** Download an installer or two, check their signatures, and read the job summaries.
    [Secrets](#secrets) lists what a missing signing secret does on each platform.
@@ -135,20 +135,20 @@ stages on a small workspace.
 ### macOS
 
 `packaging/macos/package.sh` builds `aarch64-apple-darwin` and `x86_64-apple-darwin` with
-`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo` and assembles `VectorCraft.app`:
+`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo` and assembles `MOGA Vector.app`:
 
-- `Info.plist` is generated from `Info.plist.in` (bundle id `ai.storyteller.vectorcraft`,
+- `Info.plist` is generated from `Info.plist.in` (bundle id `ec.moga.vector`,
   `LSMinimumSystemVersion` 11.0, the version and the build commit). The icon is
   `assets/app-icon/vectorcraft.icns`. `cargo xtask bundle` fills in the same template for its
   development app.
 - **Document types:** `Info.plist.in` declares the extensions in the engine's `OPEN_EXTS` except those
   in `UNASSOCIATED_EXTS` (`crates/engine/src/cmd/fileio/formats.rs`), so Finder opens those files with
-  VectorCraft (double-click, Open With, a drop on the Dock icon). Finder does not offer VectorCraft
+  MOGA Vector (double-click, Open With, a drop on the Dock icon). Finder does not offer MOGA Vector
   for the others, such as `.psd`, `.cdr` and `.heic`, or for text, RTF and Word files; File › Open
-  still reads them. VectorCraft owns its own formats and is an alternate for the others it declares.
+  still reads them. MOGA Vector owns its own formats and is an alternate for the others it declares.
   A test keeps the list in step with the engine. AppKit hands the files to the app as open-document events, which
   `apps/vectorcraft/src/open_documents.rs` opens like files named on the command line.
-- **AppleScript:** `scripting.sh` puts the dictionary `VectorCraft.sdef` in `Contents/Resources` and
+- **AppleScript:** `scripting.sh` puts the dictionary `MOGA Vector.sdef` in `Contents/Resources` and
   checks it with `xmllint` against the system's DTD. `verify.sh` checks the app in the DMG the same
   way. The Nightly bundle has no dictionary, because the ArtCraft Launcher does not accept the file.
 - **Signing** goes inside-out with the hardened runtime and a secure timestamp: the executable
@@ -159,7 +159,7 @@ stages on a small workspace.
   (`hdiutil create -srcfolder`, retried when a CI runner's device is busy, with an `Applications` link
   to drag onto), which is signed, notarized and stapled too; the app mounted from it must pass
   `codesign --verify --strict --deep` (#1085). Its Finder window (background, icon size and positions) comes from
-  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `VectorCraft`
+  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `MOGA Vector`
   without the version, which the window's background needs; the DMG file name keeps the version.
 - **CLI:** the universal `vectorcraft-cli` is signed the same way, zipped, and the zip is
   notarized. A bare executable can't hold a stapled ticket, so Gatekeeper looks the CLI's ticket up
@@ -190,13 +190,13 @@ to the target triple, so host build scripts aren't affected.
   registration under `Software\Classes` in the installation's scope and removes it on uninstall;
   in the portable folder, `regsvr32 vectorcraft_thumbnail_handler.dll` registers it for the
   current user. The handler makes no thumbnails while `ExplorerAppIcon` (`REG_DWORD`) in
-  `HKEY_CURRENT_USER\Software\VectorCraft` is 1. The app writes that value for Preferences › File
+  `HKEY_CURRENT_USER\Software\MOGA Vector` is 1. The app writes that value for Preferences › File
   Handling › Show App Icon Instead of Artwork in File Explorer, and uninstalling leaves it.
 - **Portable zip:** it ships `packaging/windows/portable.txt` beside `vectorcraft.exe`. That
-  marker (or a `VectorCraft.portable` file) switches on portable mode, as in PhotoCraft: `config.toml`
+  marker (or a `MOGA Vector.portable` file) switches on portable mode, as in PhotoCraft: `config.toml`
   and the folders next to it (Swatches, Graphic Styles, Fonts, Data Recovery, logs…) go to
-  `VectorCraftData\` next to the exe instead of `%APPDATA%\VectorCraft`. The first time
-  `VectorCraftData` is created, the settings already in `%APPDATA%\VectorCraft` are copied into it
+  `VectorCraftData\` next to the exe instead of `%APPDATA%\MOGA Vector`. The first time
+  `VectorCraftData` is created, the settings already in `%APPDATA%\MOGA Vector` are copied into it
   (the originals stay), so someone updating a portable zip from before the marker keeps their
   settings. Without a `config.toml` in the settings folder, the app reads the settings once from the
   `ui.json` that older versions wrote there. If that folder isn't writable the app logs a warning and uses `%APPDATA%`. Deleting
@@ -204,12 +204,12 @@ to the target triple, so host build scripts aren't affected.
   is). The MSI has no marker. `VECTORCRAFT_CONFIG_DIR` still wins, `VECTORCRAFT_NO_PREFS` never
   looks for the marker, and a portable copy skips the one-time read of the old DrawCraft settings.
   The logic is in `apps/vectorcraft/src/profile.rs`. On the other platforms the marker goes where
-  the user sees the app, never inside it: on macOS next to `VectorCraft.app` (nothing is written
+  the user sees the app, never inside it: on macOS next to `MOGA Vector.app` (nothing is written
   inside the signed bundle), for an AppImage next to the `.AppImage` file (`$APPIMAGE`; the mounted
   executable's own folder is read-only). Flatpak isn't supported: `/app` is read-only and the
   sandbox has no folder "beside the app", so a Flatpak install always uses its own config folder.
 - `vectorcraft.wxs` (WiX) is a dual-scope package (per-user by default into
-  `%LOCALAPPDATA%\Programs\ArtCraft\VectorCraft`, per-machine into `Program Files\ArtCraft\VectorCraft` (`Program Files (x86)` for the 32-bit build),
+  `%LOCALAPPDATA%\Programs\ArtCraft\MOGA Vector`, per-machine into `Program Files\ArtCraft\MOGA Vector` (`Program Files (x86)` for the 32-bit build),
   see `packaging/windows/INSTALLATION.md`) with a plain (not advertised) Start Menu shortcut
   that shows the icon in `vectorcraft.exe`
   and an App Paths entry (Win+R `vectorcraft`). Same-version upgrades are allowed, so release
@@ -218,9 +218,9 @@ to the target triple, so host build scripts aren't affected.
 - Double-clicking the MSI opens a setup wizard (WixUI_InstallDir without the licence page; the scope page appears only for a new full-UI install, not for
   maintenance, uninstall or reduced and silent runs):
   a scope page ("Only for me" or "Everyone on this computer"), Welcome, install folder (remembered for
-  upgrades in `HKLM` or `HKCU\Software\VectorCraft\InstallDir` according to scope),
+  upgrades in `HKLM` or `HKCU\Software\MOGA Vector\InstallDir` according to scope),
   Shortcuts (a ticked "Create a desktop shortcut" box), Ready, a progress page, and a Finish page
-  that says where to find the app, with a ticked "Launch VectorCraft" box. The pages name the full
+  that says where to find the app, with a ticked "Launch MOGA Vector" box. The pages name the full
   version (`vectorcraft.en-us.wxl`). `package.ps1` draws the wizard's banner and side bitmaps from
   the app icon, so no WiX stock art ships. `msiexec /qn` still installs silently, with the desktop
   shortcut unless `INSTALLDESKTOPSHORTCUT=""` is passed. Building needs the WiX UI and Util
@@ -245,13 +245,13 @@ to the target triple, so host build scripts aren't affected.
 `packaging/linux/package.sh` builds the release binaries and packages them as an AppImage, a
 `.deb` and an `.rpm` (with [nfpm](https://nfpm.goreleaser.com), from `nfpm.yaml`) and a plain
 `.tar.gz` tree (`bin/`, `share/`). The packages install both programs, the desktop entry, the
-AppStream metainfo, the MIME type for VectorCraft documents, the icons and the licence files.
+AppStream metainfo, the MIME type for MOGA Vector documents, the icons and the licence files.
 
 **Document types.** The desktop entry's `MimeType` lists every format File › Open reads but PSD,
 PSB, `.ps` PostScript, Targa, PCX, Pixar, JPEG 2000, HEIC/HEIF, AVIF, JPEG XL, CDR, CMX, PICT, CGM,
-`.pcraft`, text, RTF and Word files, so file managers list VectorCraft under Open With for them. DWG drawings and HP-GL plot
+`.pcraft`, text, RTF and Word files, so file managers list MOGA Vector under Open With for them. DWG drawings and HP-GL plot
 files are listed too.
-`ai.storyteller.vectorcraft.mime.xml` declares the types that shared-mime-info lacks: VectorCraft
+`ec.moga.vector.mime.xml` declares the types that shared-mime-info lacks: MOGA Vector
 documents and templates, `.ait` templates, Affinity files (`application/x-affinity`), `.dws` and
 `.dwt` DWG files (subtypes of `image/vnd.dwg`), and `.plt`, `.hgl` and `.hpg` HP-GL plot files
 (`application/x-hpgl-plot`, a subtype of `application/vnd.hp-hpgl`). An `.af` file gets the
@@ -307,10 +307,10 @@ packaging-lint workflow. After a native AppImage build, `package.sh` runs
 
 **Flatpak.** The `flatpak` jobs (x86_64 on `ubuntu-24.04`, aarch64 on `ubuntu-24.04-arm`) take the
 Linux job's tarball and repackage it with `packaging/linux/flatpak-bundle.sh` and
-`packaging/linux/flatpak/ai.storyteller.vectorcraft.bundle.yml` into a single-file bundle
+`packaging/linux/flatpak/ec.moga.vector.bundle.yml` into a single-file bundle
 (`flatpak install --user vectorcraft-<v>-linux-<arch>.flatpak`), then install it and run
 `vectorcraft-cli --version` in the sandbox. No Rust build happens there, so the bundle carries the
-same binaries as the AppImage. `packaging/linux/flatpak/ai.storyteller.vectorcraft.yml` is the
+same binaries as the AppImage. `packaging/linux/flatpak/ec.moga.vector.yml` is the
 from-source manifest for a Flathub submission (its header says how to build it); packaging-lint
 keeps the runtime and sandbox permissions of the two manifests identical.
 
@@ -331,7 +331,7 @@ files for common hosts.
 ## The draft release
 
 The last job waits for every build, downloads their artifacts, writes `SHA256SUMS.txt` and creates
-the draft `VectorCraft v<version>` with notes generated from the merged pull requests. If the draft
+the draft `MOGA Vector v<version>` with notes generated from the merged pull requests. If the draft
 already exists, it replaces its assets and keeps it a draft. If that version is already published,
 the job fails and asks for a version bump (`cargo xtask version set`).
 
@@ -401,7 +401,7 @@ so publish before then, or push to `release` again to rebuild the draft.
 
 ## Language-data cutover checks
 
-[VectorCraft #9387](https://github.com/storytold/vectorcraft/issues/9387) tracks
+[MOGA Vector #9387](https://github.com/storytold/vectorcraft/issues/9387) tracks
 the remaining language-data cutover. The current text engine uses local English
 rules and local patterns for eleven Indic language tags: as, bn, gu, hi, kn,
 ml, mr, or, pa, ta and te. It already uses shared rules for bg, ru and tr,

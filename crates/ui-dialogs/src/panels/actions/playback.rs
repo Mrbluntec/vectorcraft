@@ -133,7 +133,7 @@ pub enum PlaybackSpeed {
     Pause,
 }
 
-/// The pause between steps that Pause For takes, in whole seconds: VectorCraft's own range.
+/// The pause between steps that Pause For takes, in whole seconds: MOGA Vector's own range.
 pub const PAUSE_SECONDS: std::ops::RangeInclusive<u32> = 1..=60;
 
 /// How actions play, kept with the UI preferences.

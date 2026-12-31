@@ -582,7 +582,7 @@ fn compare_draft(old: Document<'_>, new: Document<'_>, draft: &str) -> Result<So
                     .flat_map(|subpath| &subpath.anchors)
                     .all(|anchor| [anchor.p, anchor.h_in, anchor.h_out].into_iter().all(point_in_range));
                 if !valid {
-                    return Err("Path coordinates are outside VectorCraft's drawing range".into());
+                    return Err("Path coordinates are outside MOGA Vector's drawing range".into());
                 }
                 Ok(SourcePathEdit { path, original: a.attribute("d").unwrap_or_default().to_owned() })
             })
