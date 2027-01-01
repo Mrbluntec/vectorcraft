@@ -4410,7 +4410,7 @@ mod tests {
         for (field, value) in [("Scale", "1.5"), ("Offset", "20")] {
             panel.click_role(field, craft::ui::contract::Role::SPIN_BUTTON);
             panel.key(egui::Key::A, egui::Modifiers::COMMAND);
-            panel.type_text(value);
+            panel.type_text(&crate::tests::regional_text(value));
             panel.key(egui::Key::Tab, egui::Modifiers::NONE);
         }
         panel.click("Set metric link");
