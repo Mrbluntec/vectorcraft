@@ -102,8 +102,10 @@ fn runs_in_moves(panel: &mut Panel, x: f64, y: f64) -> u64 {
     runs
 }
 
-/// The number a field's value text starts with, before its unit: 42.5 for "42.5 pt".
+/// The number a field's value text starts with, before its unit: 42.5 for "42.5 pt", or for "42,5 pt"
+/// where the system region writes a decimal comma.
 fn leading_number(value: &str) -> Option<f64> {
+    let value = value.replace(&crate::tests::regional_text("."), ".");
     let end = value.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == '-')).unwrap_or(value.len());
     value[..end].parse().ok()
 }
