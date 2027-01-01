@@ -277,8 +277,8 @@ fn troubleshooting_info_holds_both_sessions_reports() {
     let beacon = Beacon::new();
     let text = troubleshooting(&shared, &beacon, UNIX_EPOCH);
     assert!(text.starts_with("MOGA Vector troubleshooting info, 1970-01-01T00:00:00.000Z\n"));
-    assert!(text.contains("This session's last hang report:\nVectorCraft hang report, this session\n"));
-    assert!(text.contains("(it was closed while it did not answer):\nVectorCraft hang report, last session\n"));
+    assert!(text.contains("This session's last hang report:\nMOGA Vector hang report, this session\n"));
+    assert!(text.contains("(it was closed while it did not answer):\nMOGA Vector hang report, last session\n"));
     assert!(text.contains("Recent commands, oldest first: none"));
     let drawing_line = "From a main window frame with input to the next one's start, with the wait for the display (ms), oldest first: none";
     assert!(text.lines().any(|line| line == drawing_line));
