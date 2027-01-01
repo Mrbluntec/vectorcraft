@@ -85,7 +85,7 @@ impl App {
     fn new() -> Self {
         let language = Language::english();
         let mut app = VectorcraftApp::new(Session::new(), Services::default());
-        app.session.prefs.ui_language = Some("en".into());
+        app.session.prefs.interface_language = "en".into();
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         app.run("shape.rectangle", json!({"x": 200, "y": 150, "width": 20, "height": 20})).unwrap();
         app.run("shape.rectangle", json!({"x": 20, "y": 20, "width": 37, "height": 40})).unwrap();
