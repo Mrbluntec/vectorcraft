@@ -11238,3 +11238,1546 @@ file-filter	Applications	Aplicaciones
 	Turn type into shapes	Convierte texto en formas
 	Select a text object with the [Selection tool].	Selecciona un objeto de texto con la [herramienta Selección].
 	Choose Type › Create Outlines to turn its letters into paths.	Elige Texto › Crear contornos para convertir las letras en trazados.
+
+# MOGA: textos de la interfaz que el catálogo no traía.
+	(No artwork selected)	(Ninguna ilustración seleccionada)
+	(for up, down arrow)	(con las flechas arriba y abajo)
+	1 copy	1 copia
+	1 item played	1 elemento reproducido
+	3D assets are written in the 3D Format set in the Asset Export panel.	Los recursos 3D se escriben en el formato 3D elegido en el panel Exportación de recursos.
+	3D assets keep their own names and go into the export folder itself.	Los recursos 3D conservan su nombre y van directamente a la carpeta de exportación.
+	A Repeater needs at least one source.	Un repetidor necesita al menos un origen.
+	A color point is outside the drawing's coordinate limit. Reopen this dialog to continue.	Un punto de color está fuera del límite de coordenadas del dibujo. Vuelve a abrir este cuadro de diálogo para continuar.
+	A continuous arc follows the incoming direction and has only one side	Un arco continuo sigue la dirección de entrada y solo tiene un lado
+	A data set needs a name	Un conjunto de datos necesita un nombre
+	A factor (2x), a width (512w), a height (512h) or a resolution (300ppi)	Un factor (2x), una anchura (512w), una altura (512h) o una resolución (300ppi)
+	A font is still being installed or removed.	Todavía se está instalando o quitando una fuente.
+	A gradient stop or point must be selected	Debe haber seleccionada una parada o un punto del degradado
+	A linked color swatch can only be applied in its own document.	Una muestra de color vinculada solo se puede aplicar en su propio documento.
+	A linked color swatch changed. Reopen this dialog to continue.	Una muestra de color vinculada cambió. Vuelve a abrir este cuadro de diálogo para continuar.
+	A new size applies to every open document and to new ones.	El tamaño nuevo se aplica a todos los documentos abiertos y a los nuevos.
+	A placed file has not been read in full, so its inks may be missing.	No se leyó por completo un archivo colocado, así que pueden faltar sus tintas.
+	A removed font stays in use until the page reloads.	Una fuente quitada sigue en uso hasta que se recarga la página.
+	A set of the document has this name until you click OK. Give the new set another name.	Un conjunto del documento tiene este nombre hasta que hagas clic en Aceptar. Ponle otro nombre al conjunto nuevo.
+	Above	Encima
+	Absolute Spacing	Espaciado absoluto
+	Acceleration:	Aceleración:
+	Action	Acción
+	Action Studio	Estudio de acciones
+	Action Studio records your actions. You can play, group, save and assign key to them.\nPress Record icon to start recording your actions.	Estudio de acciones graba tus acciones. Puedes reproducirlas, agruparlas, guardarlas y asignarles una tecla.\nPresiona el icono Grabar para empezar a grabar tus acciones.
+	Activate Parallel Offset Tool	Activar la herramienta Desplazamiento paralelo
+	Activate the target document before opening this dialog.	Activa el documento de destino antes de abrir este cuadro de diálogo.
+	Active Artboard	Mesa de trabajo activa
+	Active Artboard Only	Solo la mesa de trabajo activa
+	Add Around Object	Agregar alrededor del objeto
+	Add Artboards When Full	Agregar mesas de trabajo al llenarse
+	Add Bookmark	Agregar marcador
+	Add Command	Agregar comando
+	Add Condition	Agregar condición
+	Add Font	Agregar fuente
+	Add Menu Item	Agregar elemento de menú
+	Add Selection as Characters	Agregar selección como caracteres
+	Add Selection as Characters works on the document it was opened on	Agregar selección como caracteres funciona con el documento en el que se abrió
+	Add Selection as Characters…	Agregar selección como caracteres…
+	Add Symbol	Agregar símbolo
+	Add This Color to Swatches	Agregar este color a Muestras
+	Add To My Library	Agregar a mi biblioteca
+	Add Tool	Agregar herramienta
+	Add a symbol to the drawing to use it as a Repeater source.	Agrega un símbolo al dibujo para usarlo como origen del repetidor.
+	Add a tool to the toolbar and see where you point while you use it	Agregar una herramienta a la barra y ver dónde apuntas mientras la usas
+	Add art with Add as Single Graphic, or drop art here.	Agrega arte con Agregar como gráfico único o suéltalo aquí.
+	Add artwork to the Symbols panel to map it here.	Agrega ilustraciones al panel Símbolos para asignarlas aquí.
+	Add as Single Graphic	Agregar como gráfico único
+	Add to	Agregar a
+	Add to Document	Agregar al documento
+	Add to Favorites	Agregar a favoritos
+	Add to Quick Actions	Agregar a Acciones rápidas
+	Added Fonts	Fuentes agregadas
+	Added fonts are kept in the web app.	Las fuentes agregadas se conservan en la aplicación web.
+	Address:	Dirección:
+	Add…	Agregar…
+	Adjustments	Ajustes
+	Adjustment…	Ajuste…
+	After Latin Text	Después del texto latino
+	Agents can't change the agent settings: the person sets them in Preferences › AI Integrations.	Los agentes no pueden cambiar sus propios ajustes: los define la persona en Preferencias › Integraciones de IA.
+	Align Text to Bottom	Alinear texto abajo
+	Align Text to Top	Alinear texto arriba
+	Align To	Alinear con
+	Align by Optical Center	Alinear por el centro óptico
+	All Sources	Todos los orígenes
+	Allow Agent Control is off in the preferences file, so there is no setup command to copy.	Permitir el control por agentes está desactivado en el archivo de preferencias, así que no hay ningún comando de configuración que copiar.
+	Along Path	A lo largo del trazado
+	Also save to User Library	Guardar también en la biblioteca del usuario
+	Always Export Group as Block Reference	Exportar siempre el grupo como referencia de bloque
+	Ambient Occlusion	Oclusión ambiental
+	AmbientCG Materials	Materiales de AmbientCG
+	AmbientCG results	Resultados de AmbientCG
+	Amplitude:	Amplitud:
+	An artboard selected when the dialog opened was removed.	Se quitó una mesa de trabajo que estaba seleccionada al abrir el cuadro de diálogo.
+	An ellipse drawn with more or fewer than 4 anchor points stays a live shape, so you can still cut it into a pie with its widgets or angles. When off, it is drawn as a plain path.	Una elipse dibujada con más o menos de 4 puntos de ancla sigue siendo una forma activa, así que aún puedes recortarla como un sector con sus controles o ángulos. Si se desactiva, se dibuja como un trazado normal.
+	An image can't be decoded and won't print.	No se puede decodificar una imagen y no se imprimirá.
+	Anchor Point of Perspective Artwork	Punto de ancla de la ilustración en perspectiva
+	Anchor Points: {count}	Puntos de ancla: {count}
+	Angle Ticks	Marcas de ángulo
+	Angled Guide	Guía inclinada
+	Another edit was canceled. The stop is selected again.	Se canceló otra edición. La parada vuelve a estar seleccionada.
+	Answer the open question first.	Responde primero la pregunta abierta.
+	Any	Cualquiera
+	Apply Alternate	Aplicar alternativa
+	Apply Font	Aplicar fuente
+	Apply Geometry Preset	Aplicar preajuste de geometría
+	Apply Geometry Style	Aplicar estilo de geometría
+	Apply a saved preset first	Aplica primero un preajuste guardado
+	Apply to Fills and Strokes	Aplicar a rellenos y trazos
+	Apply {filter}	Aplicar {filter}
+	Apply {font}	Aplicar {font}
+	Arms:	Brazos:
+	Arrow Step	Paso de la flecha
+	Arrow Style	Estilo de flecha
+	Arrowhead	Punta de flecha
+	Art box	Cuadro de arte
+	Artboard Layout	Distribución de mesas de trabajo
+	Artboard Options can only change the document where it was opened.	Opciones de mesa de trabajo solo puede cambiar el documento en el que se abrió.
+	Artboards:	Mesas de trabajo:
+	Asset exports would write the same file: {path}. Rename an asset or use subfolders.	Las exportaciones de recursos escribirían el mismo archivo: {path}. Cambia el nombre de un recurso o usa subcarpetas.
+	Asset {n} of {total}	Recurso {n} de {total}
+	At a Variation of 0, the value does not change.	Con una variación de 0, el valor no cambia.
+	At least {sent} of {total} bytes had gone out before the send failed; the cutter may still cut what it received.	Ya habían salido al menos {sent} de {total} bytes cuando falló el envío; la cortadora aún puede cortar lo que recibió.
+	Auto Unroll:	Desenrollado automático:
+	Automatic Plane Positioning	Posicionamiento automático del plano
+	Automatic Render Threads	Subprocesos de representación automáticos
+	Available	Disponible
+	Backdrop Content	Contenido del fondo
+	Base Color	Color base
+	Base X:	X de la base:
+	Base Y:	Y de la base:
+	Before Latin Text	Antes del texto latino
+	Below	Debajo
+	Bend Across:	Curvar a lo ancho:
+	Bend Down:	Curvar a lo alto:
+	Bending:	Curvado:
+	Beside the Page	Junto a la página
+	BetaGumi	BetaGumi
+	Binary DXF	DXF binario
+	Binary glTF	glTF binario
+	Black Angle	Ángulo del negro
+	Blade Depth:	Profundidad de la cuchilla:
+	Blade Offset (mm):	Desfase de la cuchilla (mm):
+	Blade Offset:	Desfase de la cuchilla:
+	Blend Mode	Modo de fusión
+	Blend Stroke Edges	Fusionar los bordes del trazo
+	Bottom Left Corner	Esquina inferior izquierda
+	Bottom Left X:	X inferior izquierda:
+	Bottom Left Y:	Y inferior izquierda:
+	Bottom Right Corner	Esquina inferior derecha
+	Bottom Right X:	X inferior derecha:
+	Bottom Right Y:	Y inferior derecha:
+	Boundary	Contorno
+	Bounds measurement reached its work limit. The displayed bounds are approximate.	La medición de los límites llegó a su tope de trabajo. Los límites mostrados son aproximados.
+	Bounds measurement reached its work limit. The length shown is approximate.	La medición de los límites llegó a su tope de trabajo. La longitud mostrada es aproximada.
+	Bridge Count	Número de puentes
+	Bridge Placement	Colocación de puentes
+	Bridge Width	Ancho del puente
+	Bridges	Puentes
+	Brightness Jitter	Variación de brillo
+	Browser storage	Almacenamiento del navegador
+	Brush Preview	Vista previa del pincel
+	Brush Settings	Ajustes del pincel
+	Bullets and Numbering can only change the document where it was opened.	Viñetas y numeración solo puede cambiar el documento en el que se abrió.
+	By Spacing	Por espaciado
+	CMYK Values	Valores CMYK
+	CSS code	Código CSS
+	CSS hsl()	CSS hsl()
+	CSS oklch()	CSS oklch()
+	CSS rgb()	CSS rgb()
+	Can be downloaded from {source} (license {license}, {size})	Se puede descargar de {source} (licencia {license}, {size})
+	Can be downloaded from {source}, a source you added (license {license}, {size})	Se puede descargar de {source}, un origen que agregaste (licencia {license}, {size})
+	Cancel Opening	Cancelar la apertura
+	Cancel Send	Cancelar el envío
+	Cancel did not undo the repeat because an Action has recorded it.	Cancelar no deshizo la repetición porque una acción la grabó.
+	Cancel did not undo the repeat because another document is active.	Cancelar no deshizo la repetición porque hay otro documento activo.
+	Cancel did not undo the repeat because another edit is in progress.	Cancelar no deshizo la repetición porque hay otra edición en curso.
+	Cancel did not undo the repeat because the history changed after it was made.	Cancelar no deshizo la repetición porque el historial cambió después de hacerla.
+	Canceled	Cancelado
+	Cancelling…	Cancelando…
+	Canvas:	Lienzo:
+	Cell Value	Valor de la celda
+	Center Text Vertically	Centrar texto verticalmente
+	Change Color…	Cambiar color…
+	Change this setting in {dialog}.	Cambia este ajuste en {dialog}.
+	Character Alternates	Alternativas de carácter
+	Character Pair	Par de caracteres
+	Character Set	Juego de caracteres
+	Character Spacing	Espaciado de caracteres
+	Characters	Caracteres
+	Characters After Break:	Caracteres después del corte:
+	Characters Before Break:	Caracteres antes del corte:
+	Characters added: {count}	Caracteres agregados: {count}
+	Characters added: {count}. Check their outlines before you export: {characters}	Caracteres agregados: {count}. Revisa sus contornos antes de exportar: {characters}
+	Characters added: {count}. They could not be checked: {reason}	Caracteres agregados: {count}. No se pudieron comprobar: {reason}
+	Characters fill swatch	Muestra de relleno de los caracteres
+	Characters in order	Caracteres en orden
+	Checking linked artwork before printing.	Comprobando las ilustraciones vinculadas antes de imprimir.
+	Checking the document for the Summary.	Comprobando el documento para el resumen.
+	Checks update after edits. Linked files are rechecked every two seconds.	Las comprobaciones se actualizan después de editar. Los archivos vinculados se vuelven a revisar cada dos segundos.
+	Choose 2 to 6 fonts to compare	Elige de 2 a 6 fuentes para comparar
+	Choose Files…	Elegir archivos…
+	Choose File…	Elegir archivo…
+	Choose Saved Geometry	Elegir geometría guardada
+	Choose Size, Rotation or Stacking Order.	Elige Tamaño, Rotación u Orden de apilamiento.
+	Choose Symbol	Elegir símbolo
+	Choose a folder in the desktop app.	Elige una carpeta en la aplicación de escritorio.
+	Choose a layer	Elegir una capa
+	Choose a printer to see its own options, such as the paper tray and the media type.	Elige una impresora para ver sus propias opciones, como la bandeja de papel y el tipo de material.
+	Choose a symbol first.	Elige primero un símbolo.
+	Choose at most {n} files	Elige como máximo {n} archivos
+	Choose available fonts and styles	Elige fuentes y estilos disponibles
+	Choose each font and style once	Elige cada fuente y estilo una sola vez
+	Choose how to merge the template first.	Elige primero cómo combinar la plantilla.
+	Choose separate marks and cut layers.	Elige capas distintas para las marcas y el corte.
+	Choose the command again after Undo, Redo or a canceled edit.	Vuelve a elegir el comando después de deshacer, rehacer o cancelar una edición.
+	Choose the cut layer and the registration marks layer.	Elige la capa de corte y la capa de marcas de registro.
+	Choose the file “{name}” may read	Elige el archivo que «{name}» puede leer
+	Choose the files “{name}” may read	Elige los archivos que «{name}» puede leer
+	Circle Center	Centro del círculo
+	Circle Radii Lines	Líneas de radio del círculo
+	Clear Action Studio List	Vaciar la lista de Estudio de acciones
+	Clear Find Color	Borrar color de búsqueda
+	Clear Highlight	Borrar resaltado
+	Clear Material	Borrar material
+	Clear Replace Color	Borrar color de reemplazo
+	Clear Size Reference	Borrar referencia de tamaño
+	Click a curve on the canvas, then click either side to create the parallel offset. Use Up/Down arrows to adjust the offset distance.	Haz clic en una curva del lienzo y después en cualquiera de sus lados para crear el desplazamiento paralelo. Usa las flechas arriba y abajo para ajustar la distancia.
+	Click a font or press Enter on it to keep it	Haz clic en una fuente o presiona Enter sobre ella para conservarla
+	Click a swatch to use its color, or click here to choose a color	Haz clic en una muestra para usar su color, o aquí para elegir un color
+	Click a word with a border, or drag a marquee around other text.	Haz clic en una palabra con borde o arrastra un recuadro alrededor de otro texto.
+	Click into text with the Type tool to insert this glyph.	Haz clic dentro de un texto con la herramienta Texto para insertar este glifo.
+	Click to choose a swatch	Haz clic para elegir una muestra
+	Click to take a swatch's color	Haz clic para tomar el color de una muestra
+	Clicking with the Paintbrush tool without dragging draws a dot with the current stroke, when no named brush is applied. When off, a click draws nothing.	Un clic con la herramienta Pincel, sin arrastrar, dibuja un punto con el trazo actual si no hay ningún pincel con nombre aplicado. Si se desactiva, un clic no dibuja nada.
+	Clipped Content	Contenido recortado
+	Close paths when ends are within	Cerrar trazados cuando los extremos estén a menos de
+	Closed Paths: {count}	Trazados cerrados: {count}
+	Closest Passing Color	Color válido más cercano
+	Closing Bracket	Paréntesis de cierre
+	Closing Cut asked the send to stop when {sent} of {total} bytes had been confirmed.	Al cerrar Corte se pidió detener el envío cuando ya se habían confirmado {sent} de {total} bytes.
+	Closing the connection…	Cerrando la conexión…
+	Code	Código
+	Coincidence	Coincidencia
+	Collections	Colecciones
+	Color Bars	Barras de color
+	Color Groups	Grupos de colores
+	Color Picker...	Selector de color...
+	Color display	Visualización del color
+	Color mode	Modo de color
+	Color panel parameters must be an object or null	Los parámetros del panel de color deben ser un objeto o null
+	Color point	Punto de color
+	Color point removed	Punto de color quitado
+	Color point {number} added	Punto de color {number} agregado
+	Color swatch	Muestra de color
+	Color theme is incomplete because checking the clipping paths takes too much work	El tema de color está incompleto porque comprobar los trazados de recorte exige demasiado trabajo
+	Color vision preview	Vista previa de la visión del color
+	Colorizer	Coloreador
+	Colorizer:	Coloreador:
+	Column Type	Tipo de columna
+	Comma	Coma
+	Command type no longer paused: {command}	Tipo de comando que ya no está en pausa: {command}
+	Command type paused: {command}	Tipo de comando en pausa: {command}
+	Comments	Comentarios
+	Compare	Comparar
+	Compare Fonts	Comparar fuentes
+	Compare Fonts canceled	Comparar fuentes se canceló
+	Compare Fonts ended because Presentation Mode started	Comparar fuentes terminó porque se inició el modo de presentación
+	Compare Fonts ended because the Home screen opened	Comparar fuentes terminó porque se abrió la pantalla de inicio
+	Compare Fonts ended because the text could not be set	Comparar fuentes terminó porque no se pudo componer el texto
+	Compare Fonts ended: its text, a font or its document changed	Comparar fuentes terminó: cambió su texto, una fuente o su documento
+	Compare Fonts is unavailable in Presentation Mode	Comparar fuentes no está disponible en el modo de presentación
+	Compare Fonts works on the document it was opened on	Comparar fuentes funciona con el documento en el que se abrió
+	Compare Fonts. Setting the text in the selected fonts.	Comparar fuentes. Componiendo el texto con las fuentes seleccionadas.
+	Comparing the loaded fonts…	Comparando las fuentes cargadas…
+	Complexity	Complejidad
+	Composite Font	Fuente compuesta
+	Composite Fonts can only change the document where it was opened.	Fuentes compuestas solo puede cambiar el documento en el que se abrió.
+	Concentric	Concéntrica
+	Concept to Vector	De concepto a vector
+	Condition	Condición
+	Connect an AI App	Conectar una aplicación de IA
+	Connect tangents	Conectar tangentes
+	Connect to AmbientCG	Conectar con AmbientCG
+	Connection	Conexión
+	Connection:	Conexión:
+	Consolidate All into Main Window	Agrupar todo en la ventana principal
+	Consolidate All to Here	Consolidar todo aquí
+	Constrain Angle set to 0°.	Ángulo de restricción establecido en 0°.
+	Content	Contenido
+	Content:	Contenido:
+	Context Widget	Widget contextual
+	Contour Gradient	Degradado de contorno
+	Convert to Artboards Offset:	Desplazamiento al convertir en mesas de trabajo:
+	Convert to Symbol Set	Convertir en conjunto de símbolos
+	Converting colors…	Convirtiendo colores…
+	Copied finding	Observación copiada
+	Copied {code}	{code} copiado
+	Copies	Copias
+	Copies per Row:	Copias por fila:
+	Copy Color As	Copiar color como
+	Copy Color Code	Copiar código de color
+	Copy Finding	Copiar observación
+	Copy Geometry	Copiar geometría
+	Copy JSON Configuration	Copiar configuración JSON
+	Copy Line	Copiar línea
+	Copy Location	Copiar ubicación
+	Copy Rotation	Rotación de la copia
+	Copy Rotation:	Rotación de la copia:
+	Copy Scale:	Escala de la copia:
+	Copy Setup Command	Copiar comando de configuración
+	Copy To	Copiar en
+	Corner options	Opciones de esquina
+	Could not verify linked artwork. Try Print again.	No se pudieron verificar las ilustraciones vinculadas. Intenta imprimir de nuevo.
+	Couldn't copy to the system clipboard: {error}	No se pudo copiar al portapapeles del sistema: {error}
+	Couldn't download this font: {error}	No se pudo descargar esta fuente: {error}
+	Couldn't get the list of Language packs: {error}	No se pudo obtener la lista de paquetes de idioma: {error}
+	Couldn't install the {language} Language pack: {error}	No se pudo instalar el paquete de idioma {language}: {error}
+	Couldn't remove the {language} Language pack: {error}	No se pudo quitar el paquete de idioma {language}: {error}
+	Couldn't save {title} automatically: {error}	No se pudo guardar {title} automáticamente: {error}
+	Create Font Sheet	Crear muestrario de fuentes
+	Create Mode	Modo de creación
+	Create New Document from Current State	Crear documento nuevo a partir del estado actual
+	Create Screen Print Marks	Crear marcas de serigrafía
+	Create an editable opacity gradient over the bitmap	Crea un degradado de opacidad editable sobre el mapa de bits
+	Create this color group in the document that opened the dialog.	Crea este grupo de colores en el documento que abrió el cuadro de diálogo.
+	Crop Box	Cuadro de recorte
+	Current Fill	Relleno actual
+	Curve Normal Divisions	Divisiones por la normal de la curva
+	Custom color	Color personalizado
+	Custom size and units	Tamaño y unidades personalizados
+	Cut Contours	Contornos de corte
+	Cut Layer	Capa de corte
+	Cut Stroke Swatch	Muestra de trazo de corte
+	Cut layer	Capa de corte
+	Cut order, by start point in mm: {starts}.	Orden de corte, por punto inicial en mm: {starts}.
+	Cut suffix	Sufijo de corte
+	Cutter Panel	Panel de la cortadora
+	Cutter for This Machine	Cortadora de este equipo
+	Cutter:	Cortadora:
+	Cyan Angle	Ángulo del cian
+	Cycle Sources	Alternar orígenes
+	DWG Options	Opciones de DWG
+	DXF and DWG Drawings	Dibujos DXF y DWG
+	Data Format:	Formato de datos:
+	Decay:	Caída:
+	Define Grid can only change the document where it was opened.	Definir cuadrícula solo puede cambiar el documento en el que se abrió.
+	Delete Brushes	Eliminar pinceles
+	Delete Effect	Eliminar efecto
+	Delete Effects	Eliminar efectos
+	Delete Fill	Eliminar relleno
+	Delete Gradient Preset	Eliminar preajuste de degradado
+	Delete Graphic	Eliminar gráfico
+	Delete Items	Eliminar elementos
+	Delete Original Curve	Eliminar la curva original
+	Delete Selected Entries	Eliminar las entradas seleccionadas
+	Delete Stroke	Eliminar trazo
+	Delete the selected graphic from the document. Remove Graphic only takes it off an object.	Elimina del documento el gráfico seleccionado. Quitar gráfico solo lo retira de un objeto.
+	Density:	Densidad:
+	Deselect any selected blends before applying the options for new blends.	Deselecciona las fusiones seleccionadas antes de aplicar las opciones a las fusiones nuevas.
+	Designs	Diseños
+	Digits:	Dígitos:
+	Dim All Art	Atenuar todo el arte
+	Dim others	Atenuar lo demás
+	Dimension Lines	Líneas de cota
+	Dimension Text	Texto de la cota
+	Dimension Type	Tipo de cota
+	DirectX Normal	Normal de DirectX
+	Directive with a value MOGA Vector does not take	Directiva con un valor que MOGA Vector no acepta
+	Disable Listed Plug-ins and Continue	Desactivar los complementos de la lista y continuar
+	Disconnect	Desconectar
+	Dispersed	Disperso
+	Distance from the media's top edge.	Distancia desde el borde superior del material.
+	Distance increment when pressing Up/Down arrows	Incremento de distancia al presionar las flechas arriba y abajo
+	Distorted	Distorsionado
+	Dither Amount:	Cantidad de tramado:
+	Do you want to reset profiles?	¿Quieres restablecer los perfiles?
+	Document Bar	Barra de documento
+	Document Bar hidden. You can show it again from the Window menu.	Barra de documento oculta. Puedes volver a mostrarla desde el menú Ventana.
+	Document Setup can only change the document where it was opened.	Ajustar documento solo puede cambiar el documento en el que se abrió.
+	Document colors	Colores del documento
+	Documents	Documentos
+	Documents (MOGA Vector, PDF, .ai, EPS): on, one locked object updated when the file changes; off, an editable copy of the art.	Documentos (MOGA Vector, PDF, .ai, EPS): activado, un objeto bloqueado que se actualiza cuando cambia el archivo; desactivado, una copia editable del arte.
+	Don't Fill Open Paths	No rellenar los trazados abiertos
+	Done Editing Artwork	Terminar de editar la ilustración
+	Double-click to insert {text}	Haz doble clic para insertar {text}
+	Download All	Descargar todo
+	Download and Add…	Descargar y agregar…
+	Download gets the font files from the internet and installs them for every Craft app.	Descargar obtiene de internet los archivos de la fuente y los instala para todas las aplicaciones Craft.
+	Download gets the font files from the internet and installs them for every Craft app. It also turns on font and language pack downloads in every Craft app.	Descargar obtiene de internet los archivos de la fuente y los instala para todas las aplicaciones Craft. También activa en todas ellas la descarga de fuentes y paquetes de idioma.
+	Download {font}	Descargar {font}
+	Downloading is off. Install or Refresh List turns it on, for every Craft app.	La descarga está desactivada. Instalar o Actualizar lista la activa para todas las aplicaciones Craft.
+	Downloading…	Descargando…
+	Draw a slice as an open path, without the straight edges to the center	Dibujar un sector como trazado abierto, sin los bordes rectos hacia el centro
+	Drawing the font previews…	Dibujando las vistas previas de las fuentes…
+	Dry Run	Simulación
+	Dry run: {lines} commands, {bytes} bytes. Nothing was sent.	Simulación: {lines} comandos, {bytes} bytes. No se envió nada.
+	Duplicate Brushes	Duplicar pinceles
+	Duplicate Effects	Duplicar efectos
+	Duplicate Fill	Duplicar relleno
+	Duplicate Items	Duplicar elementos
+	Duplicate Set	Duplicar conjunto
+	Duplicate Stroke	Duplicar trazo
+	Duplicate and Reverse Slice	Duplicar e invertir sector
+	Duplicate color point	Duplicar punto de color
+	Each Design Represents	Cada diseño representa
+	Each file has the size of the artboard the art is on, with the art in its place.	Cada archivo tiene el tamaño de la mesa de trabajo donde está el arte, con el arte en su lugar.
+	Ease Arc Ends Toward the Chord	Suavizar los extremos del arco hacia la cuerda
+	Edge Length:	Longitud del borde:
+	Edit Artwork	Editar ilustración
+	Edit Bookmark…	Editar marcador…
+	Edit Effect…	Editar efecto…
+	Edit Points Only	Editar solo los puntos
+	Edit Quick Actions	Editar acciones rápidas
+	Edit selected paths	Editar trazados seleccionados
+	Edit selected paths within	Editar trazados seleccionados a menos de
+	Editable EPS	EPS editable
+	Editable EPS requires the whole document with one artboard	El EPS editable requiere el documento completo con una sola mesa de trabajo
+	Effect Settings…	Ajustes del efecto…
+	Elbow	Codo
+	Emission	Emisión
+	End	Fin
+	Engine line after the script's code or #include lines, or in an included file	Línea del motor después del código del script o de sus líneas #include, o en un archivo incluido
+	Enter a minimum, a desired and a maximum space and a priority, or use the preset's spacing.	Escribe un espacio mínimo, uno deseado, uno máximo y una prioridad, o usa el espaciado del preajuste.
+	Enter up to eight different sizes from 1 to 1296 pt, separated by commas.	Escribe hasta ocho tamaños distintos de 1 a 1296 pt, separados por comas.
+	Entries removed by the history limit: {n}	Entradas quitadas por el límite del historial: {n}
+	Environment	Entorno
+	Environment Intensity	Intensidad del entorno
+	Environment Rotation	Rotación del entorno
+	Evenly Along the Path	De manera uniforme a lo largo del trazado
+	Events	Eventos
+	Every Other Column	Una columna sí y otra no
+	Every Other Row	Una fila sí y otra no
+	Every Style	Todos los estilos
+	Expand Strokes	Expandir trazos
+	Expand as Wireframes	Expandir como estructura de alambre
+	Export Asset…	Exportar recurso…
+	Export Cut File	Exportar archivo de corte
+	Export Material	Exportar material
+	Export Print and Cut PDFs	Exportar PDF de impresión y corte
+	Export outputs would write the same file: {path}. Choose a different destination.	Las exportaciones escribirían el mismo archivo: {path}. Elige otro destino.
+	Export to the Document's Folder	Exportar a la carpeta del documento
+	Export {count} Assets…	Exportar {count} recursos…
+	Exports to the folder the document is saved in. A document that was never saved, or was opened from a temporary or cloud storage folder, exports to the folder above.	Exporta a la carpeta donde está guardado el documento. Un documento que nunca se guardó, o que se abrió desde una carpeta temporal o de almacenamiento en la nube, se exporta a la carpeta de arriba.
+	Extension Lines	Líneas de extensión
+	Extent H:	Alto de la extensión:
+	Extent W:	Ancho de la extensión:
+	External References	Referencias externas
+	Eyedropper: click the art to sample the fill's color	Cuentagotas: haz clic en el arte para tomar el color del relleno
+	Eyedropper: click the art to sample the point's colour	Cuentagotas: haz clic en el arte para tomar el color del punto
+	Eyedropper: click the art to sample the stroke's color	Cuentagotas: haz clic en el arte para tomar el color del trazo
+	Eyedropper: click the source image to sample the ignored color	Cuentagotas: haz clic en la imagen de origen para tomar el color ignorado
+	Face	Cara
+	Fidelity	Fidelidad
+	File Info can only change the document it was opened for.	Información de archivo solo puede cambiar el documento para el que se abrió.
+	File Name and Date	Nombre de archivo y fecha
+	File or Device:	Archivo o dispositivo:
+	Filename Pattern	Patrón del nombre de archivo
+	Files are still being written.	Todavía se están escribiendo archivos.
+	Fill new brush strokes	Rellenar los trazos de pincel nuevos
+	Fill the Artboard	Llenar la mesa de trabajo
+	Fill to Stroke as Rings	Relleno a trazo en forma de anillos
+	Fill: click to edit the gradient, Shift-click for the color mixer	Relleno: haz clic para editar el degradado, Shift-clic para abrir el mezclador de color
+	Find & Replace Art	Buscar y reemplazar arte
+	Finding printers. PDF File and Done are available.	Buscando impresoras. Archivo PDF y Listo están disponibles.
+	Findings	Observaciones
+	Finish the active edit before applying Bullets and Numbering.	Termina la edición activa antes de aplicar Viñetas y numeración.
+	Finish the active edit before applying Split Into Grid.	Termina la edición activa antes de aplicar Dividir en cuadrícula.
+	Finish the active edit before confirming.	Termina la edición activa antes de confirmar.
+	Finish the active edit first.	Termina primero la edición activa.
+	Finish the current edit before applying Blend Options.	Termina la edición actual antes de aplicar Opciones de fusión.
+	Finish the current edit before applying the effect	Termina la edición actual antes de aplicar el efecto
+	Finish the current edit before applying the effects	Termina la edición actual antes de aplicar los efectos
+	Finish the current edit before changing this swatch	Termina la edición actual antes de cambiar esta muestra
+	Finish the current edit before converting its images	Termina la edición actual antes de convertir sus imágenes
+	Finish the current edit before drawing the flare	Termina la edición actual antes de dibujar el destello
+	Finish typing the text before you compare fonts	Termina de escribir el texto antes de comparar fuentes
+	Fit the glyph artboards	Ajustar las mesas de trabajo de los glifos
+	Fixed Count (0 = Auto):	Número fijo (0 = automático):
+	Fixed Number of Digits	Número fijo de dígitos
+	Fixed Rings (0 = Auto):	Anillos fijos (0 = automático):
+	Fixed Segment Gap	Separación fija entre segmentos
+	Fixed Segments (0 = Auto):	Segmentos fijos (0 = automático):
+	Fixed Stripes (0 = Auto):	Franjas fijas (0 = automático):
+	Fixed Tile Count	Número fijo de mosaicos
+	Flattener options	Opciones del acoplador
+	Flip Arc (C)	Voltear arco (C)
+	Flood Fill Artboards	Rellenar por completo las mesas de trabajo
+	Fold line roles	Funciones de las líneas de pliegue
+	Folder Name	Nombre de la carpeta
+	Follow Photo Folds	Seguir los pliegues de la foto
+	Follow Preferences	Seguir las preferencias
+	Follow the pointer over the canvas while its tool is chosen, also with no button held	Seguir el puntero sobre el lienzo mientras su herramienta está elegida, también sin ningún botón presionado
+	Font Library	Biblioteca de fuentes
+	Font Names Containing:	Nombres de fuente que contienen:
+	Font Sources	Orígenes de fuentes
+	Font Sources…	Orígenes de fuentes…
+	Font Style	Estilo de fuente
+	Font and language pack downloads are turned off in every Craft app.	La descarga de fuentes y paquetes de idioma está desactivada en todas las aplicaciones Craft.
+	Font download	Descarga de fuentes
+	Font files kept in this browser: {count}	Archivos de fuente guardados en este navegador: {count}
+	Font files you add are kept in this browser and are not sent anywhere.	Los archivos de fuente que agregas se guardan en este navegador y no se envían a ningún lugar.
+	Font information updated.	Información de las fuentes actualizada.
+	Font {n}	Fuente {n}
+	Font {n} Style	Estilo de la fuente {n}
+	For Fractions	Para fracciones
+	Force (g):	Fuerza (g):
+	Force:	Forzar:
+	Frequency:	Frecuencia:
+	From Center	Desde el centro
+	Full	Completa
+	Full Stop	Punto final
+	Function Key	Tecla de función
+	Gap Length	Longitud del hueco
+	Gap Preview Color	Color de previsualización de huecos
+	Generate	Generar
+	Geometry	Geometría
+	Geometry Name	Nombre de la geometría
+	Geometry Preset	Preajuste de geometría
+	Geometry Style	Estilo de geometría
+	Geometry:	Geometría:
+	Getting the list of languages…	Obteniendo la lista de idiomas…
+	Glyph Scaling	Escala de glifos
+	Gradient Fill	Relleno de degradado
+	Gradient Mask	Máscara de degradado
+	Gradient added to the Swatches	Degradado agregado a Muestras
+	Gradient preview	Vista previa del degradado
+	Graphic handles	Manejadores del gráfico
+	Grid Colors: {number}	Colores de la cuadrícula: {number}
+	Grid Options	Opciones de cuadrícula
+	Grid Style	Estilo de cuadrícula
+	Gridline Every	Línea de cuadrícula cada
+	Group Selected	Agrupar lo seleccionado
+	GyomatsuYakumonoZenkakuOrHankaku	GyomatsuYakumonoZenkakuOrHankaku
+	Halton	Halton
+	Hammersley	Hammersley
+	Harmony wheel	Rueda de armonías
+	Height Strength	Intensidad de la altura
+	Help Bar hidden. You can show it again from the Window menu.	Barra de ayuda oculta. Puedes volver a mostrarla desde el menú Ventana.
+	Hex	Hex.
+	Hex Color	Color hexadecimal
+	Hex Grid:	Cuadrícula hexagonal:
+	Hex with Alpha	Hexadecimal con alfa
+	Hidden Layers	Capas ocultas
+	Hide Document Bar	Ocultar barra de documento
+	Hide Effect	Ocultar efecto
+	Hide Fill	Ocultar relleno
+	Hide Help Bar	Ocultar barra de ayuda
+	Hide Plate	Ocultar plancha
+	Hide Presets	Ocultar preajustes
+	Hide Status Bar	Ocultar barra de estado
+	Hide Stroke	Ocultar trazo
+	Hide thumbnails	Ocultar miniaturas
+	High Quality	Calidad alta
+	Hiragana	Hiragana
+	History Limit…	Límite del historial…
+	Hold Alt to unite a single path	Mantén presionada Alt para unir un solo trazado
+	Horizontal Gap	Separación horizontal
+	Horizontal Offset	Desplazamiento horizontal
+	Hue Jitter	Variación de tono
+	Ideograph	Ideograma
+	Ignore Fill Areas	Ignorar las áreas de relleno
+	Image Resolution	Resolución de la imagen
+	Image files	Archivos de imagen
+	Image resolution is below the minimum	La resolución de la imagen es inferior al mínimo
+	Import Material	Importar material
+	In the Tools' Own Options	En las opciones propias de las herramientas
+	In use from More Options: {choices}	En uso desde Más opciones: {choices}
+	Include Locked and Hidden	Incluir bloqueados y ocultos
+	Include Tints	Incluir tintes
+	Include an editing copy for other applications. Requires one artboard and the whole document.	Incluye una copia de edición para otras aplicaciones. Requiere una sola mesa de trabajo y el documento completo.
+	Included files not listed: {count}	Archivos incluidos que no aparecen en la lista: {count}
+	Incoming handle	Manejador de entrada
+	Infinite	Infinito
+	Ink Coverage	Cobertura de tinta
+	Ink:	Tinta:
+	Inner Turns:	Vueltas interiores:
+	Insert Glyph	Insertar glifo
+	Insert Selected	Insertar lo seleccionado
+	Insert at Center	Insertar en el centro
+	Inset:	Recuadro:
+	Install Plug-in from Archive	Instalar complemento desde un archivo comprimido
+	Installing… {percent}%	Instalando… {percent} %
+	Interpolate:	Interpolar:
+	Intersection of Gridlines	Intersección de las líneas de cuadrícula
+	Invalid gradient draft	Borrador de degradado no válido
+	Invalid output path.	Ruta de salida no válida.
+	Inward	Hacia dentro
+	Isolation mode	Modo de aislamiento
+	Isolation path	Ruta de aislamiento
+	Issues	Problemas
+	It has no fonts	No tiene fuentes
+	Japanese Text	Texto japonés
+	Job name	Nombre del trabajo
+	Join to Open Path Ends	Unir a los extremos de trazados abiertos
+	Justify Text Vertically	Justificar texto verticalmente
+	Katakana	Katakana
+	Keep Bounding Box Square to the Page	Mantener el cuadro delimitador recto respecto a la página
+	Keep Ellipses with Other Anchor Counts Live	Mantener activas las elipses con otro número de anclas
+	Keep Ends of Selected Segments	Conservar los extremos de los segmentos seleccionados
+	Keep Stroke	Conservar trazo
+	Keep this font	Conservar esta fuente
+	Key Color	Color clave
+	Label	Etiqueta
+	Label Each Font	Etiquetar cada fuente
+	Label:	Rótulo:
+	Language level:	Nivel del lenguaje:
+	Language packs add spelling for languages other than English, and hyphenation for some of them. They are shared with the other Craft apps.	Los paquetes de idioma agregan ortografía para idiomas distintos del inglés y separación de sílabas para algunos. Se comparten con las demás aplicaciones Craft.
+	Language packs aren't available: there is no font store folder for this user.	Los paquetes de idioma no están disponibles: este usuario no tiene carpeta de almacén de fuentes.
+	Language packs can't be installed in the browser yet: only English is spell-checked here.	En el navegador aún no se pueden instalar paquetes de idioma: aquí solo se revisa la ortografía del inglés.
+	Language unavailable	Idioma no disponible
+	Last Document State	Último estado del documento
+	Latin Digit	Dígito latino
+	Latin Letter	Letra latina
+	Layer Comp	Composición de capa
+	Layer Options can only change the document it was opened for.	Opciones de capa solo puede cambiar el documento para el que se abrió.
+	Layer:	Capa:
+	Layout	Presentación
+	Leading Zeros	Ceros a la izquierda
+	Leave As Set	Dejar como está
+	Lens	Objetivo
+	Let AI agents use this window	Permitir que los agentes de IA usen esta ventana
+	Letter Spacing	Espacio entre caracteres
+	Level Guides	Nivelar guías
+	Library Favorites	Favoritos de la biblioteca
+	Library Name:	Nombre de la biblioteca:
+	Light Settings	Ajustes de luz
+	Limit to Library	Limitar a la biblioteca
+	Line Angle	Ángulo de la línea
+	Line Breaking Options	Opciones de corte de línea
+	Line End	Fin de línea
+	Line Gap	Separación entre líneas
+	Line Length	Longitud de la línea
+	Line Start	Inicio de línea
+	Linked artwork changed. Review the updated preview before printing.	La ilustración vinculada cambió. Revisa la vista previa actualizada antes de imprimir.
+	Linked file changed; update it before delivery	El archivo vinculado cambió; actualízalo antes de la entrega
+	Linked file is missing	Falta el archivo vinculado
+	Linked files	Archivos vinculados
+	Load a texture image before applying the effect.	Carga una imagen de textura antes de aplicar el efecto.
+	Loading color profiles requires a desktop file picker.	Para cargar perfiles de color hace falta un selector de archivos de escritorio.
+	Locate…	Localizar…
+	Lock Selected Entries	Bloquear las entradas seleccionadas
+	Locked Layers	Capas bloqueadas
+	Locked entries stay out of groups	Las entradas bloqueadas quedan fuera de los grupos
+	Locked groups stay grouped	Los grupos bloqueados siguen agrupados
+	Locked items stay in the list	Los elementos bloqueados permanecen en la lista
+	Looking for similar fonts to download…	Buscando fuentes similares para descargar…
+	Low Quality	Calidad baja
+	MOGA Vector	MOGA Vector
+	MOGA Vector Nightly's updates come from ArtCraft Launcher.	Las actualizaciones de MOGA Vector Nightly vienen de ArtCraft Launcher.
+	MOGA Vector Updates	Actualizaciones de MOGA Vector
+	MOGA Vector Workspace	Espacio de trabajo de MOGA Vector
+	Machine:	Equipo:
+	Magenta Angle	Ángulo del magenta
+	Make Gradient	Crear degradado
+	Make Mockup	Crear maqueta
+	Make Numbers Sequence	Crear secuencia de números
+	Make Template Repeater	Crear repetidor de plantilla
+	Making the Concept to Vector styles	Creando los estilos de De concepto a vector
+	Manage Profiles	Administrar perfiles
+	Map Art surface	Superficie de Asignar arte
+	Mapped graphic	Gráfico asignado
+	Mapped graphics	Gráficos asignados
+	Margin:	Margen:
+	Mark Size Reference	Marcar referencia de tamaño
+	Marquee picked	Elegido con recuadro
+	Match Shape Angle	Igualar el ángulo de la forma
+	Match Text	Igualar texto
+	Matching fonts	Fuentes coincidentes
+	Material	Material
+	Material File…	Archivo de material…
+	Material Properties	Propiedades del material
+	Material added to the drawing and User Library.	Material agregado al dibujo y a la biblioteca del usuario.
+	Material added to the drawing. Could not save it to the User Library.	Material agregado al dibujo. No se pudo guardar en la biblioteca del usuario.
+	Material added to the drawing. Use Add to Library to keep it for other drawings.	Material agregado al dibujo. Usa Agregar a la biblioteca para conservarlo para otros dibujos.
+	Material data exceeds the size limit	Los datos del material superan el límite de tamaño
+	Material files	Archivos de material
+	Material imported	Material importado
+	Material search is unavailable while another request is running.	La búsqueda de materiales no está disponible mientras hay otra solicitud en curso.
+	MaterialX and Textures (ZIP)	MaterialX y texturas (ZIP)
+	MaterialX and texture maps (ZIP)	MaterialX y mapas de textura (ZIP)
+	Materials	Materiales
+	Max:	Máx.:
+	Maximum Bridge Spacing	Espaciado máximo entre puentes
+	Maximum Scale	Escala máxima
+	Maximum Smoothing	Suavizado máximo
+	Maximum Tile Size:	Tamaño máximo del mosaico:
+	Measure Gaps Between	Medir las separaciones entre
+	Media Length (mm):	Longitud del material (mm):
+	Media Width (mm):	Ancho del material (mm):
+	Media loaded: {width} × {length} mm.	Material cargado: {width} × {length} mm.
+	Media: {length} mm long.	Material: {length} mm de largo.
+	Media: {width} mm wide.	Material: {width} mm de ancho.
+	Media: {width} × {length} mm.	Material: {width} × {length} mm.
+	Medium Quality	Calidad media
+	Metallic	Metálico
+	Middle Dot	Punto medio
+	Middle Eastern & South Asian Balanced Composer	Compositor equilibrado para Oriente Medio y el sur de Asia
+	Midpoints:	Puntos medios:
+	Min:	Mín.:
+	Minimum Dot	Punto mínimo
+	Minimum PPI:	PPP mínimos:
+	Minimum Scale	Escala mínima
+	Minimum Separation	Separación mínima
+	Minimum Separation:	Separación mínima:
+	Minimum Smoothing	Suavizado mínimo
+	Minimum Tile Size:	Tamaño mínimo del mosaico:
+	Mirror Horizontally	Reflejar horizontalmente
+	Mirror Vertically	Reflejar verticalmente
+	Missing font style; closest style will be used	Falta el estilo de la fuente; se usará el más parecido
+	Missing font; fallback will be used	Falta la fuente; se usará una alternativa
+	Missing swatch: {name}	Falta la muestra: {name}
+	Mojikumi Settings	Ajustes de mojikumi
+	Mojikumi Settings…	Ajustes de mojikumi…
+	More Character options	Más opciones de carácter
+	More Quick Actions	Más acciones rápidas
+	Move Earlier	Mover antes
+	Move Later	Mover después
+	Move Left	Mover a la izquierda
+	Move MOGA Vector to the Applications folder and open it again to get the setup command.	Mueve MOGA Vector a la carpeta Aplicaciones y vuelve a abrirlo para obtener el comando de configuración.
+	Move Right	Mover a la derecha
+	Move To	Mover a
+	NEW DOCUMENT PROFILES	PERFILES DE DOCUMENTO NUEVO
+	Name the layer.	Pon nombre a la capa.
+	Names can use <document>, <name>, <index>, ####, <format> and YYYYMMDD.	Los nombres pueden usar <document>, <name>, <index>, ####, <format> y YYYYMMDD.
+	Names no file	No indica ningún archivo
+	Needs attention	Requiere atención
+	New Color	Color nuevo
+	New Document	Documento nuevo
+	New Material	Material nuevo
+	New Type Options	Opciones de texto nuevo
+	No Change	Sin cambios
+	No JavaScript files linked	No hay archivos JavaScript vinculados
+	No Language packs are installed.	No hay paquetes de idioma instalados.
+	No Quick Actions	No hay acciones rápidas
+	No assets to export. Collect artwork in the Asset Export panel.	No hay recursos para exportar. Reúne ilustraciones en el panel Exportación de recursos.
+	No character stands for this glyph: copied text has U+FFFD in its place.	Ningún carácter representa este glifo: el texto copiado lleva U+FFFD en su lugar.
+	No command types are paused	No hay tipos de comando en pausa
+	No comments	No hay comentarios
+	No document is open	No hay ningún documento abierto
+	No document is open.	No hay ningún documento abierto.
+	No downloadable materials found.	No se encontraron materiales descargables.
+	No favorite matching fonts.	Ninguna fuente favorita coincide.
+	No fonts are kept in this browser.	No hay fuentes guardadas en este navegador.
+	No gradient to save	No hay ningún degradado que guardar
+	No library is open	No hay ninguna biblioteca abierta
+	No longer aligned to the grid	Ya no está alineado con la cuadrícula
+	No matching commands	Ningún comando coincide
+	No matching font	Ninguna fuente coincide
+	No matching images	Ninguna imagen coincide
+	No matching objects	Ningún objeto coincide
+	No media size: the preview shows the cut's own box.	Sin tamaño de material: la vista previa muestra el cuadro del propio corte.
+	No plug-in failed to load	Todos los complementos se cargaron
+	No selected paths	No hay trazados seleccionados
+	No similar fonts to download were found	No se encontraron fuentes similares para descargar
+	No visible layers with art to export.	No hay capas visibles con arte para exportar.
+	No window	Ninguna ventana
+	No window is open	No hay ninguna ventana abierta
+	No window is open.	No hay ninguna ventana abierta.
+	No window to show the dialog in.	No hay ninguna ventana en la que mostrar el cuadro de diálogo.
+	No word picked	Ninguna palabra elegida
+	Nodes and Segment Centers	Nodos y centros de segmento
+	None of its fonts are installed	Ninguna de sus fuentes está instalada
+	Not available to download	No disponible para descargar
+	Not checked	No comprobada
+	Not found: {path}	No se encontró: {path}
+	Not in this font: {characters}	No están en esta fuente: {characters}
+	Notes	Notas
+	Nothing is selected.	No hay nada seleccionado.
+	Nothing selected	Nada seleccionado
+	Nothing to save: the entry has no steps.	Nada que guardar: la entrada no tiene pasos.
+	Number of Decimals	Número de decimales
+	Number to Last Text	Numerar hasta el último texto
+	Object Type:	Tipo de objeto:
+	Object type	Tipo de objeto
+	Object {n}: {name}	Objeto {n}: {name}
+	Offline Image Trace styles, made on this computer	Estilos de Calco de imagen sin conexión, creados en esta computadora
+	Offline styles do not use prompts	Los estilos sin conexión no usan indicaciones
+	Offset Distance	Distancia de desplazamiento
+	Offset Spiral	Espiral de desplazamiento
+	On Panels and in Dialogs	En paneles y cuadros de diálogo
+	On this desktop, Automatic uses MOGA Vector's title bar.	En este escritorio, Automático usa la barra de título de MOGA Vector.
+	On this desktop, Automatic uses the desktop's title bar.	En este escritorio, Automático usa la barra de título del escritorio.
+	One of the artboards being renamed no longer exists.	Una de las mesas de trabajo cuyo nombre se cambia ya no existe.
+	Only color mode commands can target the gradient stop popover	Solo los comandos de modo de color pueden actuar sobre la ventana emergente de la parada de degradado
+	Only the person at the keyboard can choose files for a plug-in and run it with them	Solo la persona ante el teclado puede elegir archivos para un complemento y ejecutarlo con ellos
+	Opacity mask thumbnails	Miniaturas de la máscara de opacidad
+	Open AI File — {file}	Abrir archivo AI — {file}
+	Open Export As from the drawing you want to export	Abre Exportar como desde el dibujo que quieres exportar
+	Open File	Abrir archivo
+	Open Paths: {count}	Trazados abiertos: {count}
+	Open Slice	Sector abierto
+	Open a Copy	Abrir una copia
+	Open a document before drawing a shape	Abre un documento antes de dibujar una forma
+	Open a document to change this panel's size	Abre un documento para cambiar el tamaño de este panel
+	Open a document to check it before delivery.	Abre un documento para revisarlo antes de la entrega.
+	Open a document to convert lengths.	Abre un documento para convertir longitudes.
+	Open a document to edit its SVG source.	Abre un documento para editar su código SVG.
+	Open a document to offset paths.	Abre un documento para desplazar trazados.
+	Open a document to search and replace art attributes.	Abre un documento para buscar y reemplazar atributos del arte.
+	Open a document to see its Action Studio list.	Abre un documento para ver su lista de Estudio de acciones.
+	Open a document to see its properties.	Abre un documento para ver sus propiedades.
+	Open a document to see its quick actions.	Abre un documento para ver sus acciones rápidas.
+	Open a document to see the length of its paths.	Abre un documento para ver la longitud de sus trazados.
+	Open a document to use its materials.	Abre un documento para usar sus materiales.
+	Open a drawing before importing a material.	Abre un dibujo antes de importar un material.
+	Open a drawing to convert its images	Abre un dibujo para convertir sus imágenes
+	Open from	Abrir desde
+	Open the document canvas to compare fonts	Abre el lienzo del documento para comparar fuentes
+	Open the original drawing to continue with Recolor with Preset.	Abre el dibujo original para continuar con Recolorear con preajuste.
+	Open-source vector illustration in pure Rust.	Ilustración vectorial de código abierto en Rust puro.
+	Opening Bracket	Paréntesis de apertura
+	Opening the connection…	Abriendo la conexión…
+	Other Characters	Otros caracteres
+	Other row height	Otra altura de fila
+	Outgoing handle	Manejador de salida
+	Output Settings	Ajustes de salida
+	Outward	Hacia fuera
+	Overcut (mm):	Sobrecorte (mm):
+	Overprints	Sobreimpresiones
+	PDF Print (adds printer's marks when chosen)	Impresión PDF (agrega marcas de impresora si se eligen)
+	PDF-compatible (version 14)	Compatible con PDF (versión 14)
+	PDF-compatible (version 15)	Compatible con PDF (versión 15)
+	PDF-compatible (version 16)	Compatible con PDF (versión 16)
+	PPD files are unavailable here. Saved paper settings are used instead.	Aquí no hay archivos PPD disponibles. Se usan los ajustes de papel guardados.
+	Package can only save and collect the document where it was opened.	Empaquetar solo puede guardar y reunir el documento en el que se abrió.
+	Packs come from a test list: {source}	Los paquetes vienen de una lista de pruebas: {source}
+	Page Information	Información de la página
+	Page preview	Vista previa de la página
+	Page {n} of {total}	Página {n} de {total}
+	Paint Stops At	La pintura se detiene en
+	Paintbrush Click Draws a Dot	Un clic con el pincel dibuja un punto
+	Panel:	Panel:
+	Paper settings updated from the printer's Setup.	Ajustes de papel actualizados desde la configuración de la impresora.
+	Parallel Offset Tool	Herramienta Desplazamiento paralelo
+	Passed	Superada
+	Passes:	Pasadas:
+	Paste Geometry	Pegar geometría
+	Path Area	Área del trazado
+	Path Nodes	Nodos del trazado
+	Path type:	Tipo de trazado:
+	Paths: {paths}. Cut: {cut} mm. Travel: {travel} mm. About {minutes} min at {speed} mm/s.	Trazados: {paths}. Corte: {cut} mm. Recorrido: {travel} mm. Unos {minutes} min a {speed} mm/s.
+	Pause Recording	Pausar la grabación
+	Pause Recording of This Command	Pausar la grabación de este comando
+	Pen Options	Opciones de la pluma
+	Pen color	Color de la pluma
+	Perspective Plane Options can only change the document where it was opened.	Opciones del plano de perspectiva solo puede cambiar el documento en el que se abrió.
+	Perspective grid hidden.	Cuadrícula de perspectiva oculta.
+	Pick Color From	Tomar el color de
+	Pick Find Color	Tomar color de búsqueda
+	Pick Replace Color	Tomar color de reemplazo
+	Pick a graphic above to map it onto the object.	Elige arriba un gráfico para asignarlo al objeto.
+	Pick an alignment point.	Elige un punto de alineación.
+	Pick from Swatches	Elegir de Muestras
+	Picked	Seleccionada
+	Picked files	Archivos elegidos
+	Pie End Angle	Ángulo final del sector
+	Pie Start Angle	Ángulo inicial del sector
+	Pivot	Pivote
+	Place By:	Colocar por:
+	Place Copy	Colocar copia
+	Place Inline	Colocar en línea
+	Place Linked	Colocar vinculado
+	Place Without Styles	Colocar sin estilos
+	Place:	Colocar:
+	Placement	Ubicación
+	Placement Options can only change the document where it was opened.	Opciones de colocación solo puede cambiar el documento en el que se abrió.
+	Plates added: {count}	Planchas agregadas: {count}
+	Plates added: {names}	Planchas agregadas: {names}
+	Platform	Plataforma
+	Play Selected Entry or Group	Reproducir la entrada o el grupo seleccionado
+	Plug-ins can't read files here	Aquí los complementos no pueden leer archivos
+	Plug-ins in the archive	Complementos del archivo comprimido
+	Plug-ins loaded on retry: {loaded} of {count}	Complementos cargados al reintentar: {loaded} de {count}
+	Plug-ins that didn't load: {count}	Complementos que no se cargaron: {count}
+	Point Options	Opciones de punto
+	Polygonal Spiral	Espiral poligonal
+	PostScript	PostScript
+	PostScript Printer Descriptions	Descripciones de impresora PostScript
+	Prefix	Prefijo
+	Preflight Options	Opciones de comprobación preliminar
+	Preflight could not complete	No se pudo completar la comprobación preliminar
+	Preflight results updated.	Resultados de la comprobación preliminar actualizados.
+	Preflight updates when the edit finishes.	La comprobación preliminar se actualiza al terminar la edición.
+	Preparing the image…	Preparando la imagen…
+	Preset	Preajuste
+	Preset for Other Pairs	Preajuste para otros pares
+	Press an arrow key to pick another word area.	Presiona una flecha para elegir otra zona de palabras.
+	Preview is paused. Return to the document this dialog was opened for.	La vista previa está en pausa. Vuelve al documento para el que se abrió este cuadro de diálogo.
+	Print Size at 100%	Tamaño de impresión al 100 %
+	Print and cut PDFs saved.	PDF de impresión y corte guardados.
+	Print preview updated after linked artwork changed.	La vista previa de impresión se actualizó tras cambiar una ilustración vinculada.
+	Print suffix	Sufijo de impresión
+	Printer Default	Predeterminado de la impresora
+	Printer marks are temporarily unavailable in the preview.	Las marcas de impresora no están disponibles por ahora en la vista previa.
+	Printer's Marks Type:	Tipo de marcas de impresora:
+	Printers are ready. Selected printer: {printer}.	Las impresoras están listas. Impresora seleccionada: {printer}.
+	Priority	Prioridad
+	Production Preflight	Comprobación preliminar de producción
+	Profile	Perfil
+	Program	Programa
+	Proportional Scaling	Escala proporcional
+	Quit Without Waiting	Salir sin esperar
+	Radius (0 = Auto):	Radio (0 = automático):
+	Random Seed:	Semilla aleatoria:
+	Random Sources	Orígenes aleatorios
+	Randomize	Aleatorizar
+	Randomize Fill Colors	Aleatorizar colores de relleno
+	Randomize Sources	Aleatorizar orígenes
+	Raster Settings	Ajustes de rasterización
+	Raster Settings…	Ajustes de rasterización…
+	Read Panel Settings	Leer los ajustes del panel
+	Read the files you choose for it in its dialog, for that run only	Leer los archivos que elijas en su cuadro de diálogo, solo para esa ejecución
+	Read the panel settings of the {model}.	Se leyeron los ajustes del panel de {model}.
+	Read the panel settings.	Se leyeron los ajustes del panel.
+	Reading printer options…	Leyendo las opciones de la impresora…
+	Reading the file…	Leyendo el archivo…
+	Reading the font list…	Leyendo la lista de fuentes…
+	Reading the fonts…	Leyendo las fuentes…
+	Reading the installed fonts…	Leyendo las fuentes instaladas…
+	Reading the panel settings…	Leyendo los ajustes del panel…
+	Rearrange Artboards can only change the document where it was opened.	Reorganizar mesas de trabajo solo puede cambiar el documento en el que se abrió.
+	Recheck	Volver a comprobar
+	Recolored without linking to swatches that are gone: {names}	Recoloreado sin vincular a muestras que ya no existen: {names}
+	Record on Start	Grabar al iniciar
+	Recursion Tiles	Mosaicos de recursión
+	Reduction	Reducción
+	Reference Point:	Punto de referencia:
+	Refresh List	Actualizar lista
+	Registration Marks	Marcas de registro
+	Registration marks layer	Capa de marcas de registro
+	Release All Containers	Liberar todos los contenedores
+	Release In:	Liberar en:
+	Relief:	Relieve:
+	Relink can only change links in the document where it was opened.	Volver a vincular solo puede cambiar los vínculos del documento en el que se abrió.
+	Remove Bookmark	Quitar marcador
+	Remove Command	Quitar comando
+	Remove Condition	Quitar condición
+	Remove Event	Quitar evento
+	Remove Font {n}	Quitar la fuente {n}
+	Remove Graphic	Quitar gráfico
+	Remove Relief	Quitar relieve
+	Remove Unused Texts	Quitar textos sin usar
+	Remove color point	Quitar punto de color
+	Remove from Favorites	Quitar de favoritos
+	Remove from Library	Quitar de la biblioteca
+	Remove from Quick Actions	Quitar de Acciones rápidas
+	Remove from Toolbar	Quitar de la barra de herramientas
+	Remove the installed font {font}?	¿Quitar la fuente instalada {font}?
+	Remove this material from your library?	¿Quitar este material de tu biblioteca?
+	Remove {count} Assets	Quitar {count} recursos
+	Removed SVG event {event}	Evento SVG {event} quitado
+	Rename Button	Cambiar nombre del botón
+	Rename Button…	Cambiar nombre del botón…
+	Rendered	Representado
+	Reopen Apply SVG Filter after reverting the drawing	Vuelve a abrir Aplicar filtro SVG después de revertir el dibujo
+	Reopen Closed Document	Volver a abrir el documento cerrado
+	Reopen Closed Version	Volver a abrir la versión cerrada
+	Reopen Convert to Indexed Color after reverting the drawing	Vuelve a abrir Convertir a color indexado después de revertir el dibujo
+	Reopen Create Object Mosaic after Undo, Redo or a canceled edit.	Vuelve a abrir Crear mosaico de objetos después de deshacer, rehacer o cancelar una edición.
+	Reopen Document Setup after reverting the drawing.	Vuelve a abrir Ajustar documento después de revertir el dibujo.
+	Reopen File Info after reverting the drawing	Vuelve a abrir Información de archivo después de revertir el dibujo
+	Reopen Placement Options after Undo, Redo or a canceled edit.	Vuelve a abrir Opciones de colocación después de deshacer, rehacer o cancelar una edición.
+	Reopen Raster Settings after Undo, Redo or a canceled edit.	Vuelve a abrir Ajustes de rasterización después de deshacer, rehacer o cancelar una edición.
+	Reopen Rearrange Artboards after reverting the drawing	Vuelve a abrir Reorganizar mesas de trabajo después de revertir el dibujo
+	Reopen Symbolism Tools Options after reverting the drawing	Vuelve a abrir Opciones de herramientas de simbolismo después de revertir el dibujo
+	Reopen Warichu Settings after Undo, Redo or a canceled edit.	Vuelve a abrir Ajustes de warichu después de deshacer, rehacer o cancelar una edición.
+	Reopen the color adjustment after reverting the drawing	Vuelve a abrir el ajuste de color después de revertir el dibujo
+	Reopen the version you closed, or open the file as it is now? If you open the file, the closed version is discarded.	¿Volver a abrir la versión que cerraste o abrir el archivo como está ahora? Si abres el archivo, se descarta la versión cerrada.
+	Reopen this dialog after Undo, Redo or a canceled edit.	Vuelve a abrir este cuadro de diálogo después de deshacer, rehacer o cancelar una edición.
+	Reopen “{name}”	Volver a abrir «{name}»
+	Repeater	Repetidor
+	Repeater Adjustment	Ajuste del repetidor
+	Repeater Style	Estilo del repetidor
+	Repeater Tool	Herramienta Repetidor
+	Replace Artwork	Reemplazar ilustración
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Reemplaza los objetos 3D seleccionados por los bordes de sus caras, como trazados con trazo.
+	Replay {name}	Volver a reproducir {name}
+	Reset All Preferences…	Restablecer todas las preferencias…
+	Reset All Warning Dialogs	Restablecer todos los avisos
+	Reset Quick Actions	Restablecer acciones rápidas
+	Resolution (ppi):	Resolución (ppp):
+	Resolution inside resource art or placed documents is not checked.	No se comprueba la resolución dentro del arte de recursos ni de los documentos colocados.
+	Resume Recording	Reanudar la grabación
+	Resume Recording All Command Types	Reanudar la grabación de todos los tipos de comando
+	Retry All	Reintentar todos
+	Return to the document where this dialog opened.	Vuelve al documento en el que se abrió este cuadro de diálogo.
+	Return to the opening drawing, or reopen this dialog after File Revert.	Vuelve al dibujo inicial o abre de nuevo este cuadro de diálogo después de Archivo > Revertir.
+	Return to the original drawing to apply Blend Options.	Vuelve al dibujo original para aplicar Opciones de fusión.
+	Return to the original drawing to apply Vector Halftone	Vuelve al dibujo original para aplicar Semitono vectorial
+	Return to the original drawing to apply the adjustment.	Vuelve al dibujo original para aplicar el ajuste.
+	Return to the original drawing to apply the effect	Vuelve al dibujo original para aplicar el efecto
+	Return to the original drawing to apply the envelope	Vuelve al dibujo original para aplicar la envolvente
+	Return to the original drawing to apply the transform	Vuelve al dibujo original para aplicar la transformación
+	Return to the original drawing to apply these effects	Vuelve al dibujo original para aplicar estos efectos
+	Return to the original drawing to change its raster settings.	Vuelve al dibujo original para cambiar sus ajustes de rasterización.
+	Return to the original drawing to change its symbol set density	Vuelve al dibujo original para cambiar la densidad de su conjunto de símbolos
+	Return to the original drawing to continue	Vuelve al dibujo original para continuar
+	Return to the original drawing to convert its images	Vuelve al dibujo original para convertir sus imágenes
+	Return to the original drawing to create the mosaic.	Vuelve al dibujo original para crear el mosaico.
+	Return to the original drawing to create this swatch	Vuelve al dibujo original para crear esta muestra
+	Return to the original drawing to edit its SVG filters	Vuelve al dibujo original para editar sus filtros SVG
+	Return to the original drawing to edit its brush	Vuelve al dibujo original para editar su pincel
+	Return to the original drawing to edit this swatch	Vuelve al dibujo original para editar esta muestra
+	Return to the original drawing to expand the artwork	Vuelve al dibujo original para expandir la ilustración
+	Return to the original drawing to export it	Vuelve al dibujo original para exportarlo
+	Return to the original drawing to flatten its transparency	Vuelve al dibujo original para acoplar su transparencia
+	Return to the original drawing to make the blend.	Vuelve al dibujo original para crear la fusión.
+	Return to the original drawing to make the brush	Vuelve al dibujo original para crear el pincel
+	Return to the original drawing to place or edit the flare	Vuelve al dibujo original para colocar o editar el destello
+	Return to the original drawing to place the file	Vuelve al dibujo original para colocar el archivo
+	Return to the original drawing to print it	Vuelve al dibujo original para imprimirlo
+	Return to the original drawing to replace its punctuation	Vuelve al dibujo original para reemplazar su puntuación
+	Return to the original drawing to save its library	Vuelve al dibujo original para guardar su biblioteca
+	Retype scan mode	Modo de análisis para volver a escribir
+	Retype scan mode ended	El modo de análisis para volver a escribir terminó
+	Reverse Slice	Invertir sector
+	Reversed	Invertido
+	Review the updated preview before printing.	Revisa la vista previa actualizada antes de imprimir.
+	Ring Shift:	Desfase entre anillos:
+	Ring Spacing:	Espaciado entre anillos:
+	Rings (0 = Auto):	Anillos (0 = automático):
+	Rotate & Scale	Rotar y escalar
+	Rotate 180°	Rotar 180°
+	Rotate by Path	Rotar según el trazado
+	Rotate by Tone	Rotar según el tono
+	Rotation by Tone	Rotación según el tono
+	Rotation relative to	Rotación relativa a
+	Roughness	Rugosidad
+	Round Corners	Redondear esquinas
+	Round Sizes	Redondear tamaños
+	Rounding	Redondeo
+	Route	Ruta
+	Ruby is not drawn on type on a path.	El ruby no se dibuja en el texto sobre un trazado.
+	Ruby readings omitted to keep text layout bounded	Se omitieron lecturas ruby para limitar la composición del texto
+	Run on its own when the selection, a document or a layer changes	Ejecutarse por su cuenta cuando cambia la selección, un documento o una capa
+	Run the setup command in a terminal to add MOGA Vector to Claude Code. For an AI app that lists its MCP servers in a JSON file, copy the JSON configuration into that file.	Ejecuta el comando de configuración en una terminal para agregar MOGA Vector a Claude Code. Si una aplicación de IA enumera sus servidores MCP en un archivo JSON, copia la configuración JSON en ese archivo.
+	SVG Source	Código SVG
+	Sample Colors	Tomar colores
+	Sample Key Color from Brush Preview	Tomar el color clave de la vista previa del pincel
+	Sample Text:	Texto de muestra:
+	Saturation Jitter	Variación de saturación
+	Save Color Group to Swatches	Guardar grupo de colores en Muestras
+	Save Geometry Preset	Guardar preajuste de geometría
+	Save Geometry Preset…	Guardar preajuste de geometría…
+	Save Geometry Style	Guardar estilo de geometría
+	Save Geometry Style…	Guardar estilo de geometría…
+	Save Gradient Preset…	Guardar preajuste de degradado…
+	Save Selected as Action	Guardar lo seleccionado como acción
+	Save Summary was canceled because the document or an option changed. Press Save Summary… again to save it.	Guardar resumen se canceló porque cambió el documento o una opción. Presiona Guardar resumen… otra vez para guardarlo.
+	Save as Action…	Guardar como acción…
+	Saved names can only be edited in the document this dialog was opened for.	Los nombres guardados solo se pueden editar en el documento para el que se abrió este cuadro de diálogo.
+	Saving Files	Guardando archivos
+	Saving changes to the file automatically waits until the agent's request ends.	El guardado automático de los cambios en el archivo espera a que termine la solicitud del agente.
+	Scale (%):	Escala (%):
+	Scale Max:	Escala máx.:
+	Scale Min:	Escala mín.:
+	Scale by Percentage…	Escalar por porcentaje…
+	Scale mode	Modo de escala
+	Scale: Maximum	Escala: máximo
+	Scale: Mode	Escala: modo
+	Scaled Path	Trazado escalado
+	Scattered	Esparcido
+	Scope	Alcance
+	Screening	Intensidad
+	Script:	Índice:
+	Scroll	Desplazarse
+	Search Commands	Buscar comandos
+	Search and download CC0 materials from ambientCG. Your search terms and network requests go to this external service.	Busca y descarga materiales CC0 de ambientCG. Tus términos de búsqueda y las solicitudes de red se envían a este servicio externo.
+	Search materials	Buscar materiales
+	Search to find available material texture sets.	Busca para encontrar conjuntos de texturas de materiales disponibles.
+	Second engine line	Segunda línea del motor
+	Second reading: page {n} of {total}	Segunda lectura: página {n} de {total}
+	Seed	Semilla
+	Segment Angle	Ángulo del segmento
+	Select Affected Objects	Seleccionar objetos afectados
+	Select Art of Highlighted Rows	Seleccionar el arte de las filas resaltadas
+	Select Artwork on Canvas	Seleccionar ilustración en el lienzo
+	Select a 3D object to map the graphic onto it.	Selecciona un objeto 3D para asignarle el gráfico.
+	Select a Repeater.	Selecciona un repetidor.
+	Select a photo and the artwork to lay on it, then click Make Mockup. The artwork stays editable.	Selecciona una foto y la ilustración que va encima, y haz clic en Crear maqueta. La ilustración sigue siendo editable.
+	Select a repeat to open Repeat Options.	Selecciona una repetición para abrir Opciones de repetición.
+	Select a single text object to edit its ruby.	Selecciona un solo objeto de texto para editar su ruby.
+	Select a source first.	Selecciona primero un origen.
+	Select an SVG filter	Selecciona un filtro SVG
+	Select an action to play	Selecciona una acción para reproducirla
+	Select and Zoom	Seleccionar y ampliar
+	Select art of {row}	Seleccionar el arte de {row}
+	Select artwork to open a dialog with Map Art	Selecciona una ilustración para abrir un cuadro de diálogo con Asignar arte
+	Select artwork to see its quick actions.	Selecciona una ilustración para ver sus acciones rápidas.
+	Select at least two objects to blend.	Selecciona al menos dos objetos para fusionar.
+	Select one group that has named template areas.	Selecciona un grupo que tenga áreas de plantilla con nombre.
+	Select one text object to compare fonts	Selecciona un objeto de texto para comparar fuentes
+	Select outlined text or an image, then Find Matching Fonts.	Selecciona texto convertido en contornos o una imagen y elige Buscar fuentes coincidentes.
+	Select text to change this panel's size	Selecciona texto para cambiar el tamaño de este panel
+	Select the original artwork to export it, or reopen Text Export Options.	Selecciona la ilustración original para exportarla o vuelve a abrir Opciones de exportación de texto.
+	Select the original blends before applying these options.	Selecciona las fusiones originales antes de aplicar estas opciones.
+	Select the original image to create the mosaic.	Selecciona la imagen original para crear el mosaico.
+	Select the shapes to repeat and a path for them to fill.	Selecciona las formas que se repetirán y el trazado que rellenarán.
+	Select the shapes to repeat and a path, text object or image for them to fill, then click Make. Or select the shapes, choose the Repeater tool and click what to fill.	Selecciona las formas que se repetirán y el trazado, objeto de texto o imagen que rellenarán, y haz clic en Crear. O selecciona las formas, elige la herramienta Repetidor y haz clic en lo que quieras rellenar.
+	Select two or more entries to group	Selecciona dos o más entradas para agruparlas
+	Selected Objects	Objetos seleccionados
+	Selected Text	Texto seleccionado
+	Selected items	Elementos seleccionados
+	Selection Options	Opciones de selección
+	Selection Path Length and Area	Longitud y área de los trazados seleccionados
+	Selection widgets	Controles de selección
+	Send	Enviar
+	Send PDF directly (bypass driver)	Enviar el PDF directamente (sin el controlador)
+	Send as PostScript	Enviar como PostScript
+	Send the job to this printer as RAW PostScript, so spot inks such as CutContour reach its RIP by name. The printer's Setup… settings and Printer Options do not apply.	Envía el trabajo a esta impresora como PostScript RAW, para que las tintas planas como CutContour lleguen a su RIP por su nombre. No se aplican los ajustes de Configurar… ni las Opciones de impresora.
+	Sending stopped with {sent} of {total} bytes confirmed.	El envío se detuvo con {sent} de {total} bytes confirmados.
+	Sending to a cutter is experimental: it has not been tried on a machine yet.	El envío a una cortadora es experimental: todavía no se ha probado en un equipo.
+	Sending to a cutter needs the desktop app: export the cut file instead.	Para enviar a una cortadora hace falta la aplicación de escritorio: exporta el archivo de corte.
+	Sending: {sent} of {total} bytes.	Enviando: {sent} de {total} bytes.
+	Sent {bytes} bytes to the cutter.	Se enviaron {bytes} bytes a la cortadora.
+	Sent {bytes} bytes.	Se enviaron {bytes} bytes.
+	Separate sizes with commas	Separa los tamaños con comas
+	Separate the words with commas.	Separa las palabras con comas.
+	Serial Port:	Puerto serie:
+	Set Fixed Count to 0 to use this option.	Pon Número fijo en 0 para usar esta opción.
+	Set Fixed Segments to 0 to use this option.	Pon Segmentos fijos en 0 para usar esta opción.
+	Set Fixed Stripes to 0 to use this option.	Pon Franjas fijas en 0 para usar esta opción.
+	Set Geometry to Random, Dispersed, Halton, Hammersley or Scattered to use this option.	Pon Geometría en Aleatorio, Disperso, Halton, Hammersley o Esparcido para usar esta opción.
+	Set Mode to Distance to use this option.	Pon Modo en Distancia para usar esta opción.
+	Set Opacity to {percent}%	Establecer la opacidad en {percent} %
+	Set Scaling to Backdrop Content to use this option.	Pon Escala en Contenido del fondo para usar esta opción.
+	Set Selection to Random Sources to use this button.	Pon Selección en Orígenes aleatorios para usar este botón.
+	Set Shape to Ellipse or Rectangle to use this option.	Pon Forma en Elipse o Rectángulo para usar esta opción.
+	Set Side Shape to Curved to use this option.	Pon Forma del lado en Curvado para usar esta opción.
+	Sets how new Repeaters start. Select a Repeater to change it for that one.	Define cómo empiezan los repetidores nuevos. Selecciona un repetidor para cambiar solo ese.
+	Setting the text in font {n} of {total}…	Componiendo el texto con la fuente {n} de {total}…
+	Setup Command	Comando de configuración
+	Shape widgets	Controles de forma
+	Shapes past the similar font search limits were not compared.	No se compararon las formas que superan los límites de la búsqueda de fuentes similares.
+	Sharp Corners	Esquinas agudas
+	Shift X:	Desplazamiento X:
+	Shift Y:	Desplazamiento Y:
+	Shift and the arrow keys follow Constrain Angle. Click to set it to 0°.	Shift y las flechas siguen Ángulo de restricción. Haz clic para ponerlo en 0°.
+	Show Affected Artwork	Mostrar las ilustraciones afectadas
+	Show Black	Mostrar negro
+	Show Bookmarks Only	Mostrar solo los marcadores
+	Show Cyan	Mostrar cian
+	Show Effect	Mostrar efecto
+	Show Favorites	Mostrar favoritos
+	Show Fill	Mostrar relleno
+	Show Magenta	Mostrar magenta
+	Show Missing Links	Mostrar vínculos que faltan
+	Show Only This Plate	Mostrar solo esta plancha
+	Show Plate	Mostrar plancha
+	Show Presets	Mostrar preajustes
+	Show Render Times in the Status Bar	Mostrar los tiempos de representación en la barra de estado
+	Show Single Plates in Black	Mostrar las planchas individuales en negro
+	Show Stroke	Mostrar trazo
+	Show Yellow	Mostrar amarillo
+	Show a panel of its own in Window › Plug-ins	Mostrar un panel propio en Ventana › Complementos
+	Show all options	Mostrar todas las opciones
+	Show fewer options	Mostrar menos opciones
+	Show in the Control Bar	Mostrar en la barra de control
+	Shuffle Numbers	Mezclar números
+	Side 1	Lado 1
+	Side 2	Lado 2
+	Side Length	Longitud del lado
+	Side Shape:	Forma del lado:
+	Sides	Lados
+	Similar fonts you can download	Fuentes similares que puedes descargar
+	Size Source	Origen del tamaño
+	Size by Edge Length	Tamaño por longitud del borde
+	Sizes (pt):	Tamaños (pt):
+	Skip	Omitir
+	Smaller than the art on the clipboard ({size})	Más pequeño que el arte del portapapeles ({size})
+	Smoothing:	Suavizado:
+	Smoothness:	Suavizado:
+	Snap Moved Objects Tangent to Paths	Ajustar los objetos movidos de forma tangente a los trazados
+	Snap Moved Objects by Nearest Point	Ajustar los objetos movidos por el punto más cercano
+	Snap Tolerance	Tolerancia de ajuste
+	Snap Tolerance:	Tolerancia de ajuste:
+	Snap When Smart Guides Are Off	Ajustar cuando las guías inteligentes están desactivadas
+	Snap Where the Arc Continues a Path	Ajustar donde el arco continúa un trazado
+	Snap to Glyph Options…	Opciones de ajuste a glifo…
+	Snap to Slices	Ajustar a sectores
+	Snapped to a horizontal gridline	Ajustado a una línea de cuadrícula horizontal
+	Snapped to a vertical gridline	Ajustado a una línea de cuadrícula vertical
+	Snapped to the horizontal and vertical gridlines	Ajustado a las líneas de cuadrícula horizontal y vertical
+	Some affected artwork could not be selected. Unlock it or its artboard, or leave isolation mode, then try again.	No se pudo seleccionar parte de las ilustraciones afectadas. Desbloquéalas, desbloquea su mesa de trabajo o sal del modo de aislamiento e inténtalo de nuevo.
+	Some files have already been exported. Cancel skips only the remaining files.	Algunos archivos ya se exportaron. Cancelar omite solo los que faltan.
+	Some files have already been saved. Cancel skips only the remaining files.	Algunos archivos ya se guardaron. Cancelar omite solo los que faltan.
+	Some font previews could not be drawn	No se pudieron dibujar algunas vistas previas de fuentes
+	Sources	Orígenes
+	Sources by Backdrop	Orígenes según el fondo
+	Space X:	Espacio X:
+	Space Y:	Espacio Y:
+	Spacing (mm):	Espaciado (mm):
+	Speed (bits per second):	Velocidad (bits por segundo):
+	Speed (cm/s):	Velocidad (cm/s):
+	Speed:	Velocidad:
+	Spelling and hyphenation	Ortografía y separación de sílabas
+	Spinning:	Giro:
+	Split Into Grid can only change the document where it was opened.	Dividir en cuadrícula solo puede cambiar el documento en el que se abrió.
+	Split into Surfaces	Dividir en superficies
+	Spot Ink Names	Nombres de tintas planas
+	Spread	Extensión
+	Standard Balanced Composer	Compositor equilibrado estándar
+	Star Properties:	Propiedades de estrella:
+	Start	Inicio
+	Start Arrow	Flecha inicial
+	Status Bar	Barra de estado
+	Status Bar hidden. You can show it again from the Window menu.	Barra de estado oculta. Puedes volver a mostrarla desde el menú Ventana.
+	Step and Repeat	Distribuir y repetir
+	Step to This State	Ir a este estado
+	Step:	Escalón:
+	Steps	Pasos
+	Stop Download	Detener la descarga
+	Stop Playback	Detener la reproducción
+	Stopping…	Deteniendo…
+	Stretch:	Estirar:
+	Stroke: click to edit the gradient, Shift-click for the color mixer	Trazo: haz clic para editar el degradado, Shift-clic para abrir el mezclador de color
+	Strokes use one or more of these brushes. Expand those strokes or take the brushes off them, and delete the brushes?	Hay trazos que usan uno o varios de estos pinceles. ¿Expandir esos trazos o quitarles los pinceles, y eliminar los pinceles?
+	Studio	Estudio
+	Studio Contrast	Estudio con contraste
+	Studio Soft	Estudio suave
+	Styles	Estilos
+	Subscript Position:	Posición del subíndice:
+	Subscript Size:	Tamaño del subíndice:
+	Sunflower	Girasol
+	Superscript Position:	Posición del superíndice:
+	Superscript Size:	Tamaño del superíndice:
+	Swap Find and Replace Colors	Intercambiar los colores de búsqueda y reemplazo
+	Swatch:	Muestra:
+	Swirling Lines	Líneas en remolino
+	Switch back to the document where you clicked to draw the shape	Vuelve al documento en el que hiciste clic para dibujar la forma
+	Switch to another tool, such as Selection, to pick a word.	Cambia a otra herramienta, como Selección, para elegir una palabra.
+	Switch to object controls to change this panel's size	Cambia a los controles de objeto para cambiar el tamaño de este panel
+	Tags	Etiquetas
+	Take the Find color from the art	Tomar del arte el color de búsqueda
+	Take the Replace color from the art	Tomar del arte el color de reemplazo
+	Takes what you type	Recibe lo que escribes
+	Tangents:	Tangentes:
+	Target appearance: not targeted, additional appearance or transparency	Apariencia de destino: no es destino, apariencia adicional o transparencia
+	Target appearance: not targeted, basic appearance	Apariencia de destino: no es destino, apariencia básica
+	Target appearance: targeted, additional appearance or transparency	Apariencia de destino: es destino, apariencia adicional o transparencia
+	Target appearance: targeted, basic appearance	Apariencia de destino: es destino, apariencia básica
+	Target {row}	Usar {row} como destino
+	Targets:	Destinos:
+	Tate-chu-yoko Settings can only change the document where it was opened.	Ajustes de tate-chu-yoko solo puede cambiar el documento en el que se abrió.
+	Text files	Archivos de texto
+	Text past the frame will be left out	Se omitirá el texto que sobrepase el marco
+	Texture Folder…	Carpeta de texturas…
+	Texture Maps	Mapas de textura
+	Texture resolution	Resolución de texturas
+	That history state is no longer available.	Ese estado del historial ya no está disponible.
+	The 3D effect changed while the Color Picker was open. Open it again to continue.	El efecto 3D cambió mientras el selector de color estaba abierto. Vuelve a abrirlo para continuar.
+	The Action Studio entry is no longer available	La entrada de Estudio de acciones ya no está disponible
+	The Artboard and Real World scale fields are hidden.	Los campos de escala Mesa de trabajo y Mundo real están ocultos.
+	The Artboard and Real World scale fields are shown.	Los campos de escala Mesa de trabajo y Mundo real están visibles.
+	The Effect Gallery is closed	La galería de efectos está cerrada
+	The PPD's imageable area sets the unprintable edges. The margin applies to a PPD page size without an imageable area.	El área imprimible del PPD define los bordes que no se imprimen. El margen se aplica a un tamaño de página PPD sin área imprimible.
+	The PPD's printer reads PostScript Level 2.	La impresora del PPD lee PostScript de nivel 2.
+	The Print Tiling tool placed the pages (uncheck to place them with the placement again)	La herramienta Mosaico de impresión colocó las páginas (desmárcalo para volver a colocarlas con la colocación)
+	The Recolor Artwork rows changed while the Color Picker was open	Las filas de Recolorear ilustración cambiaron mientras el selector de color estaba abierto
+	The SVG Source draft was left out of the save. Open SVG Source to see the issue.	El borrador de Código SVG no se incluyó al guardar. Abre Código SVG para ver el problema.
+	The Split Into Grid dialog is closed.	El cuadro de diálogo Dividir en cuadrícula está cerrado.
+	The active document changed while the Color Picker was open	El documento activo cambió mientras el selector de color estaba abierto
+	The active document changed. Review the export selection and try again.	El documento activo cambió. Revisa la selección de exportación e inténtalo de nuevo.
+	The agent settings were changed while automation used this window, so they were put back: only the person at the keyboard can change them. Close Preferences and open it again to change them.	Los ajustes de agentes cambiaron mientras la automatización usaba esta ventana, así que se restablecieron: solo puede cambiarlos la persona ante el teclado. Cierra Preferencias y ábrelas de nuevo para cambiarlos.
+	The app quits once that is done. If you quit without waiting, the font may not be installed or removed.	La aplicación se cerrará cuando termine. Si sales sin esperar, puede que la fuente no se instale o no se quite.
+	The app quits once the files are written. If you quit without waiting, changes that are not written yet may be lost.	La aplicación se cerrará cuando se escriban los archivos. Si sales sin esperar, puedes perder los cambios que aún no se hayan escrito.
+	The arc preview colors changed.	Los colores de la vista previa del arco cambiaron.
+	The arc preview now follows the changed General preferences.	La vista previa del arco sigue ahora las preferencias generales modificadas.
+	The art is mapped around the whole side. Split the side to give each part of the profile its own surface. The art can look different after the split.	El arte se asigna alrededor de todo el lado. Divide el lado para dar a cada parte del perfil su propia superficie. El arte puede verse distinto tras la división.
+	The artboards being renamed could not be found.	No se encontraron las mesas de trabajo cuyo nombre se cambia.
+	The button applies your changes here and closes Preferences.	El botón aplica aquí tus cambios y cierra Preferencias.
+	The color settings changed. Reopen this dialog to continue.	Los ajustes de color cambiaron. Vuelve a abrir este cuadro de diálogo para continuar.
+	The cutter may have received part of the job before the send failed and may still cut what it received.	Puede que la cortadora haya recibido parte del trabajo antes de que fallara el envío, y aún puede cortar lo que recibió.
+	The cutter may still cut what it received.	La cortadora aún puede cortar lo que recibió.
+	The desired space must be between the minimum and the maximum.	El espacio deseado debe estar entre el mínimo y el máximo.
+	The dictionary must be UTF-8 text	El diccionario debe ser texto UTF-8
+	The dictionary text is too large	El texto del diccionario es demasiado grande
+	The document changed. Reopen the export dialog.	El documento cambió. Vuelve a abrir el cuadro de diálogo de exportación.
+	The document check finished. The Summary lists its warnings.	La comprobación del documento terminó. El resumen muestra sus advertencias.
+	The document closes once its file is written.	El documento se cerrará cuando se escriba su archivo.
+	The document has no artboards	El documento no tiene mesas de trabajo
+	The document has the most Mojikumi sets it can have.	El documento tiene el máximo de conjuntos mojikumi posible.
+	The document is still open because its SVG Source draft is unsaved. Open SVG Source to review the draft.	El documento sigue abierto porque su borrador de Código SVG no está guardado. Abre Código SVG para revisarlo.
+	The document was reverted. Reopen Width Point Edit.	El documento se revirtió. Vuelve a abrir Editar punto de anchura.
+	The document was reverted. Reopen the dialog to edit saved names.	El documento se revirtió. Vuelve a abrir el cuadro de diálogo para editar los nombres guardados.
+	The document was reverted. Reopen the dialog to rename artboards.	El documento se revirtió. Vuelve a abrir el cuadro de diálogo para cambiar el nombre de las mesas de trabajo.
+	The document was reverted. Reopen this dialog to continue.	El documento se revirtió. Vuelve a abrir este cuadro de diálogo para continuar.
+	The document where you clicked to draw the shape has closed	Se cerró el documento en el que hiciste clic para dibujar la forma
+	The document's Mojikumi sets changed. Reopen this dialog to continue.	Los conjuntos mojikumi del documento cambiaron. Vuelve a abrir este cuadro de diálogo para continuar.
+	The documents close once their files are written.	Los documentos se cerrarán cuando se escriban sus archivos.
+	The drawing changed while downloading the material. Please add it again to the current drawing.	El dibujo cambió mientras se descargaba el material. Agrégalo otra vez al dibujo actual.
+	The drawing dragged from changed through Undo or Redo.	El dibujo de origen del arrastre cambió al deshacer o rehacer.
+	The drawing dragged from was reverted.	El dibujo de origen del arrastre se revirtió.
+	The drawing was closed while its export options were open	El dibujo se cerró mientras sus opciones de exportación estaban abiertas
+	The drawing was reverted while its export options were open	El dibujo se revirtió mientras sus opciones de exportación estaban abiertas
+	The editable layers look different from the PDF artwork. Choose which version to open.	Las capas editables se ven distintas de la ilustración PDF. Elige qué versión abrir.
+	The effect layer changed while the Color Picker was open	La capa de efecto cambió mientras el selector de color estaba abierto
+	The effects of the artwork changed while this dialog was open. Reopen this dialog to continue.	Los efectos de la ilustración cambiaron mientras este cuadro de diálogo estaba abierto. Vuelve a abrirlo para continuar.
+	The entry has no single color to edit	La entrada no tiene un color único que editar
+	The file of “{name}” has changed on disk.	El archivo de «{name}» cambió en el disco.
+	The font's name or style changed, so it was not removed.	El nombre o el estilo de la fuente cambió, así que no se quitó.
+	The gradient changed while the Color Picker was open. Reopen this dialog to continue.	El degradado cambió mientras el selector de color estaba abierto. Vuelve a abrir este cuadro de diálogo para continuar.
+	The gradient stop popover target has changed	El destino de la ventana emergente de la parada de degradado cambió
+	The last launch of MOGA Vector stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	El último inicio de MOGA Vector se detuvo mientras se cargaban estos complementos. Puede que lo causara cualquiera de ellos, o ninguno.
+	The layer holds a clipping mask.	La capa contiene una máscara de recorte.
+	The library was renamed or deleted. Pick another library or reopen this dialog.	La biblioteca cambió de nombre o se eliminó. Elige otra biblioteca o vuelve a abrir este cuadro de diálogo.
+	The lights changed while the Color Picker was open. Open it again to continue.	Las luces cambiaron mientras el selector de color estaba abierto. Vuelve a abrirlo para continuar.
+	The list of Language packs hasn't been fetched yet: Refresh List gets it.	Aún no se ha obtenido la lista de paquetes de idioma: Actualizar lista la descarga.
+	The list of fonts to download couldn't be read: {error}	No se pudo leer la lista de fuentes para descargar: {error}
+	The local Materials library is unavailable here.	La biblioteca local de materiales no está disponible aquí.
+	The material changed while the Color Picker was open. Open it again to continue.	El material cambió mientras el selector de color estaba abierto. Vuelve a abrirlo para continuar.
+	The material request ended unexpectedly.	La solicitud del material terminó de forma inesperada.
+	The metadata template is larger than 8 MB.	La plantilla de metadatos ocupa más de 8 MB.
+	The next click cuts with the corner radius or kind you last set in a panel or bar, or the radius you last dragged	El próximo clic corta con el radio o el tipo de esquina que definiste por última vez en un panel o barra, o con el último radio que arrastraste
+	The objects were changed, deleted or locked. Reopen Raster Settings to continue.	Los objetos se cambiaron, se eliminaron o se bloquearon. Vuelve a abrir Ajustes de rasterización para continuar.
+	The opening artboard was deleted. Reopen this dialog to continue.	Se eliminó la mesa de trabajo inicial. Vuelve a abrir este cuadro de diálogo para continuar.
+	The original will stay in place and may be offered again. Use Save As to keep your changes.	El original se quedará en su lugar y puede volver a ofrecerse. Usa Guardar como para conservar tus cambios.
+	The path dialog is closed.	El cuadro de diálogo del trazado está cerrado.
+	The perspective plane is missing	Falta el plano de perspectiva
+	The preset spaces these pairs.	El preajuste define el espacio de estos pares.
+	The preview leaves out part of this style	La vista previa omite parte de este estilo
+	The printer's driver applies these with the job. Presets keep them; a printer that doesn't offer an option prints without it.	El controlador de la impresora las aplica con el trabajo. Los preajustes las conservan; una impresora que no ofrece una opción imprime sin ella.
+	The profile's file is a link or a folder, so new documents get the default settings	El archivo del perfil es un enlace o una carpeta, así que los documentos nuevos usan los ajustes predeterminados
+	The script asks to print these jobs. Its changes to the documents are kept whether or not you print.	El script pide imprimir estos trabajos. Sus cambios en los documentos se conservan, imprimas o no.
+	The script reports an error.	El script informa de un error.
+	The selected artwork changed. Restore the selection to continue.	La ilustración seleccionada cambió. Restaura la selección para continuar.
+	The selected objects have different graphics.	Los objetos seleccionados tienen gráficos distintos.
+	The selected repeats changed. Reopen this dialog to continue.	Las repeticiones seleccionadas cambiaron. Vuelve a abrir este cuadro de diálogo para continuar.
+	The selected text changed. Restore the selection to continue.	El texto seleccionado cambió. Restaura la selección para continuar.
+	The selection changed. Run Export Selection again.	La selección cambió. Ejecuta Exportar selección de nuevo.
+	The selection has no key object.	La selección no tiene objeto clave.
+	The selection reached a search limit, so some shapes or fonts were not compared.	La selección llegó a un límite de búsqueda, así que no se compararon algunas formas o fuentes.
+	The set spaces these pairs.	El conjunto define el espacio de estos pares.
+	The setting's place in the cutter's panel list, from 0.	La posición del ajuste en la lista del panel de la cortadora, desde 0.
+	The setup command needs a path that can't be written as text, so there is no command to copy.	El comando de configuración necesita una ruta que no se puede escribir como texto, así que no hay comando que copiar.
+	The shape click document is missing	Falta el documento del clic de la forma
+	The shape click position is missing	Falta la posición del clic de la forma
+	The slice selection changed while the dialog was open.	La selección de sectores cambió mientras el cuadro de diálogo estaba abierto.
+	The stop was changed by another edit. No stop is selected.	Otra edición cambió la parada. No hay ninguna parada seleccionada.
+	The surroundings the surface reflects, scaled by Ambient Light. A rendered image shows Studio as even light without reflections.	El entorno que refleja la superficie, escalado por Luz ambiental. En una imagen representada, Estudio se ve como luz uniforme sin reflejos.
+	The swatch changed. Reopen this dialog to continue.	La muestra cambió. Vuelve a abrir este cuadro de diálogo para continuar.
+	The swatch could not be kept because another swatch has its name and color.	No se pudo conservar la muestra porque otra tiene su nombre y su color.
+	The swatch no longer exists.	La muestra ya no existe.
+	The target must be gradientStop	El destino debe ser gradientStop
+	The text changed. Reopen this dialog to continue.	El texto cambió. Vuelve a abrir este cuadro de diálogo para continuar.
+	The text could not be drawn in these fonts	No se pudo dibujar el texto con estas fuentes
+	The text could not be drawn in this font	No se pudo dibujar el texto con esta fuente
+	The text is being drawn in this font	El texto se está dibujando con esta fuente
+	The window has stopped. Your documents are still open.	La ventana se detuvo. Tus documentos siguen abiertos.
+	The window is not ready to ask about replacing files. Try again.	La ventana no está lista para preguntar si se reemplazan archivos. Inténtalo de nuevo.
+	The {language} Language pack is installed.	El paquete de idioma {language} está instalado.
+	The {language} Language pack is removed.	El paquete de idioma {language} se quitó.
+	Theme colors	Colores del tema
+	There is no Language pack for {language} yet.	Todavía no hay paquete de idioma para {language}.
+	There is no current fill.	No hay relleno actual.
+	There is no window to show New Document in.	No hay ninguna ventana en la que mostrar Documento nuevo.
+	There is no window to show Proof Setup in.	No hay ninguna ventana en la que mostrar Ajuste de prueba.
+	There is no window to show the dialog in	No hay ninguna ventana en la que mostrar el cuadro de diálogo
+	These apply when the Printer is PostScript File.	Se aplican cuando la impresora es Archivo PostScript.
+	These changes belong to the document this dialog was opened for.	Estos cambios pertenecen al documento para el que se abrió este cuadro de diálogo.
+	These checks do not certify an exported file.	Estas comprobaciones no certifican un archivo exportado.
+	These fonts look like the selected letters. The letters may be in another font.	Estas fuentes se parecen a las letras seleccionadas. Las letras pueden ser de otra fuente.
+	These machine settings have not been checked on the machine itself.	Estos ajustes del equipo no se han comprobado en el propio equipo.
+	These open documents use it. Their text will show in another font.	Estos documentos abiertos la usan. Su texto se mostrará con otra fuente.
+	These options take effect when View › Snap to Glyph is on.	Estas opciones tienen efecto cuando Ver › Ajustar a glifo está activado.
+	These pairs have different spacing.	Estos pares tienen espaciados distintos.
+	This adjustment can only apply to the document where it was opened.	Este ajuste solo se puede aplicar al documento en el que se abrió.
+	This artboard was removed.	Esta mesa de trabajo se quitó.
+	This dialog was opened in a different document.	Este cuadro de diálogo se abrió en otro documento.
+	This file's layer comps can't be read: its layers come in as the file stores them.	No se pueden leer las composiciones de capas de este archivo: las capas llegan como el archivo las guarda.
+	This frame shows no text in this font	Este marco no muestra texto en esta fuente
+	This graph design belongs to the document that opened the dialog.	Este diseño de gráfica pertenece al documento que abrió el cuadro de diálogo.
+	This graphic style belongs to the document that opened the dialog.	Este estilo gráfico pertenece al documento que abrió el cuadro de diálogo.
+	This light can't take a color.	Esta luz no admite color.
+	This part of the window has stopped	Esta parte de la ventana se detuvo
+	This printer lists no options of its own here. Printer options are read from the printer's driver on macOS and Linux.	Esta impresora no ofrece aquí opciones propias. En macOS y Linux, las opciones se leen del controlador de la impresora.
+	This source is already the first one.	Este origen ya es el primero.
+	This source is already the last one.	Este origen ya es el último.
+	This symbol belongs to the document that opened the dialog.	Este símbolo pertenece al documento que abrió el cuadro de diálogo.
+	This window cannot invert the colors under selected text.	Esta ventana no puede invertir los colores bajo el texto seleccionado.
+	Tick Width or Height.	Marca Ancho o Alto.
+	Tick a target or a line of text.	Marca un destino o una línea de texto.
+	Tick at least one kind of container.	Marca al menos un tipo de contenedor.
+	Tile Horizontally	Mosaico horizontal
+	Tile Vertically	Mosaico vertical
+	Tiles	Azulejos
+	Tip	Consejo
+	Title Bar	Barra de título
+	To get the setup command, let AI agents use MOGA Vector in the ArtCraft Launcher's settings.	Para obtener el comando de configuración, permite que los agentes de IA usen MOGA Vector en los ajustes de ArtCraft Launcher.
+	To get the setup command, turn on Let AI agents use this window and Allow Agent Control, then choose Apply.	Para obtener el comando de configuración, activa Permitir que los agentes de IA usen esta ventana y Permitir el control por agentes, y elige Aplicar.
+	To link a script here, enter its URL.	Para vincular aquí un script, escribe su URL.
+	Tone Rotation:	Rotación por tono:
+	Tones	Tonos
+	Too many file bytes are waiting for import options. Finish an import and open the file again.	Hay demasiados bytes de archivos esperando opciones de importación. Termina una importación y abre el archivo de nuevo.
+	Too small	Demasiado pequeño
+	Tool Condition:	Estado de la herramienta:
+	Toolpaths on the media	Recorridos de la herramienta sobre el material
+	Top Left Corner	Esquina superior izquierda
+	Top Left X:	X superior izquierda:
+	Top Left Y:	Y superior izquierda:
+	Top Right Corner	Esquina superior derecha
+	Top Right X:	X superior derecha:
+	Top Right Y:	Y superior derecha:
+	Top, Bottom and Sides	Arriba, abajo y lados
+	Total Width	Anchura total
+	Trace Strokes as Single Lines	Calcar los trazos como líneas sencillas
+	Tracing Settings	Ajustes de calco
+	Tracing images and comparing fonts…	Calcando imágenes y comparando fuentes…
+	Tracing images…	Calcando imágenes…
+	Tracing the colors…	Calcando los colores…
+	Trailing Zeros	Ceros finales
+	Transform Mode	Modo de transformación
+	Transparency Dither Amount:	Cantidad de tramado de la transparencia:
+	Transparency Dither:	Tramado de la transparencia:
+	Transparency Grid Preview	Vista previa de la cuadrícula de transparencia
+	Trim Mark Weight:	Grosor de las marcas de corte:
+	Trim Marks	Marcas de corte
+	TsumeGumi	TsumeGumi
+	Turn Off	Desactivar
+	Turn On	Activar
+	Turn On Font and Language Pack Downloads	Activar la descarga de fuentes y paquetes de idioma
+	Turn each selected object or group into a character. You can also drag art from the canvas onto this window.	Convierte cada objeto o grupo seleccionado en un carácter. También puedes arrastrar arte del lienzo a esta ventana.
+	Turn on Move Artwork with Artboard or Scale Artwork with Artboard to use this option.	Activa Mover ilustraciones con la mesa de trabajo o Escalar ilustraciones con la mesa de trabajo para usar esta opción.
+	Turn on Rotate by Tone to use this option.	Activa Rotar según el tono para usar esta opción.
+	Twirl Rate	Velocidad de molinete
+	Twirl:	Molinete:
+	Type Size:	Tamaño del texto:
+	Type a character for each object	Escribe un carácter para cada objeto
+	Type a sample text.	Escribe un texto de muestra.
+	Type is written as glyph outlines, which need no fonts.	El texto se escribe como contornos de glifos, que no necesitan fuentes.
+	Type one character for each object, in the order shown. A group is one character.	Escribe un carácter por objeto, en el orden mostrado. Un grupo es un carácter.
+	Type to find a command	Escribe para buscar un comando
+	Ungroup Selected	Desagrupar lo seleccionado
+	Unit	Unidad
+	Units & Scale	Unidades y escala
+	Update check is not supported in the web browser.	La búsqueda de actualizaciones no está disponible en el navegador web.
+	Updating the centerline preview…	Actualizando la vista previa de la línea central…
+	Use Artboard Size	Usar el tamaño de la mesa de trabajo
+	Use Artwork Color	Usar el color de la ilustración
+	Use Last Corner Radius	Usar el último radio de esquina
+	Use Mojikumi Preset Spacing	Usar el espaciado del preajuste mojikumi
+	Use PDF artwork	Usar la ilustración PDF
+	Use Preset Spacing	Usar el espaciado del preajuste
+	Use Print Artboard Settings	Usar los ajustes de impresión de la mesa de trabajo
+	Use Selected Depth Picture	Usar la imagen de profundidad seleccionada
+	Use Selected Template Group	Usar el grupo de plantilla seleccionado
+	Use at most 255 characters for the layer name.	Usa como máximo 255 caracteres en el nombre de la capa.
+	Use editable layers	Usar las capas editables
+	Use for This Document	Usar en este documento
+	Use the fonts in the Fonts folder next to the document while it is open. Nothing is copied or installed.	Usar las fuentes de la carpeta Fonts situada junto al documento mientras está abierto. No se copia ni se instala nada.
+	Value	Valor
+	Values	Valores
+	Variable Width	Anchura variable
+	Variable Width Profile: {profile}	Perfil de anchura variable: {profile}
+	Variations	Variaciones
+	Variations:	Variaciones:
+	Vector Quality:	Calidad vectorial:
+	Vertical First	Primero en vertical
+	Vertical Gap	Separación vertical
+	Vertical Offset	Desplazamiento vertical
+	Vertical Shear	Inclinación vertical
+	Vertical Text Alignment	Alineación vertical del texto
+	Wait for the canceled cutter operation to finish.	Espera a que termine la operación cancelada de la cortadora.
+	Wait for the cutter panel request to finish before exporting a cut file.	Espera a que termine la solicitud al panel de la cortadora antes de exportar un archivo de corte.
+	Waiting for the cutter to be ready…	Esperando a que la cortadora esté lista…
+	Waiting for the cutter to find the registration marks…	Esperando a que la cortadora encuentre las marcas de registro…
+	Warehouse	Almacén
+	Warichu Settings can only change the document where it was opened.	Ajustes de warichu solo puede cambiar el documento en el que se abrió.
+	Warning! This is an experimental tool. Save all your files before using it!	¡Atención! Esta herramienta es experimental. ¡Guarda todos tus archivos antes de usarla!
+	Waves	Ondas
+	Width Points/Profile	Puntos y perfil de anchura
+	Width: Maximum	Anchura: máximo
+	Width: Mode	Anchura: modo
+	With the Width tool, shows an arrow beside a selected or hovered closed path whose stroke has a width profile; drag it to move where the profile starts.	Con la herramienta Anchura, muestra una flecha junto al trazado cerrado seleccionado o señalado cuyo trazo tiene un perfil de anchura; arrástrala para mover el punto donde empieza el perfil.
+	Within:	A menos de:
+	Word Gap	Separación entre palabras
+	Word Space	Espacio entre palabras
+	Word Spacing	Espacio entre palabras
+	Word area {n} of {count}, {font}	Zona de palabras {n} de {count}, {font}
+	Workspace Options	Opciones del espacio de trabajo
+	Write Panel Settings	Escribir los ajustes del panel
+	Write each artboard, or the bounds of all art when off	Escribe cada mesa de trabajo o, si se desactiva, los límites de todo el arte
+	Writes the print-ready PDF to the printer's TCP/IP RAW port, for PCL-only drivers that change the custom page size.	Escribe el PDF listo para imprimir en el puerto TCP/IP RAW de la impresora, para controladores solo PCL que cambian el tamaño de página personalizado.
+	Writing the panel settings…	Escribiendo los ajustes del panel…
+	Wrote the panel settings to the cutter.	Los ajustes del panel se escribieron en la cortadora.
+	Wrote {bytes} bytes to {file}.	Se escribieron {bytes} bytes en {file}.
+	XMP metadata templates	Plantillas de metadatos XMP
+	Y places the cut down from the media's top edge. CAMM-GL III writes Y up from the cut's bottom edge, so Y does not move the cut in the file: the cut starts at the origin set on the machine.	Y coloca el corte hacia abajo desde el borde superior del material. CAMM-GL III escribe Y hacia arriba desde el borde inferior del corte, así que Y no mueve el corte en el archivo: empieza en el origen definido en el equipo.
+	Yellow Angle	Ángulo del amarillo
+	Zeros	Ceros
+	ZigZag	Zigzag
+	Zoom Presets	Preajustes de zoom
+	a shortcut can't be a mouse button	un atajo no puede ser un botón del mouse
+	and {n} more	y {n} más
+	copies	copias
+	copy	copia
+	glTF	glTF
+	history lock	bloqueo del historial
+	it can't be checked: {why}	no se puede comprobar: {why}
+	it is one of MOGA Vector's own files, which plug-ins can't read	es uno de los archivos propios de MOGA Vector, que los complementos no pueden leer
+	lock	bloqueo
+	lpi	lpp
+	no such asset {id}	no existe el recurso {id}
+	no window	ninguna ventana
+	none	ninguno
+	not a valid value	no es un valor válido
+	not an application	no es una aplicación
+	not measured	sin medir
+	only a plain file can be chosen, not a folder, a link or a device	solo se puede elegir un archivo normal, no una carpeta, un enlace ni un dispositivo
+	recording paused	grabación en pausa
+	selected	seleccionado
+	spelling dictionary hyphenation language download install remove	ortografía diccionario separación de sílabas idioma descargar instalar quitar
+	this row already acts while its key is held: give it an ordinary shortcut	esta fila ya actúa mientras se mantiene su tecla: asígnale un atajo normal
+	vectorcraft-cli mcp doesn't find a window started with --control. Open MOGA Vector without it to get the setup command.	vectorcraft-cli mcp no encuentra una ventana iniciada con --control. Abre MOGA Vector sin esa opción para obtener el comando de configuración.
+	vectorcraft-cli was not found beside MOGA Vector, so there is no setup command to copy.	No se encontró vectorcraft-cli junto a MOGA Vector, así que no hay comando de configuración que copiar.
+	{area} (incomplete)	{area} (incompleto)
+	{count} fonts selected for comparison	{count} fuentes seleccionadas para comparar
+	{count} more	{count} más
+	{font} installed	{font} instalada
+	{glyph} is not drawn here: the characters around it or their style give other glyphs.	{glyph} no se dibuja aquí: los caracteres que lo rodean o su estilo producen otros glifos.
+	{key} is already assigned to action {name}	{key} ya está asignada a la acción {name}
+	{key} is already assigned to {name}	{key} ya está asignada a {name}
+	{language} spelling and hyphenation need a Language pack.	La ortografía y la separación de sílabas de {language} necesitan un paquete de idioma.
+	{language} spelling needs a Language pack.	La ortografía de {language} necesita un paquete de idioma.
+	{name} (custom)	{name} (personalizado)
+	{n} entries	{n} entradas
+	{n} items played	{n} elementos reproducidos
+	{n} more paths follow.	Siguen {n} trazados más.
+	{row} swatch	Muestra de {row}
+	{setting} is now off.	{setting} se desactivó.
+	{setting} is now on.	{setting} se activó.
+	{setting} is off	{setting}: desactivado
+	{setting} is off while the key is held	{setting}: desactivado mientras se mantiene la tecla
+	{setting} is on while the key is held	{setting}: activado mientras se mantiene la tecla
+	{setting} is set to {value}	{setting}: {value}
+	{tool} Group	Grupo de {tool}
+	{tool} Settings	Ajustes de {tool}
+	{tool} Settings…	Ajustes de {tool}…
+	{typed} of {count} characters	{typed} de {count} caracteres
+	{well}, double-click for the Color Picker	{well}, haz doble clic para abrir el selector de color
+	“{name}” can't be chosen: {why}	No se puede elegir «{name}»: {why}
+	“{name}” has changed on disk since you closed it. It is open as the file is now.	«{name}» cambió en el disco después de que lo cerraras. Está abierto como el archivo está ahora.
+	“{name}” is already in use. Choose another name or change the save options.	«{name}» ya está en uso. Elige otro nombre o cambia las opciones de guardado.
+	“{name}” is being opened.	«{name}» se está abriendo.
+	“{name}” is open already. To reopen the version you closed, close this tab first.	«{name}» ya está abierto. Para volver a abrir la versión que cerraste, cierra primero esta pestaña.
+	“{name}” is open as you closed it. Its file has changed on disk.	«{name}» está abierto como lo cerraste. Su archivo cambió en el disco.
+	“{name}” is open as you closed it. Its file is no longer there.	«{name}» está abierto como lo cerraste. Su archivo ya no está.
+	“{name}” is still being saved or exported.	«{name}» todavía se está guardando o exportando.
+	“{name}” is too long. Choose another name or change the save options.	«{name}» es demasiado largo. Elige otro nombre o cambia las opciones de guardado.
+	“{name}” no longer saves to its library item: the item was deleted, or another document has it open or has changed it. Save the document to a file to keep it.	«{name}» ya no se guarda en su elemento de biblioteca: se eliminó, otro documento lo tiene abierto o lo cambió. Guarda el documento en un archivo para conservarlo.
+	• A filter or command can read eligible artwork on the active layer.	• Un filtro o comando puede leer las ilustraciones aptas de la capa activa.
+	• A filter or command can read eligible artwork throughout the active document.	• Un filtro o comando puede leer las ilustraciones aptas de todo el documento activo.
+	… {n} more lines	… {n} líneas más
+	An update can change the name of the AppImage file. If it does, close MOGA Vector and open the renamed file. Then run “claude mcp remove --scope user vectorcraft” and the new setup command. In an AI app's JSON file, replace the vectorcraft entry with the one from the new JSON configuration.	Una actualización puede cambiar el nombre del archivo AppImage. Si ocurre, cierra MOGA Vector y abre el archivo con el nombre nuevo. Luego ejecuta «claude mcp remove --scope user vectorcraft» y el nuevo comando de configuración. En el archivo JSON de una aplicación de IA, reemplaza la entrada vectorcraft por la de la nueva configuración JSON.
+	Each export may take up to {minutes} minutes and do up to {times} times the work other exports may. With Background Export on (on the desktop) you can cancel it while it exports, otherwise the window waits until it finishes.	Cada exportación puede durar hasta {minutes} minutos y hacer hasta {times} veces el trabajo permitido a las demás. Con Exportar en segundo plano activado (en el escritorio) puedes cancelarla mientras exporta; si no, la ventana espera a que termine.
+	Open arcs with a slope between 0 and 100, or 0 and −100, leave their ends partly along the line between the ends, so they turn less sharply there and a thick stroke shows less of a hook. When off, each end leaves along its base axis.	Los arcos abiertos con una pendiente entre 0 y 100, o entre 0 y −100, salen de sus extremos en parte siguiendo la línea que los une, así que giran con menos brusquedad y un trazo grueso forma menos gancho. Si se desactiva, cada extremo sale siguiendo su eje base.
+	Tap a key to run its usual shortcut. Hold it past the delay to run its Hold assignment once. For example, assign Hold V to Direct Selection and tap V for Selection. Hold assignments take priority over temporary tool shortcuts in Preferences › General.	Toca una tecla para usar su atajo habitual. Mantenla presionada más allá del retardo para ejecutar una vez su asignación de mantener. Por ejemplo, asigna mantener V a Selección directa y toca V para Selección. Estas asignaciones tienen prioridad sobre los atajos temporales de herramientas de Preferencias › General.
+	This PDF can also open with its text as outlines, which keep the shapes of the fonts it embeds (Preferences › File Handling › Import PDF Text As).	Este PDF también se puede abrir con su texto como contornos, que conservan las formas de las fuentes que incrusta (Preferencias › Manejo de archivos › Importar texto de PDF como).
+	While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/MOGA Vector.	Mientras Permitir que los agentes de IA usen esta ventana y Permitir el control por agentes estén activados, las aplicaciones de IA de esta computadora pueden usar esta ventana mediante vectorcraft-cli mcp. Los agentes solo abren y guardan archivos en sus carpetas, que de forma predeterminada están en Documents/ArtCraft/Agents/MOGA Vector.
+	Y places the cut down from the media's top edge. HP-GL writes Y up from the media's bottom edge when Media Length is set, else from the cut's bottom edge, so without Media Length Y does not move the cut in the file.	Y coloca el corte hacia abajo desde el borde superior del material. HP-GL escribe Y hacia arriba desde el borde inferior del material si se define Longitud del material y, si no, desde el borde inferior del corte; por eso, sin Longitud del material, Y no mueve el corte en el archivo.

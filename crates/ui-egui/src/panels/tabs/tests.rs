@@ -1991,7 +1991,7 @@ fn a_stop_drag_released_on_another_stop_applies_the_merge_once() {
     let ruler = ruler_id(&app, edited_paragraph(&app, &current_para(&app).unwrap().0));
     let mut panel = crate::tests::panel_harness::Panel::new(app, show);
     let width = panel.rect("Tabs").width();
-    panel.drag_hold_role("Decimal Tab at 80.0 pt", Role::SLIDER, egui::vec2(-width / 3.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Decimal Tab at 80.0 pt"), Role::SLIDER, egui::vec2(-width / 3.0, 0.0));
     let held = TextRuler::dragging(panel.ctx(), ruler).unwrap();
     assert_eq!(held.item, RulerItem::Stop(0), "the grabbed stop takes the first stop's index");
     assert_eq!(stop_positions(&panel.app()), vec![0.0, 80.0]);
@@ -2009,7 +2009,7 @@ fn a_stop_drag_released_on_another_stop_applies_the_merge_once() {
     assert_eq!(stop_positions(&panel.app()), vec![0.0]);
     assert_eq!(undo_steps(&panel.app()), undo + 1);
 
-    panel.drag_hold_role("Decimal Tab at 0.0 pt", Role::SLIDER, egui::vec2(width / 3.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Decimal Tab at 0.0 pt"), Role::SLIDER, egui::vec2(width / 3.0, 0.0));
     assert!(panel.app().ui.tabs_panel.drag.is_some());
     assert_eq!(stop_positions(&panel.app()), vec![0.0]);
     assert_eq!(undo_steps(&panel.app()), undo + 1);
@@ -2033,7 +2033,7 @@ fn a_removed_ruler_drag_never_applies_on_an_unrelated_release() {
             show(app, ui);
         }
     });
-    panel.drag_hold_role("Decimal Tab at 40.0 pt", Role::SLIDER, egui::vec2(40.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Decimal Tab at 40.0 pt"), Role::SLIDER, egui::vec2(40.0, 0.0));
     assert!(panel.app().ui.tabs_panel.drag.as_ref().unwrap().proposed.is_some());
     visible.set(false);
     panel.release();
@@ -2053,7 +2053,7 @@ fn a_removed_ruler_drag_never_applies_on_an_unrelated_release() {
     assert_eq!(stop_positions(&panel.app()), vec![40.0]);
     assert_eq!(undo_steps(&panel.app()), undo);
     // The reopened ruler still accepts a fresh drag.
-    panel.drag_hold_role("Decimal Tab at 40.0 pt", Role::SLIDER, egui::vec2(40.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Decimal Tab at 40.0 pt"), Role::SLIDER, egui::vec2(40.0, 0.0));
     panel.release();
     assert!(stop_positions(&panel.app())[0] > 40.0);
     assert_eq!(undo_steps(&panel.app()), undo + 1);
@@ -2066,7 +2066,7 @@ fn removing_another_gesture_preserves_the_pending_ruler_drag() {
     let (app, _) = decimal_stops_app(1, &[40.0]);
     let undo = undo_steps(&app);
     let mut panel = crate::tests::panel_harness::Panel::new(app, show);
-    panel.drag_hold_role("Decimal Tab at 40.0 pt", Role::SLIDER, egui::vec2(40.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Decimal Tab at 40.0 pt"), Role::SLIDER, egui::vec2(40.0, 0.0));
     let id = panel.app().ui.tabs_panel.drag.as_ref().unwrap().id;
     crate::edits::end_removed(&mut panel.app(), &[]);
     crate::edits::end_removed(&mut panel.app(), &[id.next()]);
@@ -2091,7 +2091,7 @@ fn a_stop_drag_released_after_linking_a_frame_sets_no_text() {
     let values = ruler_values(&para, &para.tabs);
     let ruler = ruler_id(&app, edited);
     let mut panel = crate::tests::panel_harness::Panel::new(app, show);
-    panel.drag_hold_role("Decimal Tab at 40.0 pt", Role::SLIDER, egui::vec2(40.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Decimal Tab at 40.0 pt"), Role::SLIDER, egui::vec2(40.0, 0.0));
     assert!(TextRuler::dragging(panel.ctx(), ruler).unwrap().position > 40.0);
 
     let (before, undo) = {
@@ -2353,7 +2353,7 @@ fn a_tab_stop_drag_survives_keeping_a_reflowing_size_preview() {
     assert_eq!(stop_positions(&app), [36.0, 72.0]);
 
     let mut panel = Panel::new(app, show);
-    panel.drag_hold_role("Left Tab at 36.0 pt", Role::SLIDER, egui::vec2(-40.0, 0.0));
+    panel.drag_hold_role(&crate::tests::regional_text("Left Tab at 36.0 pt"), Role::SLIDER, egui::vec2(-40.0, 0.0));
     {
         let mut app = panel.app();
         assert!(app.ui.tabs_panel.drag.as_ref().unwrap().proposed.is_some());
