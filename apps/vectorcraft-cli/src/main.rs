@@ -107,7 +107,7 @@ USAGE:
       a window. While agents may use MOGA Vector but it is closed, the saved closed-app choice
       applies (open MOGA Vector, the default; a session without a window in the agent folders; or
       an error); --when-closed overrides it. Files of the open window's agent requests stay in the
-      saved agent folders (Documents/ArtCraft/Agents/MOGA Vector when none is set); the
+      saved agent folders (Documents/ArtCraft/Agents/MOGA-Vector when none is set); the
       agent_folders tool names them. With the suite's AI-MCP flag, Preferences › AI Integrations
       shows both; without it, they keep their saved values. --headless always runs without a window.
       --connect ADDR (deprecated, removed in a later release) drives an app started with

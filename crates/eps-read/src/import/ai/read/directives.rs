@@ -113,7 +113,7 @@ impl<'a> Reader<'a> {
             if let Some(v) = bytes.strip_prefix(b"%Creator:") {
                 let creator = v.trim_ascii();
                 self.symbols_own_size = crate::ai_editing::own_creator(creator);
-                self.type_state.own_file |= creator.starts_with(b"MOGA Vector ");
+                self.type_state.own_file |= creator.starts_with(b"MOGA Vector ") || creator.starts_with(b"VectorCraft ");
                 self.crops_are_artboards = super::document::crops_are_artboards(creator);
                 // `Adobe Illustrator(R) 24.0` and the like.
                 const ILLUSTRATOR: &[u8] = b"Adobe Illustrator"; // brand-ok: the creator line the files have

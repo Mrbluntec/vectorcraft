@@ -36,8 +36,10 @@ use crate::headless::Headless;
 
 /// The id the ArtCraft Launcher's app list names MOGA Vector by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "vectorcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Vector`).
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA-Vector`).
 pub const APP_NAME: &str = "MOGA Vector";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Vector";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "vectorcraft";
 /// The method the `agent_folders` tool calls: the folders this session's file commands may use.
@@ -422,7 +424,7 @@ impl LiveConfig {
             launch_timeout: shared::LAUNCH_TIMEOUT,
             read_agents: None,
             allowed: allowed_now,
-            default_folder: craft::control::agents::default_folder(APP_NAME),
+            default_folder: craft::control::agents::default_folder(AGENT_FOLDER_NAME),
             headless: Box::new(|roots| Headless::with_document().with_automation_roots(roots)),
             sign_in_timeout: SIGN_IN_TIMEOUT,
         }
@@ -542,5 +544,15 @@ impl Backend for LiveBackend {
     fn describe(&self) -> String {
         "the open MOGA Vector window while AI agents may use it (Let AI agents use this window in Preferences › AI Integrations, or with the AI-MCP flag ArtCraft Launcher › Settings › AI agents), otherwise a session without a window"
             .into()
+    }
+}
+
+#[cfg(test)]
+mod agent_folder_tests {
+    /// The default folder takes plain ASCII names only, and the app's name has a space.
+    #[test]
+    fn the_default_agent_folder_takes_the_folder_name() {
+        let folder = craft::control::agents::default_folder(super::AGENT_FOLDER_NAME);
+        assert!(folder.is_some_and(|folder| folder.ends_with("ArtCraft/Agents/MOGA-Vector")));
     }
 }

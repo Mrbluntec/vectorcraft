@@ -8,7 +8,7 @@
 //! the window by are the framework's (`craft::automation::agents::AgentSwitch` and `AgentLink`).
 //! MOGA Vector supplies its agent settings (saved by `prefs.agents`), answers the requests with its
 //! own control methods ([`crate::control`]) and confines every file they open or save to the agent
-//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/MOGA Vector`
+//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/MOGA-Vector`
 //! for an empty one. Without a folder of a kind, that kind of access is refused.
 
 use std::path::PathBuf;
@@ -29,8 +29,10 @@ pub use setup::{AgentSetup, SetupProblem};
 
 /// The id the ArtCraft Launcher's app list names MOGA Vector by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "vectorcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Vector`).
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA-Vector`).
 pub const APP_NAME: &str = "MOGA Vector";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Vector";
 /// The Preferences page of the agent settings, and the key they sit under in its draft.
 pub const PAGE: &str = "integrations";
 /// The page's title in Preferences, as PhotoCraft names it.
@@ -81,7 +83,7 @@ impl Agents {
             connect_agents: false,
             save,
             reload: None,
-            default_folder: craft::control::agents::default_folder(APP_NAME),
+            default_folder: craft::control::agents::default_folder(AGENT_FOLDER_NAME),
             setup: None,
         }
     }

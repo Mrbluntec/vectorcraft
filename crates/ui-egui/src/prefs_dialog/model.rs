@@ -232,7 +232,7 @@ fn agent_settings(live: &mut Live<'_>, ui: &mut egui::Ui) -> bool {
     let mut changed = false;
     if !mcp_flag {
         Text::new(tl!(
-            "While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/MOGA Vector."
+            "While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/MOGA-Vector."
         ))
         .shade(Shade::Muted)
         .show(ui);

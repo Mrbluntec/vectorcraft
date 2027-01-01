@@ -2442,6 +2442,8 @@ fn most_held<R: std::io::Read + std::io::Seek>(d: &mut tiff::decoder::Decoder<R>
 /// The first line of a TIFF's ImageDescription whose other lines hold the clipping path of the file
 /// it was made from, as JSON, and the keyword of the PNG text chunk that holds one.
 pub const CLIP_KEYWORD: &str = "MOGA Vector clip";
+/// [`CLIP_KEYWORD`] in files written before the app was renamed.
+pub const OLD_CLIP_KEYWORD: &str = "VectorCraft clip";
 
 /// Store an unturned CMYK TIFF for Open or Place. Use [`turned_cmyk`] for rotated or flipped images.
 /// Keep the original bytes when each pixel's inks are stored together in the first image, the one
@@ -2479,7 +2481,7 @@ pub fn kept_cmyk_tiff(bytes: &[u8], ppi: Option<(f64, f64)>) -> Result<Option<Co
 /// The clipping path a TIFF's ImageDescription holds ([`CLIP_KEYWORD`]), as JSON.
 fn clip_json(d: &mut ShownDecoder<'_>) -> Option<String> {
     let text = d.get_tag_ascii_string(tiff::tags::Tag::ImageDescription).ok()?;
-    text.strip_prefix(CLIP_KEYWORD)?.strip_prefix('\n').map(Into::into)
+    text.strip_prefix(CLIP_KEYWORD).or_else(|| text.strip_prefix(OLD_CLIP_KEYWORD))?.strip_prefix('\n').map(Into::into)
 }
 
 /// Takes an image stored `w` by `h` to how it is seen when `orientation` turns or flips it.

@@ -13562,7 +13562,7 @@ arrowhead	Target	Måltavla
 	Waiting for the cutter to find the registration marks…	Väntar på att skärplottern ska hitta passmärkena…
 	Warichu Settings can only change the document where it was opened.	Inställningar för Warichu kan bara ändra dokumentet där de öppnades.
 @msg	WebP colour profile: {e}	WebP-färgprofil: {e}
-	While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/MOGA Vector.	Medan Låt AI-agenter använda det här fönstret och Tillåt agentstyrning är på kan AI-appar på den här datorn använda fönstret via vectorcraft-cli mcp. Agenter öppnar och sparar filer bara i sina agentmappar, som standard Documents/ArtCraft/Agents/MOGA Vector.
+	While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/MOGA-Vector.	Medan Låt AI-agenter använda det här fönstret och Tillåt agentstyrning är på kan AI-appar på den här datorn använda fönstret via vectorcraft-cli mcp. Agenter öppnar och sparar filer bara i sina agentmappar, som standard Documents/ArtCraft/Agents/MOGA-Vector.
 	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	När Zooma med mushjulet är avstängt rullar mushjulet arbetsytan i sidled medan du håller ned Cmd/Ctrl.
 @msg	width and height must be positive	bredd och höjd måste vara positiva
 	Width: Maximum	Bredd: maximum

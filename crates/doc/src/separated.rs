@@ -24,8 +24,23 @@ pub const MAX_SAMPLES: u64 = 1 << 29;
 /// Most pixels a separated image has: its composite takes four bytes a pixel (256 MB) besides
 /// its plates.
 pub const MAX_PIXELS: u64 = 1 << 26;
+/// Image text `bytes` whose marks name the app as it is now. Files written before the app was
+/// renamed spell them with its first name, which is as long, so every offset stays.
+pub(crate) fn current_marks(mut bytes: Vec<u8>) -> Vec<u8> {
+    const NOW: &[u8] = b"MOGA Vector ";
+    const BEFORE: &[u8] = b"VectorCraft ";
+    for line in bytes.split_mut(|&b| b == b'\n' || b == 0) {
+        if line.starts_with(BEFORE) {
+            line[..NOW.len()].copy_from_slice(NOW);
+        }
+    }
+    bytes
+}
+
 /// How a plate's ImageDescription starts.
 const MARK: &str = "MOGA Vector plate ";
+/// [`MARK`] in files written before the app was renamed.
+const OLD_MARK: &str = "VectorCraft plate ";
 /// One plate name in hex, four decimal equivalents and the marker fit in this ASCII tag.
 const MAX_PLATE_DESCRIPTION: usize = 1024;
 
@@ -283,7 +298,7 @@ fn ink_description(name: &str, [c, m, y, k]: [f32; 4]) -> String {
 
 /// A plate's name and equivalent from its ImageDescription; `None` when it isn't one.
 fn parse_description(s: &str) -> Option<(String, [f32; 4])> {
-    parse_ink(s.strip_prefix(MARK)?)
+    parse_ink(s.strip_prefix(MARK).or_else(|| s.strip_prefix(OLD_MARK))?)
 }
 
 fn parse_ink(s: &str) -> Option<(String, [f32; 4])> {
@@ -339,7 +354,7 @@ fn composite_description(d: &mut crate::cmyk::ShownDecoder<'_>) -> Option<String
     if bytes.last() == Some(&0) {
         bytes.pop();
     }
-    String::from_utf8(bytes).ok()
+    String::from_utf8(current_marks(bytes)).ok()
 }
 
 /// The composite's ImageDescription line for clipping path `clip`: the mark, then the path's JSON
@@ -456,7 +471,7 @@ impl ImageBlob {
             if directories > MAX_DIRECTORIES || d.next_image().is_err() {
                 return false;
             }
-            if d.get_tag_ascii_string(tiff::tags::Tag::ImageDescription).ok().is_some_and(|s| s.starts_with(MARK)) {
+            if d.get_tag_ascii_string(tiff::tags::Tag::ImageDescription).ok().is_some_and(|s| s.starts_with(MARK) || s.starts_with(OLD_MARK)) {
                 plates += 1;
                 if plates > MAX_PLATES {
                     return false;
@@ -557,6 +572,7 @@ pub enum PlatesStopped {
 /// Whether these bytes of an ImageDescription contain the marker of a stored spot PSD.
 pub(crate) fn psd_description(bytes: &[u8]) -> bool {
     let marker = PSD_MARK.as_bytes();
+    let bytes = &current_marks(bytes.to_vec());
     let mut lines = bytes.split(|&b| b == b'\n' || b == 0);
     match lines.next() {
         Some(line) if line == marker => true,
@@ -578,7 +594,7 @@ fn is_psd_separated_tiff(bytes: &[u8]) -> bool {
     }
     let mut head = [0; PSD_MARK.len() + 1];
     let Ok(Some(n)) = ifd.find_tag_bytes(Tag::ImageDescription, &mut head, 0) else { return false };
-    let header = &head[..n];
+    let header = &current_marks(head[..n].to_vec());
     if header.strip_prefix(PSD_MARK.as_bytes()).is_some_and(|ending| matches!(ending, b"\0" | b"\n")) {
         return true;
     }
@@ -634,6 +650,21 @@ fn read_plates(bytes: &[u8], cancellable: bool) -> Option<Result<Separated, TooL
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Files written before the app was renamed keep their plates, spot channels and clip.
+    #[test]
+    fn marks_of_the_apps_first_name_are_read() {
+        let old = |text: String| text.replace("MOGA Vector ", "VectorCraft ");
+        let ink = ink_description("Gold", [0.1, 0.2, 0.3, 0.4]);
+        assert_eq!(parse_description(&old(format!("{MARK}{ink}"))), parse_description(&format!("{MARK}{ink}")));
+        assert!(parse_description(&old(format!("{MARK}{ink}"))).is_some());
+        let clipped = format!("{CLIP_MARK}00\n{PSD_MARK}");
+        for now in [PSD_MARK.to_string(), clipped] {
+            assert!(psd_description(old(now.clone()).as_bytes()), "{now}");
+            assert_eq!(current_marks(old(now.clone()).into_bytes()), now.into_bytes());
+        }
+        assert!(!psd_description(b"VectorCraft"));
+    }
 
     fn plate(name: &str, cmyk: [f32; 4], data: &[u8]) -> InkPlate {
         InkPlate { name: name.into(), cmyk, data: data.to_vec() }

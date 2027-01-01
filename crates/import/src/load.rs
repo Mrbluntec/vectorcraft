@@ -598,7 +598,13 @@ fn png_text_clip(png: &[u8], keyword: &str) -> Option<craft_geom::PathData> {
     craft_geom::path::with_anchor_budget(craft_geom::path::MAX_READ_ANCHORS, || serde_json::from_slice(json).ok())
 }
 
+/// The text of `png`'s chunk of `keyword`, also under the app's first name, which files written
+/// before it was renamed have.
 fn png_text<'a>(png: &'a [u8], keyword: &str) -> Option<&'a [u8]> {
+    png_text_of(png, keyword).or_else(|| png_text_of(png, &keyword.replacen("MOGA Vector", "VectorCraft", 1)))
+}
+
+fn png_text_of<'a>(png: &'a [u8], keyword: &str) -> Option<&'a [u8]> {
     if !png.starts_with(b"\x89PNG\r\n\x1a\n") {
         return None;
     }
@@ -673,7 +679,9 @@ pub fn image_clip(blob: &ImageBlob) -> Option<craft_geom::PathData> {
     }
     let mut buf = ValueBuffer::empty(Type::ASCII);
     ifd.find_tag_buf(Tag::ImageDescription, &mut buf).ok()??;
-    let json = buf.as_bytes().strip_prefix(CLIP_KEYWORD.as_bytes())?.strip_prefix(b"\n")?;
+    let text = buf.as_bytes();
+    let old = vectorcraft_doc::cmyk::OLD_CLIP_KEYWORD.as_bytes();
+    let json = text.strip_prefix(CLIP_KEYWORD.as_bytes()).or_else(|| text.strip_prefix(old))?.strip_prefix(b"\n")?;
     let json = json.strip_suffix(b"\0").unwrap_or(json);
     if json.len() > MAX_PNG_CLIP {
         return None;

@@ -249,7 +249,7 @@ impl Dsc {
             if value("%%DocumentSuppliedResources:").is_some_and(|v| v.strip_prefix("procset ") == Some(crate::legacy_ai::PROCSET)) {
                 own_legacy = true;
             }
-            own_eps |= value("%%Creator:").is_some_and(|creator| creator.starts_with("MOGA Vector "));
+            own_eps |= value("%%Creator:").is_some_and(|creator| creator.starts_with("MOGA Vector ") || creator.starts_with("VectorCraft "));
             if let Some(v) = value("%%HiResBoundingBox:") {
                 if v.starts_with("(atend)") {
                     atend = true;

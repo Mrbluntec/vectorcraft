@@ -66,7 +66,13 @@ const BUILTIN_CMYK: [&str; 4] = [GENERIC_CMYK, FOGRA51_CMYK, FOGRA52_CMYK, DEVIC
 
 /// Names earlier versions gave built-in profiles: (old name, current name). Settings, documents
 /// and commands that still use an old name get the current profile.
-pub const LEGACY_NAMES: &[(&str, &str)] = &[("Adobe RGB (1998) compatible", WIDE_GAMUT_RGB)]; // brand-ok: legacy alias
+pub const LEGACY_NAMES: &[(&str, &str)] = &[
+    ("Adobe RGB (1998) compatible", WIDE_GAMUT_RGB), // brand-ok: legacy alias
+    // Documents written before the app was renamed.
+    ("VectorCraft Generic CMYK (SWOP-like)", GENERIC_CMYK),
+    ("VectorCraft Coated CMYK (FOGRA51)", FOGRA51_CMYK),
+    ("VectorCraft Uncoated CMYK (FOGRA52)", FOGRA52_CMYK),
+];
 
 /// ΔE2000 above which a colour counts as out of the CMYK gamut (the gamut warning).
 pub const GAMUT_THRESHOLD: f32 = 2.0;

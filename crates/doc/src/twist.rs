@@ -25,9 +25,9 @@ const CLOCKWISE_RELEASE: (u64, u64) = (0, 21);
 
 /// Did the app named by a native file's `generator` (`"MOGA Vector 0.21.0"`) turn Twist effects
 /// clockwise for a positive angle? It did from 0.21.0. Any other value, or none, is an earlier
-/// app (DrawCraft included).
+/// app (DrawCraft included). Files written before the app was renamed name it VectorCraft.
 pub fn written_clockwise(generator: Option<&str>) -> bool {
-    let Some(version) = generator.and_then(|g| g.strip_prefix("MOGA Vector ")) else { return false };
+    let Some(version) = generator.and_then(|g| g.strip_prefix("MOGA Vector ").or_else(|| g.strip_prefix("VectorCraft "))) else { return false };
     let mut parts = version.split('.').map(|p| p.parse::<u64>().ok());
     match (parts.next().flatten(), parts.next().flatten()) {
         (Some(major), Some(minor)) => (major, minor) >= CLOCKWISE_RELEASE,

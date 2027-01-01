@@ -77,7 +77,7 @@ fn with_modified_documents() -> (VectorcraftApp, Arc<MemoryStore>) {
     let store = Arc::new(MemoryStore::default());
     let services = Services { recovery_store: Some(store.clone()), ..Default::default() };
     let mut app = VectorcraftApp::new(Session::new(), services);
-    app.session.prefs.ui_language = Some("en".into());
+    app.session.prefs.interface_language = "en".into();
     app.session.prefs.autosave_interval = 2;
     app.session.execute("file.new", &json!({"width": 200, "height": 100})).unwrap();
     let typed = json!({"name": "typed.vectorcraft", "dataBase64": vectorcraft_format::base64_encode(&type_file(FAMILY))});
@@ -113,7 +113,7 @@ fn files_show_during_the_font_scan_and_missing_fonts_are_asked_about_after_it() 
     ctx.enable_accesskit();
     let (requests, received) = std::sync::mpsc::channel();
     let mut app = VectorcraftApp::new(Session::new(), Default::default()).with_control(received);
-    app.session.prefs.ui_language = Some("en".into());
+    app.session.prefs.interface_language = "en".into();
     frame(&mut app, &ctx);
 
     open(&mut app, "/art/installed.vectorcraft", type_file(FAMILY));
@@ -243,7 +243,7 @@ fn files_show_during_the_font_scan_and_missing_fonts_are_asked_about_after_it() 
         Ok::<(), String>(())
     };
     let mut drawing = VectorcraftApp::new(Session::new(), Services { write: Some(Box::new(write)), ..Default::default() });
-    drawing.session.prefs.ui_language = Some("en".into());
+    drawing.session.prefs.interface_language = "en".into();
     drawing.run("file.new", json!({"width": 600, "height": 600})).unwrap();
     let area = json!({"width": 170, "height": 40, "fit": "autoHeight"});
     let story = json!({"x": 10, "y": 10, "text": "word ".repeat(40), "font": LATER, "size": 13, "area": area});

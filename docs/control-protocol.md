@@ -73,8 +73,8 @@ On macOS, AppleScript and other programs that send Apple events control the open
 
 ```applescript
 tell application "MOGA Vector"
-	set art to open artwork POSIX file "/Users/me/Documents/ArtCraft/Agents/MOGA Vector/logo.svg"
-	export art to POSIX file "/Users/me/Documents/ArtCraft/Agents/MOGA Vector/logo.pdf"
+	set art to open artwork POSIX file "/Users/me/Documents/ArtCraft/Agents/MOGA-Vector/logo.svg"
+	export art to POSIX file "/Users/me/Documents/ArtCraft/Agents/MOGA-Vector/logo.pdf"
 	close art saving no
 end tell
 ```

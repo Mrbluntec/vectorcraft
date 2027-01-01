@@ -133,7 +133,7 @@ fn fixture(live_trace: bool, rgb: [u8; 3], preview: bool) -> (VectorcraftApp, eg
 fn fixture_with_transparent_edge(live_trace: bool, rgb: [u8; 3], preview: bool, transparent: bool) -> (VectorcraftApp, egui::Context) {
     vectorcraft_ui_egui::i18n::set_current(vectorcraft_ui_egui::i18n::Lang::EN);
     let mut app = VectorcraftApp::new(Session::new(), Default::default());
-    app.session.prefs.ui_language = Some("en".into());
+    app.session.prefs.interface_language = "en".into();
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let pixels: Vec<u8> = (0..400)
         .flat_map(|i| {

@@ -181,10 +181,12 @@ fn a_version_1_style_library_has_its_twist_angles_negated() {
 
 #[test]
 fn releases_from_0_21_turned_twist_clockwise() {
-    for g in ["MOGA Vector 0.21.0", "MOGA Vector 0.21.4", "MOGA Vector 0.22.0-dev", "MOGA Vector 1.0.0"] {
+    for g in ["MOGA Vector 0.21.0", "MOGA Vector 0.21.4", "MOGA Vector 0.22.0-dev", "MOGA Vector 1.0.0", "VectorCraft 0.21.0"] {
         assert!(written_clockwise(Some(g)), "{g}");
     }
-    for g in ["MOGA Vector 0.20.0", "MOGA Vector 0.9.12", "DrawCraft 0.1.0", "MOGA Vector", "MOGA Vector x.y", "vectorcraft 0.21.0"] {
+    for g in
+        ["MOGA Vector 0.20.0", "VectorCraft 0.20.0", "MOGA Vector 0.9.12", "DrawCraft 0.1.0", "MOGA Vector", "MOGA Vector x.y", "vectorcraft 0.21.0"]
+    {
         assert!(!written_clockwise(Some(g)), "{g}");
     }
     assert!(!written_clockwise(None));
