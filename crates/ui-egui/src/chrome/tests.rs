@@ -217,7 +217,7 @@ fn home_keeps_discord_and_leaves_secondary_community_links_to_help_and_about() {
     assert_eq!(about.community.as_ref().map(|link| link.url.as_str()), Some("https://discord.gg/artcraft"));
     assert_eq!(
         about.links.iter().map(|link| link.url.as_str()).collect::<Vec<_>>(),
-        ["https://getartcraft.com", "https://getartcraft.com/apps/vectorcraft", "https://github.com/storytold/vectorcraft"]
+        ["https://getartcraft.com", "https://getartcraft.com/apps/vectorcraft", "https://github.com/Mrbluntec/vectorcraft"]
     );
 }
 

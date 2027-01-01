@@ -10,6 +10,10 @@
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
+    name: "MOGA Vector",
+    repo: "Mrbluntec/vectorcraft",
+    developer: "MOGA",
+    bundle_id_override: Some("ec.moga.vector"),
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.vector.png")),
     accent: Some([0xe8, 0x57, 0x3f]),
     ..craft::update::suite::VECTORCRAFT
